@@ -1,0 +1,50 @@
+{
+  "name": "@trungtien-org/ui-cli",
+  "version": "1.0.0",
+  "description": "Unified CLI and single stdio MCP server for all 7 trungtien-org UI libraries (737 shadcn registry items, 35 themes, 62 AI skills)",
+  "license": "MIT",
+  "author": "trungtien-org",
+  "homepage": "https://trungtien-org.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trungtien-org/trungtien-org.github.io.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trungtien-org/trungtien-org.github.io/issues"
+  },
+  "keywords": [
+    "trungtien-org",
+    "ui",
+    "cli",
+    "mcp",
+    "shadcn",
+    "registry",
+    "react",
+    "tailwindcss",
+    "design-system"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "trungtien-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/copy-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test src/__tests__/cli-mcp.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}

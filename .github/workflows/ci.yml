@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build workspaces
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify no child library subpaths are shadowed in dist
+        run: |
+          for lib in nibble-ui dial-ui folio-ui inkwell-ui prism-ui forma-ui gov-ui; do
+            if [ -e "apps/web/dist/$lib" ]; then
+              echo "ERROR: apps/web/dist/$lib would shadow child GitHub Pages site!"
+              exit 1
+            fi
+          done
+          test -f apps/web/dist/404.html
+          test -f apps/web/dist/catalog.json
+          test -f apps/web/dist/r/registry.json
+          test -f apps/web/dist/llms.txt

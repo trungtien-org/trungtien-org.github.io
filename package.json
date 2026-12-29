@@ -1,0 +1,25 @@
+{
+  "name": "trungtien-ui-hub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unified UI Ecosystem Portal, 737-Component Explorer, 35-Theme Directory, and Single CLI + stdio MCP Server for all 7 trungtien-org UI libraries",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "sync:catalog": "node scripts/sync-catalog.mjs",
+    "sync:catalog:remote": "node scripts/sync-catalog.mjs --remote",
+    "dev": "npm run dev --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=packages/cli && npm run typecheck --workspace=apps/web",
+    "build": "npm run build --workspace=packages/cli && npm run build --workspace=apps/web",
+    "test": "npm run test --workspace=apps/web && npm run test --workspace=packages/cli"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

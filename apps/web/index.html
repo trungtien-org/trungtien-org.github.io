@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trungtien-ui — Cổng Hệ Sinh Thái 7 Thư Viện UI (737 Components · 35 Themes · 1 CLI & MCP)</title>
+    <meta
+      name="description"
+      content="Cổng khám phá hợp nhất cho 7 thư viện UI React 19 & Tailwind CSS v4 của trungtien-org: nibble-ui, dial-ui, folio-ui, inkwell-ui, prism-ui, forma-ui, gov-ui — 737 shadcn registry items, 35 themes × Sáng/Tối, 62 AI skills, 1 CLI & 1 stdio MCP Server."
+    />
+    <meta property="og:title" content="trungtien-ui — 7 Worlds · 35 Themes · 737 Components · 1 CLI & MCP" />
+    <meta
+      property="og:description"
+      content="Unified UI Ecosystem Portal, 737-Component Explorer, 35-Theme Matrix, Cross-World Comparator & Single CLI/MCP Server for all 7 trungtien-org React 19 + Tailwind CSS v4 libraries."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trungtien-org.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://trungtien-org.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("tt-hub-mode");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (mode === "dark" || (!mode && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+          var lang = localStorage.getItem("tt-hub-lang");
+          if (lang === "en" || lang === "vi") {
+            document.documentElement.lang = lang;
+          }
+          var sp = new URLSearchParams(window.location.search);
+          var redirected = sp.get("__route");
+          if (redirected && redirected.charAt(0) === "/") {
+            window.history.replaceState(null, "", redirected);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trungtien-ui — Đang chuyển hướng…</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var p = loc.pathname || "/";
+        // NEVER intercept or swallow the 7 independent child library GitHub Pages subpaths
+        var childLibs = [
+          "/nibble-ui",
+          "/dial-ui",
+          "/folio-ui",
+          "/inkwell-ui",
+          "/prism-ui",
+          "/forma-ui",
+          "/gov-ui"
+        ];
+        for (var i = 0; i < childLibs.length; i++) {
+          var prefix = childLibs[i];
+          if (p === prefix || p.indexOf(prefix + "/") === 0) {
+            return;
+          }
+        }
+        // Redirect Portal SPA routes cleanly back to root with __route
+        var encoded = encodeURIComponent(p + loc.search + loc.hash);
+        loc.replace(loc.origin + "/?__route=" + encoded);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">trungtien-ui</a>…</p>
+  </body>
+</html>

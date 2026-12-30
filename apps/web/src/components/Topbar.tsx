@@ -38,8 +38,8 @@ export function Topbar({
   const navItems = React.useMemo<Array<{ id: RoutePage; href: string; vi: string; en: string }>>(
     () => [
       { id: "home", href: "/", vi: "Tổng quan", en: "Overview" },
-      { id: "explore", href: "/explore", vi: `Khám phá ${formattedItems}`, en: `Explore ${formattedItems}` },
-      { id: "themes", href: "/themes", vi: `${formattedThemes} Themes`, en: `${formattedThemes} Themes` },
+      { id: "explore", href: "/explore", vi: "Khám phá", en: "Explore" },
+      { id: "themes", href: "/themes", vi: `${formattedThemes} chủ đề`, en: `${formattedThemes} Themes` },
       { id: "compare", href: "/compare", vi: "So sánh", en: "Compare" },
       { id: "mcp", href: "/mcp", vi: "CLI & MCP", en: "CLI & MCP" },
     ],
@@ -103,12 +103,12 @@ export function Topbar({
               <span className="rounded-[2px] bg-muted-foreground/35" />
               <span className="rounded-[2px] bg-foreground/75" />
             </span>
-            <span className="whitespace-nowrap">trungtien-ui</span>
+            <span className="whitespace-nowrap max-[360px]:sr-only">trungtien-ui</span>
           </a>
 
           <nav
             aria-label={vi ? "Điều hướng chính" : "Primary navigation"}
-            className="hidden md:block"
+            className="hidden lg:block"
           >
             <div
               ref={navTrackRef}
@@ -150,8 +150,8 @@ export function Topbar({
             onClick={onOpenPalette}
             aria-label={
               vi
-                ? `Tìm nhanh toàn bộ ${formattedItems} components (Cmd+K)`
-                : `Quick search ${formattedItems} components (Cmd+K)`
+                ? `Tìm trong ${formattedItems} mục registry (Cmd+K)`
+                : `Quick search ${formattedItems} registry items (Cmd+K)`
             }
             className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-xs font-medium text-muted-foreground transition-[background-color,color,border-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:gap-2"
           >
@@ -159,7 +159,7 @@ export function Topbar({
             <span className="hidden whitespace-nowrap sm:inline">
               {vi ? "Tìm nhanh…" : "Search…"}
             </span>
-            <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+            <kbd className="hidden sm:inline rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
               ⌘K
             </kbd>
           </button>
@@ -210,7 +210,7 @@ export function Topbar({
                   ? "Mở menu"
                   : "Open menu"
             }
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border/80 bg-card text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none md:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border/80 bg-card text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none lg:hidden"
           >
             {mobileOpen ? (
               <X className="size-4" aria-hidden="true" />
@@ -223,7 +223,7 @@ export function Topbar({
 
       <div
         id="mobile-nav-panel"
-        className="tt-fold md:hidden"
+        className="tt-fold lg:hidden"
         data-open={mobileOpen ? "true" : "false"}
       >
         <div className="border-t border-border/70 bg-card">

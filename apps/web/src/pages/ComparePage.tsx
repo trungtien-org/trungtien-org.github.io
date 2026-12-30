@@ -1,3 +1,5 @@
+import { Comparison } from "../components/Comparison";
+import { CountNote } from "../components/Specimen";
 import { ArrowUpRight } from "lucide-react";
 import type { CatalogData, Locale } from "../types/catalog";
 import { buildExploreHref } from "../lib/router";
@@ -48,9 +50,8 @@ const SCENARIOS: ScenarioRow[] = [
     primarySlug: "folio-ui",
     secondarySlug: "inkwell-ui",
     reasonVi:
-      "Đạt 10/10 WCAG AAA thực đo trên 5 chất liệu giấy (Risograph, Broadsheet, Notebook, Blueprint, Zine) với typography tiếng Việt sắc nét.",
-    reasonEn:
-      "10/10 measured WCAG AAA palettes across Risograph, Broadsheet, Notebook, Blueprint and Zine paper craft.",
+      "Năm chất liệu giấy (Risograph, Broadsheet, Notebook, Blueprint, Zine) với typography tiếng Việt sắc nét.",
+    reasonEn: "Five palettes across Risograph, Broadsheet, Notebook, Blueprint and Zine paper craft.",
   },
   {
     id: "edtech-vn",
@@ -81,9 +82,9 @@ const SCENARIOS: ScenarioRow[] = [
     primarySlug: "gov-ui",
     secondarySlug: "folio-ui",
     reasonVi:
-      "Chuẩn mực WCAG 2.2 AAA (focus vàng #FFDD00), cỡ chữ công dân A-/A/A+, VNeID SSO và trình xem/in văn bản A4 chuẩn Nghị định 30/2020/NĐ-CP.",
+      "Chỉ báo tiêu điểm màu vàng, cỡ chữ công dân A-/A/A+, VNeID SSO và trình xem/in văn bản A4 chuẩn Nghị định 30/2020/NĐ-CP.",
     reasonEn:
-      "WCAG 2.2 AAA civic compliance (#FFDD00 focus), A-/A/A+ citizen font scale, VNeID SSO and Decree 30/2020/ND-CP A4 document print.",
+      "Yellow focus indicators, A-/A/A+ citizen font scale, VNeID SSO and Decree 30/2020/ND-CP A4 document print.",
   },
   {
     id: "game-retro",
@@ -103,29 +104,17 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
   const bySlug = new Map(catalog.libraries.map((l) => [l.slug, l]));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div>
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-          {vi ? "MA TRẬN QUYẾT ĐỊNH" : "DECISION MATRIX"}
-        </p>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-          {vi
-            ? "Chọn Đúng Thư Viện Cho Dự Án Của Bạn"
-            : "Choose the Right Library for Your Project"}
-        </h1>
-        <p className="mt-1.5 max-w-[66ch] text-[13px] leading-[1.6] text-muted-foreground">
-          {vi
-            ? "Cả 7 thư viện đều dùng chung nền React 19 + Tailwind CSS v4 + shadcn registry JSON. Không lock-in — dùng một thư viện chủ đạo hoặc kết hợp nhiều thư viện trong cùng monorepo."
-            : "All 7 libraries share React 19 + Tailwind CSS v4 + shadcn registry JSON with zero lock-in. Pick one flagship world or combine across a monorepo."}
-        </p>
-      </div>
-
-      {/* Full Technical Comparison Table First for Fast Scanning */}
+    <div className="gallery mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+      <Comparison catalog={catalog} vi={vi} />
       <section aria-labelledby="matrix-heading" className="mt-8">
-        <h2 id="matrix-heading" className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+        <h2
+          id="matrix-heading"
+          className="text-[15px] font-semibold tracking-[-0.015em] text-foreground"
+        >
           {vi ? "Bảng So Sánh Kỹ Thuật (7 Thư Viện)" : "Technical Comparison Matrix (7 Libraries)"}
         </h2>
 
+        <CountNote catalog={catalog} vi={vi} />
         <div className="mt-3.5 overflow-x-auto rounded-2xl border border-border/80 bg-card">
           <table className="tt-compare-table w-full border-collapse text-left text-xs">
             <thead>
@@ -136,7 +125,7 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                 <th className="px-3 py-3 text-right font-medium">UI / Blocks</th>
                 <th className="px-3 py-3 text-right font-medium">Icons</th>
                 <th className="px-3 py-3 text-right font-medium">Skills</th>
-                <th className="px-3 py-3 font-medium">WCAG</th>
+                <th className="px-3 py-3 font-medium">{vi ? "Nền tảng" : "Foundation"}</th>
                 <th className="px-3 py-3 text-right font-medium">Studios / Tpl</th>
                 <th className="px-4 py-3 text-right font-medium">License</th>
               </tr>
@@ -174,13 +163,11 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                   <td className="px-3 py-3 text-right font-mono tabular-nums text-foreground">
                     {lib.skillCount}
                   </td>
-                  <td className="px-3 py-3 text-foreground">{lib.wcag}</td>
+                  <td className="px-3 py-3 text-foreground">{lib.foundationCount}</td>
                   <td className="px-3 py-3 text-right font-mono tabular-nums text-muted-foreground">
                     {lib.studiosCount} / {lib.templatesCount}
                   </td>
-                  <td className="px-4 py-3 text-right font-mono text-muted-foreground">
-                    {lib.license}
-                  </td>
+                  <td className="px-4 py-3 text-right font-mono text-muted-foreground">{lib.license}</td>
                 </tr>
               ))}
             </tbody>
@@ -203,8 +190,13 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                 <td className="px-3 py-3 text-right font-mono tabular-nums">
                   {catalog.stats.skillCount}
                 </td>
-                <td className="px-3 py-3">AA / AAA</td>
-                <td className="px-3 py-3 text-right font-mono tabular-nums">28 / 28</td>
+                <td className="px-3 py-3">
+                  {catalog.libraries.reduce((s, l) => s + l.foundationCount, 0)}
+                </td>
+                <td className="px-3 py-3 text-right font-mono tabular-nums">
+                  {catalog.libraries.reduce((s, l) => s + l.studiosCount, 0)} /{" "}
+                  {catalog.libraries.reduce((s, l) => s + l.templatesCount, 0)}
+                </td>
                 <td className="px-4 py-3 text-right font-mono">MIT</td>
               </tr>
             </tfoot>
@@ -214,7 +206,10 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
 
       {/* Scenario Matcher — Clean Single Plane List */}
       <section aria-labelledby="scenario-heading" className="mt-14">
-        <h2 id="scenario-heading" className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+        <h2
+          id="scenario-heading"
+          className="text-[15px] font-semibold tracking-[-0.015em] text-foreground"
+        >
           {vi ? "Gợi ý nhanh theo bài toán thực tế" : "Quick Match by Use Case"}
         </h2>
 

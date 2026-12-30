@@ -1,4 +1,5 @@
 import * as React from "react";
+import { searchItems } from "../lib/search";
 import { ArrowUpRight, Layers, Palette, Search, Terminal, X } from "lucide-react";
 import type { CatalogData, Locale } from "../types/catalog";
 import { buildExploreHref } from "../lib/router";
@@ -22,13 +23,7 @@ interface PaletteResult {
   badge: string;
 }
 
-export function CommandPalette({
-  open,
-  onClose,
-  catalog,
-  locale,
-  onNavigate,
-}: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, catalog, locale, onNavigate }: CommandPaletteProps) {
   const [rendered, setRendered] = React.useState(open);
   const [entered, setEntered] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -38,6 +33,7 @@ export function CommandPalette({
 
   React.useEffect(() => {
     if (open) {
+      const previous = document.activeElement;
       setRendered(true);
       setQuery("");
       setSelectedIndex(0);
@@ -45,7 +41,10 @@ export function CommandPalette({
         setEntered(true);
         inputRef.current?.focus();
       });
-      return () => window.cancelAnimationFrame(raf);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+      };
     }
     setEntered(false);
     const timer = window.setTimeout(() => {
@@ -67,7 +66,7 @@ export function CommandPalette({
       {
         id: "page-explore",
         kind: "page",
-        title: vi ? `Khám phá ${itemsLabel} Components` : `Explore ${itemsLabel} Components`,
+        title: vi ? `Khám phá ${itemsLabel} mục registry` : `Explore ${itemsLabel} registry items`,
         subtitle: "/explore",
         href: "/explore",
         badge: vi ? "Trang" : "Page",
@@ -75,7 +74,9 @@ export function CommandPalette({
       {
         id: "page-themes",
         kind: "page",
-        title: vi ? `Ma trận ${themesLabel} Themes × Sáng/Tối` : `${themesLabel} Themes × Light/Dark Matrix`,
+        title: vi
+          ? `Ma trận ${themesLabel} Themes × Sáng/Tối`
+          : `${themesLabel} Themes × Light/Dark Matrix`,
         subtitle: "/themes",
         href: "/themes",
         badge: vi ? "Trang" : "Page",
@@ -91,7 +92,9 @@ export function CommandPalette({
       {
         id: "page-mcp",
         kind: "page",
-        title: vi ? `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills` : `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills`,
+        title: vi
+          ? `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills`
+          : `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills`,
         subtitle: "/mcp",
         href: "/mcp",
         badge: vi ? "Trang" : "Page",
@@ -105,7 +108,7 @@ export function CommandPalette({
           id: `lib-${lib.slug}`,
           kind: "library",
           title: `${lib.name} (v${lib.version})`,
-          subtitle: vi ? lib.badgeVi : lib.badge,
+          subtitle: lib.slug,
           href: lib.liveUrl,
           external: true,
           badge: `${lib.itemCount}`,
@@ -121,13 +124,14 @@ export function CommandPalette({
     }
 
     for (const lib of catalog.libraries) {
-      const hay = `${lib.slug} ${lib.name} ${lib.tagline} ${lib.taglineVi} ${lib.badge} ${lib.badgeVi}`.toLowerCase();
+      const hay =
+        `${lib.slug} ${lib.name} ${lib.tagline} ${lib.taglineVi} ${lib.badge} ${lib.badgeVi}`.toLowerCase();
       if (hay.includes(q)) {
         out.push({
           id: `lib-${lib.slug}`,
           kind: "library",
           title: lib.name,
-          subtitle: vi ? lib.taglineVi : lib.tagline,
+          subtitle: lib.slug,
           href: buildExploreHref({ lib: lib.slug }),
           badge: `${lib.itemCount}`,
         });
@@ -143,7 +147,7 @@ export function CommandPalette({
           id: `theme-${t.id}`,
           kind: "theme",
           title: `${t.name} · ${t.libName}`,
-          subtitle: vi ? t.traitsVi : t.traits,
+          subtitle: t.era,
           href: t.deepLinkUrl,
           external: true,
           badge: t.theme,
@@ -152,22 +156,16 @@ export function CommandPalette({
       }
     }
 
-    let itemHits = 0;
-    for (const item of catalog.items) {
-      if (itemHits >= 16) break;
-      const hay = `${item.id} ${item.slug} ${item.title} ${item.description}`.toLowerCase();
-      if (hay.includes(q)) {
-        out.push({
-          id: `item-${item.id}`,
-          kind: "item",
-          title: item.title,
-          subtitle: `${item.id} — ${item.description}`,
-          href: item.docsUrl,
-          external: true,
-          badge: item.lib,
-        });
-        itemHits++;
-      }
+    for (const item of searchItems(catalog.items, q).slice(0, 16)) {
+      out.push({
+        id: `item-${item.id}`,
+        kind: "item",
+        title: item.title,
+        subtitle: item.id,
+        href: item.docsUrl,
+        external: true,
+        badge: item.lib,
+      });
     }
 
     return out;
@@ -191,7 +189,22 @@ export function CommandPalette({
 
   React.useEffect(() => {
     if (!open) return undefined;
+    document.getElementById(`hit-${selectedIndex}`)?.scrollIntoView({ block: "nearest" });
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const panel = inputRef.current?.closest(".tt-palette-panel");
+        const stops = panel?.querySelectorAll<HTMLElement>('input, button:not([tabindex="-1"])');
+        if (stops?.length) {
+          const first = stops[0];
+          const last = stops[stops.length - 1];
+          if (document.activeElement === (e.shiftKey ? first : last)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          }
+        }
+        return;
+      }
+      if (e.target !== inputRef.current && e.key !== "Escape") return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
@@ -200,9 +213,7 @@ export function CommandPalette({
         setSelectedIndex((prev) => (results.length ? (prev + 1) % results.length : 0));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedIndex((prev) =>
-          results.length ? (prev - 1 + results.length) % results.length : 0,
-        );
+        setSelectedIndex((prev) => (results.length ? (prev - 1 + results.length) % results.length : 0));
       } else if (e.key === "Enter" && results[selectedIndex]) {
         e.preventDefault();
         activate(results[selectedIndex]);
@@ -226,6 +237,7 @@ export function CommandPalette({
     >
       <button
         type="button"
+        tabIndex={-1}
         aria-label={vi ? "Đóng bảng lệnh" : "Close command palette"}
         onClick={onClose}
         className="fixed inset-0 cursor-default bg-transparent"
@@ -241,11 +253,11 @@ export function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              vi
-                ? `Tìm trong ${catalog.stats.libraryCount} thư viện, ${catalog.stats.themeCount} themes, ${formatNumber(catalog.stats.itemCount, locale)} components…`
-                : `Jump to ${catalog.stats.libraryCount} libraries, ${catalog.stats.themeCount} themes, or ${formatNumber(catalog.stats.itemCount, locale)} components…`
-            }
+            placeholder={vi ? "Tìm trong Hub…" : "Search the Hub…"}
+            role="combobox"
+            aria-expanded={open}
+            aria-controls="palette-results"
+            aria-activedescendant={results.length ? `hit-${selectedIndex}` : undefined}
             aria-label={vi ? "Từ khóa tìm kiếm toàn cục" : "Global search query"}
             className="h-9 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none sm:h-8 sm:text-[14px]"
           />
@@ -259,7 +271,11 @@ export function CommandPalette({
           </button>
         </div>
 
-        <div className="max-h-96 overflow-y-auto p-2" role="listbox">
+        <div
+          id="palette-results"
+          className="max-h-[min(24rem,45dvh)] overflow-y-auto p-2"
+          role="listbox"
+        >
           {results.length === 0 ? (
             <div className="px-4 py-10 text-center" role="status">
               <p className="text-[13px] font-medium text-foreground">
@@ -278,6 +294,8 @@ export function CommandPalette({
                 <button
                   key={item.id}
                   type="button"
+                  id={`hit-${idx}`}
+                  tabIndex={-1}
                   role="option"
                   aria-selected={active}
                   onMouseEnter={() => setSelectedIndex(idx)}
@@ -298,9 +316,7 @@ export function CommandPalette({
                       <div className="truncate text-[13px] font-medium text-foreground">
                         {item.title}
                       </div>
-                      <div className="truncate text-xs text-muted-foreground">
-                        {item.subtitle}
-                      </div>
+                      <div className="truncate text-xs text-muted-foreground">{item.subtitle}</div>
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
@@ -319,9 +335,7 @@ export function CommandPalette({
 
         <div className="flex items-center justify-between gap-2 border-t border-border/80 bg-muted/35 px-4 py-2 text-[11px] text-muted-foreground">
           <span className="truncate font-mono">
-            {vi
-              ? "↑↓ chọn · Enter mở · Esc đóng"
-              : "↑↓ navigate · Enter open · Esc close"}
+            {vi ? "↑↓ chọn · Enter mở · Esc đóng" : "↑↓ navigate · Enter open · Esc close"}
           </span>
           {query.trim() ? (
             <button

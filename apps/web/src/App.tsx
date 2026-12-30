@@ -78,12 +78,21 @@ export function App() {
   React.useEffect(() => {
     document.documentElement.lang = locale;
     document.title = getPageTitle(route.page, locale, catalog.stats);
+    const canonical = `https://trungtien-org.github.io${route.pathname}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
     try {
       localStorage.setItem("tt-hub-lang", locale);
     } catch {
       // ignore
     }
-  }, [locale, route.page]);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', locale);
+      history.replaceState(null, '', url);
+    }
+  }, [locale, route.page, route.pathname]);
 
   // Popstate listener
   React.useEffect(() => {
@@ -141,15 +150,21 @@ export function App() {
 
       <main id="main-content" className="flex-1">
         {route.page === "home" ? (
-          <HomePage catalog={catalog} locale={locale} onNavigate={navigate} />
+          <HomePage catalog={catalog} locale={locale} />
         ) : route.page === "explore" ? (
           <ExplorePage
             catalog={catalog}
             locale={locale}
-            initialSearch={route.search}
+            search={route.search}
+            onFilter={(to, replace) => {
+              if (replace) {
+                history.replaceState(null, '', to);
+                setLocationState({ pathname: location.pathname, search: location.search });
+              } else navigate(to);
+            }}
           />
         ) : route.page === "themes" ? (
-          <ThemesPage catalog={catalog} locale={locale} />
+          <ThemesPage key={route.search} catalog={catalog} locale={locale} />
         ) : route.page === "compare" ? (
           <ComparePage catalog={catalog} locale={locale} onNavigate={navigate} />
         ) : route.page === "mcp" ? (

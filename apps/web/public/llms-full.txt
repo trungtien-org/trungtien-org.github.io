@@ -12,7 +12,7 @@
 ```bash
 # List all 7 libraries
 trungtien-ui libs
-# Search across all 824 components
+# Search across all 824 registry items
 trungtien-ui search kanban
 # Install any component via canonical shadcn registry URL
 trungtien-ui add prism-ui/optical-card

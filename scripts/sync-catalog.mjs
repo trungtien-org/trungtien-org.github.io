@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SIBLING_ROOT = path.resolve(ROOT, "..");
+const SIBLING_ROOT = process.env.HUB_LIBRARY_ROOT || path.resolve(ROOT, "..");
 const PUBLIC_DIR = path.join(ROOT, "apps/web/public");
 const PREVIEWS_DIR = path.join(PUBLIC_DIR, "previews");
 const REGISTRY_DIR = path.join(PUBLIC_DIR, "r");
@@ -894,7 +894,11 @@ async function fetchJson(url) {
 }
 
 async function loadLibraryData(spec) {
-  const localDir = path.join(SIBLING_ROOT, spec.slug);
+  const override = process.env[`HUB_${spec.slug.replaceAll('-', '_').toUpperCase()}`];
+  const localDir = override || path.join(SIBLING_ROOT, spec.slug);
+  if ((override || process.env.HUB_LIBRARY_ROOT) && !fs.existsSync(path.join(localDir, 'apps/web/public/r/registry.json'))) {
+    throw new Error(`Missing registry for ${spec.slug} in ${localDir}`);
+  }
   const hasLocal = !USE_REMOTE && fs.existsSync(path.join(localDir, "apps/web/public/r/registry.json"));
 
   if (hasLocal) {
@@ -986,7 +990,7 @@ function generateLlmsTxt(catalog) {
     "```bash",
     `# List all ${catalog.stats.libraryCount} libraries`,
     "trungtien-ui libs",
-    `# Search across all ${catalog.stats.itemCount} components`,
+    `# Search across all ${catalog.stats.itemCount} registry items`,
     "trungtien-ui search kanban",
     "# Install any component via canonical shadcn registry URL",
     "trungtien-ui add prism-ui/optical-card",

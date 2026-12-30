@@ -18,8 +18,8 @@ export function getPageTitle(
   switch (page) {
     case "explore":
       return vi
-        ? `Khám phá ${items} Components — trungtien-ui`
-        : `Explore ${items} Components — trungtien-ui`;
+        ? `Khám phá ${items} mục registry — trungtien-ui`
+        : `Explore ${items} registry items — trungtien-ui`;
     case "themes":
       return vi
         ? `${themes} Themes × Sáng/Tối — trungtien-ui`
@@ -36,8 +36,8 @@ export function getPageTitle(
       return vi ? "Không tìm thấy trang — trungtien-ui" : "Page Not Found — trungtien-ui";
     default:
       return vi
-        ? `trungtien-ui — ${libs} Thế giới · ${themes} Themes · ${items} Components · 1 CLI & MCP`
-        : `trungtien-ui — ${libs} Worlds · ${themes} Themes · ${items} Components · 1 CLI & MCP`;
+        ? `trungtien-ui — ${libs} thư viện · ${themes} chủ đề · ${items} mục registry`
+        : `trungtien-ui — ${libs} libraries · ${themes} themes · ${items} registry items`;
   }
 }
 

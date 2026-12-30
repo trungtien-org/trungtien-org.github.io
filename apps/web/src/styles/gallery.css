@@ -1,0 +1,210 @@
+.gallery {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.gallery :is(button, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+.gallery h1 {
+  text-wrap: balance;
+}
+.gallery :disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+.gallery article summary,
+.gallery article button:not(.action) {
+  min-height: 32px;
+  line-height: 32px;
+}
+.gallery article :is(h2, h3) a:hover {
+  text-decoration: underline;
+}
+.gallery .control,
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-weight: 500;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  min-width: 0;
+}
+.choice {
+  border-color: transparent;
+  padding: 4px 9px;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+.gallery :is(.choice, .control):hover {
+  background: var(--muted);
+}
+.gallery :is(.control.strong, .choice[aria-pressed="true"]) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.specimen {
+  color-scheme: light;
+  --sheet: color-mix(in oklch, white 93%, var(--canvas));
+  --stage: color-mix(in oklch, color-mix(in oklch, white 65%, var(--canvas)) 84%, var(--accent));
+  --paint: oklch(from var(--accent) 0.47 min(0.19, c) h);
+  --print: oklch(from var(--ink) 0.2 min(0.045, c) h);
+  --radius: 6px;
+  --edge: 1px solid currentColor;
+  --lift: none;
+  background: var(--stage);
+  color: var(--print);
+  accent-color: var(--paint);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+  min-height: 136px;
+  border-radius: 14px;
+  font-weight: 500;
+}
+.dark .specimen:not([data-mode="light"]),
+.specimen[data-mode="dark"] {
+  color-scheme: dark;
+  --stage: oklch(from var(--accent) 0.235 min(0.05, c) h);
+  --sheet: oklch(from var(--accent) 0.305 min(0.04, c) h);
+  --paint: oklch(from var(--accent) 0.83 min(0.15, c) h);
+  --print: oklch(0.97 0.005 90);
+}
+.specimen :focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: 3px;
+}
+.specimen :is(.action, .paper) {
+  background: var(--sheet);
+  color: var(--print);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.specimen .action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 14px;
+  min-height: 38px;
+  min-width: 38px;
+  background: var(--paint);
+  color: var(--sheet);
+  font-weight: 600;
+  border-color: var(--print);
+}
+.specimen .action:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.specimen .action[aria-pressed="true"] {
+  background: var(--sheet);
+  color: var(--print);
+}
+.specimen dialog::backdrop {
+  background: oklch(0.1 0 0 / 0.45);
+}
+.specimen.nibble-ui {
+  font-family: monospace;
+  --radius: 1px;
+  --edge: 2px solid;
+  --lift: 4px 4px var(--print);
+}
+.nibble-ui svg {
+  shape-rendering: crispEdges;
+}
+.specimen.dial-ui {
+  --radius: 12px;
+  --edge: 1px solid;
+  --lift: inset 0 2px oklch(1 0 0 / 0.4), 0 3px color-mix(in oklch, var(--print) 70%, transparent);
+}
+.dial-ui .action {
+  border-radius: 24px;
+  letter-spacing: 0.04em;
+}
+.specimen.folio-ui {
+  --radius: 0;
+  --edge: 3px double;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+.specimen.inkwell-ui {
+  --radius: 22px 8px 26px 10px / 9px 22px 12px 24px;
+  --edge: 2px solid;
+  font-family: cursive;
+}
+.inkwell-ui .action {
+  transform: rotate(-2deg);
+}
+.specimen.prism-ui {
+  --radius: 18px;
+  --edge: 1px solid oklch(1 0 0 / 0.65);
+  --lift: inset 0 1px oklch(1 0 0 / 0.32);
+}
+.prism-ui .paper:not(dialog) {
+  background: color-mix(in oklch, var(--sheet) 75%, transparent);
+}
+.specimen.forma-ui {
+  --radius: 0;
+  --edge: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.forma-ui .action {
+  text-transform: uppercase;
+  border-left: 8px solid var(--print);
+}
+.specimen.gov-ui {
+  --radius: 3px;
+  --lift: 0 3px var(--print);
+}
+.gallery section:first-child:has(.ticket) .specimen {
+  padding: 40px 24px;
+}
+.specimen .ticket {
+  width: 360px;
+  overflow: hidden;
+  padding: 0;
+  font-size: 14px;
+}
+.ticket .action {
+  padding: 6px;
+}
+.ticket select {
+  background: var(--sheet);
+  max-width: 50%;
+  border-bottom: 1px solid;
+}
+.gallery article {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .gallery .control,
+  .choice,
+  .specimen .action,
+  .gallery article button:not(.action),
+  .gallery article summary {
+    min-height: 42px;
+  }
+  .gallery article summary {
+    line-height: 42px;
+  }
+  .gallery .control {
+    padding-inline: 8px;
+  }
+  .gallery section:first-child:has(.ticket) .specimen {
+    padding: 22px 12px;
+  }
+  .specimen .ticket {
+    font-size: 12px;
+  }
+}

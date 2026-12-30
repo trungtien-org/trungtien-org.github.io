@@ -8,9 +8,11 @@
 
 Live Portal: **[https://trungtien-org.github.io/](https://trungtien-org.github.io/)**
 
-![trungtien-ui Portal Light VI](docs/screenshots/home-light-vi.png)
+## Gallery and counting rules
 
-![trungtien-ui Portal Dark EN](docs/screenshots/home-dark-en.png)
+Switch between seven illustrated train tickets on the homepage. `/explore?q=button` puts the seven exact registry slugs first. Open an item’s docs on demand, or compare two original docs pages on `/compare`. The built-in controls are independent Hub illustrations, not imported implementations. `/themes?lib=dial-ui` filters the palette directory.
+
+Wave 6 baseline: 478 UI entries (including providers) + 339 blocks (including templates) + 7 foundation styles = 824 registry items. Dial has 68 UI entries and 45 blocks, or 113 without its style and 114 with it. Individual icons, skills and themes are separate counts. See [catalog.json](apps/web/public/catalog.json) for the synced inventory.
 
 ---
 
@@ -33,16 +35,18 @@ Each library stays clean and independent in its own repository and GitHub Pages 
 
 ## Single Unified CLI & stdio MCP Server (`@trungtien-org/ui-cli`)
 
-Instead of wiring 7 separate MCP servers, attach **one** zero-dependency stdio MCP server covering all 7 libraries, 824 components, 20 cross-world comparisons, 35 themes, and 62 AI skills.
+Instead of wiring 7 separate MCP servers, attach **one** zero-dependency stdio MCP server covering all 7 libraries, 824 registry items, 20 cross-world comparisons, 35 themes, and 62 AI skills.
 
 ### MCP Configuration (Claude Desktop · Cursor · Windsurf · Antigravity)
+
+Build locally with `npm ci && npm run build`, then replace the absolute path below. The examples use `trungtien-ui` as shorthand for `node packages/cli/dist/index.js`; no published npm package is required.
 
 ```json
 {
   "mcpServers": {
     "trungtien-ui": {
-      "command": "npx",
-      "args": ["-y", "@trungtien-org/ui-cli", "mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/packages/cli/dist/index.js", "mcp"]
     }
   }
 }
@@ -89,6 +93,14 @@ npm run typecheck && npm run build && npm test
 # Start dev portal
 npm run dev
 ```
+
+## Static routes and integration checks
+
+Build first. Serve `apps/web/dist` without SPA fallback, for example `python3 -m http.server 4770 --bind 127.0.0.1 -d apps/web/dist`. In another terminal run `node scripts/check-pages.mjs http://127.0.0.1:4770 [screenshot-directory]` with Playwright and its Chromium browser available (or `NODE_PATH` pointing at an existing Playwright installation). This checks route status after directory redirects, hydration, search, history, theme controls, widths and unknown routes. The Hub never emits top-level directories for child sites.
+
+For the next catalog sync, set `HUB_LIBRARY_ROOT` to the absolute parent containing the seven checkouts. Override individual paths with `HUB_NIBBLE_UI`, `HUB_DIAL_UI`, `HUB_FOLIO_UI`, `HUB_INKWELL_UI`, `HUB_PRISM_UI`, `HUB_FORMA_UI`, `HUB_GOV_UI` for separate approved worktrees. Explicit paths must contain a registry; missing files must not silently pull live data. Run `npm run sync:catalog && npm run typecheck && npm run build && npm test`. Review the inventory and screenshot diffs against the child SHAs before updating release figures.
+
+For a coordinated local integration run, mount each child static build under its own `/<slug>/` base without SPA fallback. Set `HUB_STATIC_ORIGINS` to a JSON object mapping **all seven** slugs to loopback origins (e.g. `"dial-ui":"http://127.0.0.1:4771"`). `node scripts/check-library-pages.mjs` checks all distinct docs/theme links, unknown-route rejection and hydrated Button headings. It does not install, build or write into child repositories.
 
 ## License
 

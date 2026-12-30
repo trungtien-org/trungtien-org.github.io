@@ -12,8 +12,8 @@ interface McpPageProps {
 const MCP_JSON_CONFIG = `{
   "mcpServers": {
     "trungtien-ui": {
-      "command": "npx",
-      "args": ["-y", "@trungtien-org/ui-cli", "mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/packages/cli/dist/index.js", "mcp"]
     }
   }
 }`;
@@ -24,7 +24,7 @@ function buildCliSnippet(vi: boolean, stats: CatalogData["stats"], locale: Local
     return `# Liệt kê ${stats.libraryCount} thư viện và số lượng thật
 trungtien-ui libs
 
-# Tìm kiếm trên toàn bộ ${items} components
+# Tìm kiếm trên toàn bộ ${items} mục registry
 trungtien-ui search kanban
 
 # Liệt kê ${stats.themeCount} themes hoặc ${stats.skillCount} AI skills
@@ -37,7 +37,7 @@ trungtien-ui add prism-ui/optical-card`;
   return `# List all ${stats.libraryCount} libraries with live counts
 trungtien-ui libs
 
-# Search across all ${items} components
+# Search across all ${items} registry items
 trungtien-ui search kanban
 
 # Browse ${stats.themeCount} themes or ${stats.skillCount} AI skills
@@ -63,8 +63,8 @@ function buildMcpTools(stats: CatalogData["stats"], locale: Locale) {
     },
     {
       name: "search_components",
-      descVi: `Tìm kiếm toàn văn trên ${items} components theo từ khóa VI/EN.`,
-      descEn: `Full-text search across all ${items} components.`,
+      descVi: `Tìm kiếm toàn văn trên ${items} mục registry theo từ khóa VI/EN.`,
+      descEn: `Full-text search across all ${items} registry items.`,
     },
     {
       name: "get_component",
@@ -131,16 +131,16 @@ export function McpPage({ catalog, locale }: McpPageProps) {
           <span>@trungtien-org/ui-cli v{catalog.version}</span>
         </div>
         <h1 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-          {`1 Unified CLI, 1 Single MCP Server & ${catalog.stats.skillCount} AI Skills`}
+          {vi ? `CLI, máy chủ MCP và ${catalog.stats.skillCount} kỹ năng AI` : `CLI, MCP server and ${catalog.stats.skillCount} AI skills`}
         </h1>
         <p className="mt-2 text-[13px] leading-[1.6] text-muted-foreground">
           {vi
-            ? `Gắn duy nhất một stdio MCP server cho Claude Desktop, Cursor, Windsurf hay Antigravity để tra cứu, so sánh và cài đặt toàn bộ ${formattedItemCount} components & ${catalog.stats.skillCount} skills.`
-            : `Connect a single zero-dependency stdio MCP server for Claude Desktop, Cursor, Windsurf, or Antigravity to search, compare, and install all ${formattedItemCount} components and ${catalog.stats.skillCount} AI skills.`}
+            ? `Gắn duy nhất một stdio MCP server cho Claude Desktop, Cursor, Windsurf hay Antigravity để tra cứu, so sánh và cài đặt toàn bộ ${formattedItemCount} mục registry & ${catalog.stats.skillCount} skills.`
+            : `Connect a single zero-dependency stdio MCP server for Claude Desktop, Cursor, Windsurf, or Antigravity to search, compare, and install all ${formattedItemCount} registry items and ${catalog.stats.skillCount} AI skills.`}
         </p>
       </div>
 
-      {/* Config & CLI Grid (Single bordered layer, subtle tonal code wells) */}
+      <p className="mt-3 max-w-prose text-[13px]">{vi ? 'Chạy npm ci và npm run build trong repo Hub, rồi thay đường dẫn tuyệt đối trong cấu hình. Khi chưa cài CLI, thay trungtien-ui bằng node packages/cli/dist/index.js.' : 'Run npm ci and npm run build in the Hub repo, then substitute the absolute path below. Without an installed CLI, replace trungtien-ui with node packages/cli/dist/index.js.'}</p>
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         <section className="flex min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-5">
           <div className="flex items-start justify-between gap-3">

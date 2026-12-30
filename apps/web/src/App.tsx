@@ -54,19 +54,24 @@ export function App() {
     [locationState.pathname, locationState.search],
   );
 
-  // Sync dark class & color-scheme
+  // Sync dark class & color-scheme without transition storm
   React.useEffect(() => {
     const root = document.documentElement;
+    root.classList.add("tt-theme-switching");
     if (mode === "dark") {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
     }
+    const raf = window.requestAnimationFrame(() => {
+      root.classList.remove("tt-theme-switching");
+    });
     try {
       localStorage.setItem("tt-hub-mode", mode);
     } catch {
       // ignore
     }
+    return () => window.cancelAnimationFrame(raf);
   }, [mode]);
 
   // Sync <html lang> and document title dynamically
@@ -114,7 +119,7 @@ export function App() {
   const vi = locale === "vi";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-primary-foreground"
@@ -148,9 +153,11 @@ export function App() {
         ) : route.page === "mcp" ? (
           <McpPage catalog={catalog} locale={locale} />
         ) : (
-          <div className="mx-auto max-w-xl px-4 py-20 text-center">
-            <p className="font-mono text-xs font-medium text-muted-foreground">404</p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+          <div className="mx-auto max-w-xl px-4 py-24 text-center">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+              404
+            </p>
+            <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-foreground">
               {vi ? "Không tìm thấy trang này" : "Page not found"}
             </h1>
             <p className="mt-2 text-[13px] text-muted-foreground">
@@ -162,14 +169,14 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigate("/")}
-                className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex h-11 cursor-pointer items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] sm:h-9"
               >
                 {vi ? "Về trang chủ" : "Back to overview"}
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/explore")}
-                className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:bg-muted"
+                className="inline-flex h-11 cursor-pointer items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] sm:h-9"
               >
                 {vi ? "Khám phá 737" : "Explore 737"}
               </button>

@@ -2,6 +2,7 @@ import * as React from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import type { CatalogData, Locale } from "../types/catalog";
 import { CATEGORY_LABELS, formatNumber } from "../lib/i18n";
+import { getThemeSwatches } from "../lib/theme-swatches";
 
 interface ThemesPageProps {
   catalog: CatalogData;
@@ -34,32 +35,34 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
   }, [catalog.themes, query, selectedCategory, selectedLib]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            {vi ? "BẢN ĐỒ VẬT LIỆU & SẮC ĐỘ" : "MATERIAL & PALETTE SPECIMENS"}
+          </p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
             {vi
-              ? `Ma trận ${catalog.stats.themeCount} Themes × Sáng/Tối = ${catalog.stats.modeCount} Chế độ`
-              : `${catalog.stats.themeCount} Themes × Light/Dark = ${catalog.stats.modeCount} Visual Modes`}
+              ? `${catalog.stats.themeCount} Themes × Sáng/Tối = ${catalog.stats.modeCount} Chế độ`
+              : `${catalog.stats.themeCount} Themes × Light/Dark = ${catalog.stats.modeCount} Modes`}
           </h1>
-          <p className="mt-1 max-w-[65ch] text-[13px] text-muted-foreground">
+          <p className="mt-1.5 max-w-[62ch] text-[13px] text-muted-foreground">
             {vi
-              ? "Mỗi thư viện cung cấp đúng 5 ngôn ngữ vật liệu hoặc trường phái thẩm mỹ riêng biệt, hỗ trợ đầy đủ Sáng/Tối và mở trực tiếp trên Live Showcase."
-              : "Every library ships 5 distinct material, era, or visual themes in both Light and Dark modes, each deep-linked straight to its live showcase."}
+              ? "Mỗi thư viện cung cấp đúng 5 ngôn ngữ vật liệu riêng biệt kèm bảng màu OKLCH đặc trưng và liên kết mở trực tiếp trên Live Showcase."
+              : "Every library ships 5 distinct visual identities with calibrated OKLCH palettes and direct links into its live showcase."}
           </p>
         </div>
         <div role="status" className="font-mono text-xs tabular-nums text-muted-foreground">
-          {formatNumber(filtered.length, locale)} / {catalog.stats.themeCount}{" "}
-          {vi ? "themes" : "themes"}
+          {formatNumber(filtered.length, locale)} / {catalog.stats.themeCount} themes
         </div>
       </div>
 
       {/* Filters */}
-      <div className="mt-6 rounded-2xl border border-border bg-card p-4">
+      <div className="mt-6 rounded-2xl border border-border/80 bg-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+              className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-muted-foreground sm:top-2.5 sm:left-3"
               aria-hidden="true"
             />
             <input
@@ -72,7 +75,7 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
                   : "Search themes by material or era (e.g. risograph, woodblock, rams, civic-aaa)…"
               }
               aria-label={vi ? "Tìm trong 35 themes" : "Search 35 themes"}
-              className="h-9 w-full rounded-lg border border-input bg-background pr-3 pl-9 text-[13px] text-foreground placeholder:text-muted-foreground"
+              className="h-11 w-full rounded-lg border border-input bg-background pr-3 pl-10 text-base text-foreground placeholder:text-muted-foreground sm:h-9 sm:pl-9 sm:text-[13px]"
             />
           </div>
 
@@ -89,10 +92,10 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
                   aria-pressed={active}
-                  className={`inline-flex h-8 cursor-pointer items-center rounded-lg border px-2.5 text-xs font-medium transition-[background-color,color,border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) ${
+                  className={`inline-flex h-9 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-8 ${
                     active
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-foreground hover:bg-muted"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   {vi ? CATEGORY_LABELS[cat].vi : CATEGORY_LABELS[cat].en}
@@ -103,7 +106,7 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
         </div>
 
         <div
-          className="mt-3 flex flex-wrap gap-1.5 border-t border-border pt-3"
+          className="mt-3 flex flex-wrap gap-1.5 border-t border-border/60 pt-3"
           role="group"
           aria-label={vi ? "Lọc theo thư viện" : "Filter by library"}
         >
@@ -111,10 +114,10 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
             type="button"
             onClick={() => setSelectedLib("all")}
             aria-pressed={selectedLib === "all"}
-            className={`inline-flex h-7 cursor-pointer items-center rounded-lg border px-2.5 text-xs font-medium transition-[background-color,color,border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) ${
+            className={`inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-7 ${
               selectedLib === "all"
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background text-foreground hover:bg-muted"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
             }`}
           >
             {vi ? "Tất cả 7 thư viện" : "All 7 libraries"}
@@ -127,10 +130,10 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
                 type="button"
                 onClick={() => setSelectedLib(lib.slug)}
                 aria-pressed={active}
-                className={`inline-flex h-7 cursor-pointer items-center rounded-lg border px-2.5 text-xs font-medium transition-[background-color,color,border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) ${
+                className={`inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-7 ${
                   active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-foreground hover:bg-muted"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                 }`}
               >
                 {lib.name}
@@ -140,11 +143,11 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
         </div>
       </div>
 
-      {/* 35 Themes Grid */}
+      {/* 35 Theme Specimen Cards with Authentic OKLCH Swatches */}
       {filtered.length === 0 ? (
         <div
           role="status"
-          className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center"
+          className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center"
         >
           <p className="text-sm font-semibold text-foreground">
             {vi ? "Không tìm thấy theme khớp bộ lọc." : "No themes match the selected filters."}
@@ -156,54 +159,92 @@ export function ThemesPage({ catalog, locale }: ThemesPageProps) {
               setSelectedCategory("all");
               setSelectedLib("all");
             }}
-            className="mt-3 inline-flex h-8 cursor-pointer items-center rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground hover:opacity-90"
+            className="mt-4 inline-flex h-9 cursor-pointer items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97]"
           >
             {vi ? "Xem đủ 35 themes" : "Show all 35 themes"}
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((t) => (
-            <article
-              key={t.id}
-              className="flex flex-col rounded-2xl border border-border bg-card p-4"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
-                  {t.libName}
-                </span>
-                <span className="text-[11px] text-muted-foreground">{t.era}</span>
-              </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((t) => {
+            const swatches = getThemeSwatches(t.id);
+            return (
+              <article
+                key={t.id}
+                className="flex min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-4"
+              >
+                {/* Authentic 4-Color OKLCH Specimen Bar */}
+                <div className="flex items-center justify-between gap-3">
+                  <div
+                    className="flex items-center gap-1.5"
+                    aria-label={`${t.name} OKLCH palette`}
+                  >
+                    {swatches.map((color, idx) => (
+                      <span
+                        key={`${t.id}-sw-${idx}`}
+                        style={{ backgroundColor: color }}
+                        className="size-4 rounded-full ring-1 ring-inset ring-foreground/15"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <span className="truncate font-mono text-[11px] text-muted-foreground">
+                    {t.era}
+                  </span>
+                </div>
 
-              <h2 className="mt-2.5 text-[15px] font-semibold tracking-tight text-foreground">
-                {t.name}
-              </h2>
-              <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                {t.id} · Light & Dark
-              </p>
-
-              <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-                {vi ? t.traitsVi : t.traits}
-              </p>
-
-              <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                <span className="kn-pill-info rounded-full px-2 py-0.5 text-[11px] font-medium">
-                  {vi
-                    ? (CATEGORY_LABELS[t.category]?.vi ?? t.category)
-                    : (CATEGORY_LABELS[t.category]?.en ?? t.category)}
-                </span>
-                <a
-                  href={t.deepLinkUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-[background-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted"
+                {/* Subtle 4-band Material Strip */}
+                <div
+                  className="mt-3 grid h-1.5 grid-cols-4 overflow-hidden rounded-full ring-1 ring-inset ring-foreground/10"
+                  aria-hidden="true"
                 >
-                  <span>{vi ? "Mở Live Theme" : "Open Live Theme"}</span>
-                  <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  {swatches.map((color, idx) => (
+                    <span
+                      key={`${t.id}-bar-${idx}`}
+                      style={{ backgroundColor: color }}
+                      className="block h-full"
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-3.5 flex items-baseline justify-between gap-2">
+                  <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+                    {t.name}
+                  </h2>
+                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                    {t.libName}
+                  </span>
+                </div>
+
+                <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                  {t.id} · Light &amp; Dark
+                </p>
+
+                <p className="mt-2.5 text-xs leading-[1.6] text-muted-foreground">
+                  {vi ? t.traitsVi : t.traits}
+                </p>
+
+                <div className="mt-auto pt-4">
+                  <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      {vi
+                        ? (CATEGORY_LABELS[t.category]?.vi ?? t.category)
+                        : (CATEGORY_LABELS[t.category]?.en ?? t.category)}
+                    </span>
+                    <a
+                      href={t.deepLinkUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-8 items-center gap-1 rounded-md border border-border/80 bg-background px-2.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none"
+                    >
+                      <span>{vi ? "Mở Live" : "Open Live"}</span>
+                      <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

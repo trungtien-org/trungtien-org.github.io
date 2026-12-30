@@ -38,13 +38,27 @@ describe("Catalog integrity & ecosystem invariants", () => {
     }
   });
 
-  it("aggregates the 7 libraries without losing Wave 6 coverage", () => {
+  it("aggregates the 7 libraries with exact Wave 7 candidate counts (843 items, 62 skills, 35 themes)", () => {
     expect(catalog.version).toBe("1.2.0");
     expect(catalog.stats.libraryCount).toBe(7);
     expect(catalog.libraries).toHaveLength(7);
-    expect(catalog.stats.itemCount).toBeGreaterThanOrEqual(824);
-    expect(new Set(catalog.items.map((item) => item.id)).size).toBe(catalog.stats.itemCount);
-    expect(catalog.items).toHaveLength(catalog.stats.itemCount);
+    expect(catalog.stats.itemCount).toBe(843);
+    expect(new Set(catalog.items.map((item) => item.id)).size).toBe(843);
+    expect(catalog.items).toHaveLength(843);
+    expect(
+      Object.fromEntries(catalog.libraries.map((lib) => [lib.slug, lib.itemCount])),
+    ).toEqual({
+      "nibble-ui": 125,
+      "dial-ui": 118,
+      "folio-ui": 125,
+      "inkwell-ui": 114,
+      "prism-ui": 118,
+      "forma-ui": 119,
+      "gov-ui": 124,
+    });
+    expect(catalog.items.filter((i) => i.group === "ui")).toHaveLength(484);
+    expect(catalog.items.filter((i) => i.group === "block")).toHaveLength(352);
+    expect(catalog.items.filter((i) => i.group === "foundation")).toHaveLength(7);
     expect(catalog.stats.themeCount).toBe(35);
     expect(catalog.themes).toHaveLength(35);
     expect(catalog.stats.modeCount).toBe(70);
@@ -52,6 +66,43 @@ describe("Catalog integrity & ecosystem invariants", () => {
     expect(catalog.skills).toHaveLength(62);
     expect(catalog.stats.comparisonCount).toBe(20);
     expect(catalog.comparisons).toHaveLength(20);
+
+    const ids = new Set(catalog.items.map((item) => item.id));
+    for (const addedId of [
+      "dial-ui/channel-strip",
+      "dial-ui/modulation-matrix",
+      "dial-ui/transport-bar",
+      "dial-ui/xy-pad",
+      "folio-ui/byline",
+      "folio-ui/footnote",
+      "folio-ui/reading-progress",
+      "folio-ui/article-header",
+      "folio-ui/issue-cover",
+      "folio-ui/page-spread",
+      "folio-ui/print-preview",
+      "prism-ui/adaptive-surface",
+      "prism-ui/depth-slider",
+      "prism-ui/material-picker",
+      "prism-ui/glass-inspector",
+      "prism-ui/spatial-toolbar",
+      "forma-ui/layout-ruler",
+      "forma-ui/type-scale",
+      "gov-ui/appointment-booking",
+    ]) {
+      expect(ids.has(addedId), `Expected synced item ${addedId}`).toBe(true);
+    }
+
+    const nibbleSkills = catalog.skills.filter((s) => s.lib === "nibble-ui");
+    expect(nibbleSkills).toHaveLength(12);
+    for (const skill of nibbleSkills) {
+      expect(skill.installCmd).toBe(`npx @nibble-ui/cli skill add ${skill.name}`);
+      expect(skill.installCmd).not.toContain("@trungtien-org/nibble-ui-cli");
+    }
+    const otherSkills = catalog.skills.filter((s) => s.lib !== "nibble-ui");
+    expect(otherSkills).toHaveLength(50);
+    for (const skill of otherSkills) {
+      expect(skill.installCmd).toBe(`npx @trungtien-org/${skill.lib}-cli skill add ${skill.name}`);
+    }
   });
 
   it("maps every cross-world comparison across all 7 libraries including Wave 6 micro-components", () => {

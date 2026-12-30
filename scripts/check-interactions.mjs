@@ -49,6 +49,7 @@ const results = {
   flows: [],
   childDocsProbe: {},
   childIframeControls: [],
+  wave7NewItems: [],
   crossOriginObservations: [],
   http404ByFrame: [],
 };
@@ -418,6 +419,71 @@ try {
         page.off("console", onConsole);
       }
     }
+
+    // 2d. All 19 newly synced Wave 7 items from Explore -> Try live iframe -> hydrated heading & 0 404s
+    const WAVE7_NEW_ITEMS = [
+      "dial-ui/channel-strip",
+      "dial-ui/modulation-matrix",
+      "dial-ui/transport-bar",
+      "dial-ui/xy-pad",
+      "folio-ui/byline",
+      "folio-ui/footnote",
+      "folio-ui/reading-progress",
+      "folio-ui/article-header",
+      "folio-ui/issue-cover",
+      "folio-ui/page-spread",
+      "folio-ui/print-preview",
+      "prism-ui/adaptive-surface",
+      "prism-ui/depth-slider",
+      "prism-ui/material-picker",
+      "prism-ui/glass-inspector",
+      "prism-ui/spatial-toolbar",
+      "forma-ui/layout-ruler",
+      "forma-ui/type-scale",
+      "gov-ui/appointment-booking",
+    ];
+    let newItemsPassed = 0;
+    let newItemsChecked = 0;
+    for (const id of WAVE7_NEW_ITEMS) {
+      const [libSlug, itemSlug] = id.split("/");
+      if (!CHILD_DISTS[libSlug]) continue;
+      newItemsChecked++;
+      const before404 = results.http404ByFrame.length;
+      try {
+        await page.goto(origin + `/explore?q=${encodeURIComponent(itemSlug)}&lib=${encodeURIComponent(libSlug)}`);
+        const tryBtn = page.locator(`article button[aria-label="Thử ngay ${id} trong tài liệu gốc"]`).first();
+        await tryBtn.waitFor({ timeout: 5000 });
+        await tryBtn.click();
+        assert.equal(await page.locator("iframe").count(), 1);
+        const f = page.frameLocator("iframe");
+        await f.locator("h1, h2").first().waitFor({ timeout: 8000 });
+        const heading = (await f.locator("h1, h2").first().innerText()).trim();
+        const frame404s = results.http404ByFrame.slice(before404);
+        if (shotDir && (id === "gov-ui/appointment-booking" || id === "prism-ui/adaptive-surface")) {
+          await page.screenshot({ path: path.join(shotDir, `explore-new-${itemSlug}.png`) });
+        }
+        const ok = heading.length > 0 && frame404s.length === 0;
+        results.wave7NewItems.push({ id, status: ok ? "PASS" : "FAIL", heading, http404Count: frame404s.length, http404s: frame404s });
+        if (ok) newItemsPassed++;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message.split("\n")[0] : String(err);
+        const frame404s = results.http404ByFrame.slice(before404);
+        results.wave7NewItems.push({ id, status: "FAIL", error: msg, http404Count: frame404s.length, http404s: frame404s });
+      } finally {
+        const closeBtn = page.locator('dialog[open] button', { hasText: "Đóng" });
+        if (await closeBtn.isVisible().catch(() => false)) {
+          await closeBtn.click();
+          await page.locator("iframe").waitFor({ state: "detached" }).catch(() => {});
+        }
+      }
+    }
+    if (newItemsChecked > 0) {
+      record(
+        "explore-wave7-19-new-items",
+        newItemsPassed === newItemsChecked ? "PASS" : "FAIL",
+        `${newItemsPassed}/${newItemsChecked} newly synced items hydrated in Explore Try-live iframe with 0 HTTP 404s`,
+      );
+    }
   }
 
   // =========================================================================
@@ -556,11 +622,16 @@ try {
   record("themes-specimen-and-reset", "PASS", "Switched specimen, toggled button, reset restored Thẻ nhỏ");
 
   await page.goto(origin + "/mcp");
+  await page.getByRole("button", { name: /^nibble-ui/ }).click();
+  assert.match(await page.locator('div[role="status"]').innerText(), /12 \/ 62/);
+  const nibbleSkillText = await page.locator("main").innerText();
+  assert.ok(nibbleSkillText.includes("npx @nibble-ui/cli skill add nbl-pixel-dither"), "Expected @nibble-ui/cli skill command on /mcp");
+  assert.ok(!nibbleSkillText.includes("@trungtien-org/nibble-ui-cli"), "Unexpected stale @trungtien-org/nibble-ui-cli on /mcp");
   await page.locator('input[type="search"]').fill("zzz_no_such_skill");
   assert.match(await page.locator('div[role="status"]').innerText(), /0 \/ 62/);
   await page.getByRole("button", { name: "Đặt lại bộ lọc" }).click();
   assert.match(await page.locator('div[role="status"]').innerText(), /62 \/ 62/);
-  record("mcp-skill-search-empty-reset", "PASS", "0/62 empty state -> Reset filters -> 62/62 skills");
+  record("mcp-skill-search-empty-reset", "PASS", "nibble-ui 12/62 uses @nibble-ui/cli; 0/62 empty state -> Reset -> 62/62 skills");
 
   // =========================================================================
   // 7. MOBILE 390x844 & 320x568 — ALL 7 SYSTEMS + 4 TASKS UNCLIPPED + FIRST CARD ABOVE FOLD

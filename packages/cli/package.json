@@ -1,7 +1,7 @@
 {
   "name": "@trungtien-org/ui-cli",
   "version": "1.2.0",
-  "description": "Unified CLI and single stdio MCP server for all 7 trungtien-org UI libraries (824 shadcn registry items, 35 themes, 20 cross-world comparisons, 62 AI skills)",
+  "description": "Unified CLI and single stdio MCP server for all 7 trungtien-org UI libraries (843 shadcn registry items, 35 themes, 20 cross-world comparisons, 62 AI skills)",
   "license": "MIT",
   "author": "trungtien-org",
   "homepage": "https://trungtien-org.github.io/",

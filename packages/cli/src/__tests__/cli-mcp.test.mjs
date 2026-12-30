@@ -60,6 +60,7 @@ test("CLI runs standalone from /tmp and reports 7 libs, all registry items, 35 t
   assert.equal(libs.count, 7);
 
   const list = JSON.parse(runCli(["list", "--json"]));
+  assert.equal(list.count, 843);
   assert.equal(list.count, catalog.items.length);
 
   const search = JSON.parse(runCli(["search", "kanban", "--json"]));
@@ -71,12 +72,23 @@ test("CLI runs standalone from /tmp and reports 7 libs, all registry items, 35 t
 
   const skills = JSON.parse(runCli(["skill", "list", "--json"]));
   assert.equal(skills.count, 62);
+  const nibbleSkills = skills.skills.filter((s) => s.lib === "nibble-ui");
+  assert.equal(nibbleSkills.length, 12);
+  for (const s of nibbleSkills) {
+    assert.equal(s.installCmd, `npx @nibble-ui/cli skill add ${s.name}`);
+  }
 
   const dryAdd = JSON.parse(runCli(["add", "prism-ui/optical-card", "--dry-run"]));
   assert.equal(dryAdd.jsonUrl, "https://trungtien-org.github.io/prism-ui/r/optical-card.json");
   assert.equal(
     dryAdd.command,
     "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+  );
+
+  const wave7DryAdd = JSON.parse(runCli(["add", "gov-ui/appointment-booking", "--dry-run"]));
+  assert.equal(
+    wave7DryAdd.jsonUrl,
+    "https://trungtien-org.github.io/gov-ui/r/appointment-booking.json",
   );
 });
 
@@ -109,6 +121,7 @@ test("MCP server supports NDJSON from /tmp with 8 tools and 3 resources", () => 
   assert.equal(libs.stats.comparisonCount, 20);
 
   const comps = JSON.parse(responses[4].result.content[0].text);
+  assert.equal(comps.count, 843);
   assert.equal(comps.count, catalog.items.length);
 
   const cmp = JSON.parse(responses[5].result.content[0].text);
@@ -116,6 +129,11 @@ test("MCP server supports NDJSON from /tmp with 8 tools and 3 resources", () => 
 
   const skills = JSON.parse(responses[6].result.content[0].text);
   assert.equal(skills.count, 62);
+  const mcpNibbleSkills = skills.skills.filter((s) => s.lib === "nibble-ui");
+  assert.equal(mcpNibbleSkills.length, 12);
+  for (const s of mcpNibbleSkills) {
+    assert.equal(s.installCmd, `npx @nibble-ui/cli skill add ${s.name}`);
+  }
 
   const themes = JSON.parse(responses[7].result.content[0].text);
   assert.equal(themes.count, 35);

@@ -1260,8 +1260,8 @@ async function main() {
   if (catalog.stats.libraryCount !== 7) {
     throw new Error(`Expected 7 libraries, got ${catalog.stats.libraryCount}`);
   }
-  if (catalog.stats.itemCount < 824) {
-    throw new Error(`Expected at least 824 items, got ${catalog.stats.itemCount}`);
+  if (catalog.stats.itemCount < 843) {
+    throw new Error(`Expected at least 843 items, got ${catalog.stats.itemCount}`);
   }
   if (catalog.stats.themeCount !== 35) {
     throw new Error(`Expected 35 themes, got ${catalog.stats.themeCount}`);

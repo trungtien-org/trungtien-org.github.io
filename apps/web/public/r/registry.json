@@ -2990,6 +2990,21 @@
       }
     },
     {
+      "name": "dial-ui--channel-strip",
+      "type": "registry:block",
+      "title": "[Dial UI] ChannelStrip",
+      "description": "Studio mixing console channel strip combining input gain trim, pan encoder, illuminated Mute/Solo/Rec switches, vertical unity-detent fader, and segmented LED peak meter.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/channel-strip.json"
+      ],
+      "docs": "https://trungtien-org.github.io/dial-ui/docs/channel-strip",
+      "meta": {
+        "library": "dial-ui",
+        "slug": "channel-strip",
+        "canonicalUrl": "https://trungtien-org.github.io/dial-ui/r/channel-strip.json"
+      }
+    },
+    {
       "name": "dial-ui--control-center",
       "type": "registry:block",
       "title": "[Dial UI] ControlCenter",
@@ -3290,6 +3305,21 @@
       }
     },
     {
+      "name": "dial-ui--modulation-matrix",
+      "type": "registry:block",
+      "title": "[Dial UI] ModulationMatrix",
+      "description": "Bipolar synth modulation routing matrix mapping modulation sources (LFO, ENV, VEL, XY) to target destinations with click/arrow bipolar depth cells (-100%..+100%), bypass, and clear controls.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/modulation-matrix.json"
+      ],
+      "docs": "https://trungtien-org.github.io/dial-ui/docs/modulation-matrix",
+      "meta": {
+        "library": "dial-ui",
+        "slug": "modulation-matrix",
+        "canonicalUrl": "https://trungtien-org.github.io/dial-ui/r/modulation-matrix.json"
+      }
+    },
+    {
       "name": "dial-ui--notification-center",
       "type": "registry:block",
       "title": "[Dial UI] NotificationCenter",
@@ -3545,6 +3575,21 @@
       }
     },
     {
+      "name": "dial-ui--transport-bar",
+      "type": "registry:block",
+      "title": "[Dial UI] TransportBar",
+      "description": "Standalone DAW and hardware sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome, live tabular timecode, BPM stepper, and Tap Tempo.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/transport-bar.json"
+      ],
+      "docs": "https://trungtien-org.github.io/dial-ui/docs/transport-bar",
+      "meta": {
+        "library": "dial-ui",
+        "slug": "transport-bar",
+        "canonicalUrl": "https://trungtien-org.github.io/dial-ui/r/transport-bar.json"
+      }
+    },
+    {
       "name": "dial-ui--uptime-heatmap",
       "type": "registry:block",
       "title": "[Dial UI] UptimeHeatmap",
@@ -3587,6 +3632,21 @@
         "library": "dial-ui",
         "slug": "weather-instrument",
         "canonicalUrl": "https://trungtien-org.github.io/dial-ui/r/weather-instrument.json"
+      }
+    },
+    {
+      "name": "dial-ui--xy-pad",
+      "type": "registry:block",
+      "title": "[Dial UI] XYPad",
+      "description": "Tactile 2D vector modulation pad with pointer-capture drag, phosphor crosshair trail, optional spring-return, axis locking, keyboard arrows with Shift fine-tuning, and Web Audio feedback.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/xy-pad.json"
+      ],
+      "docs": "https://trungtien-org.github.io/dial-ui/docs/xy-pad",
+      "meta": {
+        "library": "dial-ui",
+        "slug": "xy-pad",
+        "canonicalUrl": "https://trungtien-org.github.io/dial-ui/r/xy-pad.json"
       }
     },
     {
@@ -3797,6 +3857,21 @@
         "library": "folio-ui",
         "slug": "button",
         "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/button.json"
+      }
+    },
+    {
+      "name": "folio-ui--byline",
+      "type": "registry:ui",
+      "title": "[Folio UI] Byline",
+      "description": "Editorial author byline and contributor strip with monogram avatar, beat/role, dateline, date, and reading time.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/byline.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/byline",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "byline",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/byline.json"
       }
     },
     {
@@ -4085,6 +4160,21 @@
       }
     },
     {
+      "name": "folio-ui--footnote",
+      "type": "registry:ui",
+      "title": "[Folio UI] Footnote",
+      "description": "Accessible editorial footnote reference markers with inline disclosure preview and bidirectional endnote list.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/footnote.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/footnote",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "footnote",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/footnote.json"
+      }
+    },
+    {
       "name": "folio-ui--form-field",
       "type": "registry:ui",
       "title": "[Folio UI] Form Field",
@@ -4307,6 +4397,21 @@
         "library": "folio-ui",
         "slug": "rating",
         "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/rating.json"
+      }
+    },
+    {
+      "name": "folio-ui--reading-progress",
+      "type": "registry:ui",
+      "title": "[Folio UI] Reading Progress",
+      "description": "Editorial reading progress hairline and folio page counter with controlled or scroll-linked tracking.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/reading-progress.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/reading-progress",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "reading-progress",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/reading-progress.json"
       }
     },
     {
@@ -4640,6 +4745,21 @@
       }
     },
     {
+      "name": "folio-ui--article-header",
+      "type": "registry:block",
+      "title": "[Folio UI] Article Header",
+      "description": "Editorial magazine article opener with section kicker, headline, standfirst deck, byline, and optional plate slot.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/article-header.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/article-header",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "article-header",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/article-header.json"
+      }
+    },
+    {
       "name": "folio-ui--audio-article-player",
       "type": "registry:block",
       "title": "[Folio UI] Audio Article Player",
@@ -4940,6 +5060,21 @@
       }
     },
     {
+      "name": "folio-ui--issue-cover",
+      "type": "registry:block",
+      "title": "[Folio UI] Issue Cover",
+      "description": "Print magazine and journal cover frame with masthead nameplate, issue metadata, artwork plate, and featured cover lines.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/issue-cover.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/issue-cover",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "issue-cover",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/issue-cover.json"
+      }
+    },
+    {
       "name": "folio-ui--kanban-board",
       "type": "registry:block",
       "title": "[Folio UI] Kanban Board",
@@ -5015,6 +5150,21 @@
       }
     },
     {
+      "name": "folio-ui--page-spread",
+      "type": "registry:block",
+      "title": "[Folio UI] Page Spread",
+      "description": "Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/page-spread.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/page-spread",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "page-spread",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/page-spread.json"
+      }
+    },
+    {
       "name": "folio-ui--palette-picker",
       "type": "registry:block",
       "title": "[Folio UI] Palette Picker",
@@ -5072,6 +5222,21 @@
         "library": "folio-ui",
         "slug": "pricing-table",
         "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/pricing-table.json"
+      }
+    },
+    {
+      "name": "folio-ui--print-preview",
+      "type": "registry:block",
+      "title": "[Folio UI] Print Preview",
+      "description": "Isolated browser print-proof previewer with true paper aspect ratios (A5/A4/Letter/Broadsheet), outer bleed vs. inner safe-area guides in mm, trim crop marks, grayscale check, and scoped @page printing.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/print-preview.json"
+      ],
+      "docs": "https://trungtien-org.github.io/folio-ui/docs/print-preview",
+      "meta": {
+        "library": "folio-ui",
+        "slug": "print-preview",
+        "canonicalUrl": "https://trungtien-org.github.io/folio-ui/r/print-preview.json"
       }
     },
     {
@@ -6457,8 +6622,8 @@
     {
       "name": "inkwell-ui--doodle-annotations",
       "type": "registry:block",
-      "title": "[Inkwell UI] DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote",
-      "description": "Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations.",
+      "title": "[Inkwell UI] DoodleUnderline, DoodleCircle, HighlighterMark, MarginNote, StickyNote, PaperTape & DoodleConnector",
+      "description": "Hand-drawn underlines, organic hand-circled emphasis loops, translucent watercolor highlighters, editorial margin annotations, taped field-journal sticky notes, and curved SVG callout connectors.",
       "registryDependencies": [
         "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json"
       ],
@@ -7145,6 +7310,21 @@
       }
     },
     {
+      "name": "prism-ui--adaptive-surface",
+      "type": "registry:ui",
+      "title": "[Prism UI] AdaptiveSurface",
+      "description": "Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/adaptive-surface.json"
+      ],
+      "docs": "https://trungtien-org.github.io/prism-ui/docs/adaptive-surface",
+      "meta": {
+        "library": "prism-ui",
+        "slug": "adaptive-surface",
+        "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/adaptive-surface.json"
+      }
+    },
+    {
       "name": "prism-ui--alert",
       "type": "registry:ui",
       "title": "[Prism UI] Alert",
@@ -7490,6 +7670,21 @@
       }
     },
     {
+      "name": "prism-ui--depth-slider",
+      "type": "registry:ui",
+      "title": "[Prism UI] DepthSlider",
+      "description": "Calibrated studio parameter slider for light azimuth, intensity, elevation, or blur depth with tabular readout, scale ticks, and keyboard precision.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/depth-slider.json"
+      ],
+      "docs": "https://trungtien-org.github.io/prism-ui/docs/depth-slider",
+      "meta": {
+        "library": "prism-ui",
+        "slug": "depth-slider",
+        "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/depth-slider.json"
+      }
+    },
+    {
       "name": "prism-ui--dialog",
       "type": "registry:ui",
       "title": "[Prism UI] Dialog",
@@ -7715,6 +7910,21 @@
       }
     },
     {
+      "name": "prism-ui--material-picker",
+      "type": "registry:ui",
+      "title": "[Prism UI] MaterialPicker",
+      "description": "Tactile 5-material switcher for Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian with physical surface swatches and optional Light/Dark toggle.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/material-picker.json"
+      ],
+      "docs": "https://trungtien-org.github.io/prism-ui/docs/material-picker",
+      "meta": {
+        "library": "prism-ui",
+        "slug": "material-picker",
+        "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/material-picker.json"
+      }
+    },
+    {
       "name": "prism-ui--meter",
       "type": "registry:ui",
       "title": "[Prism UI] OpticalMeter",
@@ -7868,7 +8078,7 @@
       "name": "prism-ui--secret-field",
       "type": "registry:ui",
       "title": "[Prism UI] SecretField",
-      "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action.",
+      "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy with real failure feedback, and optional regenerate action.",
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/secret-field.json"
       ],
@@ -8318,7 +8528,7 @@
       "name": "prism-ui--export-panel",
       "type": "registry:block",
       "title": "[Prism UI] ExportPanel",
-      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback.",
+      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, React JSX, and CLI with live Light Rig sync, real clipboard feedback, and file download.",
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/export-panel.json"
       ],
@@ -8387,6 +8597,21 @@
         "library": "prism-ui",
         "slug": "full-chat",
         "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/full-chat.json"
+      }
+    },
+    {
+      "name": "prism-ui--glass-inspector",
+      "type": "registry:block",
+      "title": "[Prism UI] GlassInspector",
+      "description": "Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/glass-inspector.json"
+      ],
+      "docs": "https://trungtien-org.github.io/prism-ui/docs/glass-inspector",
+      "meta": {
+        "library": "prism-ui",
+        "slug": "glass-inspector",
+        "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/glass-inspector.json"
       }
     },
     {
@@ -8618,7 +8843,7 @@
       "name": "prism-ui--prompt-library",
       "type": "registry:block",
       "title": "[Prism UI] PromptLibrary",
-      "description": "Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy.",
+      "description": "Filterable optical prompt template gallery with category chips, instant search, and one-click clipboard copy with honest error feedback.",
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/prompt-library.json"
       ],
@@ -8702,6 +8927,21 @@
         "library": "prism-ui",
         "slug": "spatial-notification-stack",
         "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/spatial-notification-stack.json"
+      }
+    },
+    {
+      "name": "prism-ui--spatial-toolbar",
+      "type": "registry:block",
+      "title": "[Prism UI] SpatialToolbar",
+      "description": "Slim floating optical studio toolbar with active tool states, grouped dividers, trailing telemetry readout, and reduced-transparency fallback.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/spatial-toolbar.json"
+      ],
+      "docs": "https://trungtien-org.github.io/prism-ui/docs/spatial-toolbar",
+      "meta": {
+        "library": "prism-ui",
+        "slug": "spatial-toolbar",
+        "canonicalUrl": "https://trungtien-org.github.io/prism-ui/r/spatial-toolbar.json"
       }
     },
     {
@@ -10115,6 +10355,21 @@
       }
     },
     {
+      "name": "forma-ui--layout-ruler",
+      "type": "registry:block",
+      "title": "[Forma UI] LayoutRuler",
+      "description": "Interactive Swiss architectural grid and caliper ruler for inspecting asymmetric column spans, gutters, and 4px/8px baseline rhythm.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/layout-ruler.json"
+      ],
+      "docs": "https://trungtien-org.github.io/forma-ui/docs/layout-ruler",
+      "meta": {
+        "library": "forma-ui",
+        "slug": "layout-ruler",
+        "canonicalUrl": "https://trungtien-org.github.io/forma-ui/r/layout-ruler.json"
+      }
+    },
+    {
       "name": "forma-ui--leaderboard",
       "type": "registry:block",
       "title": "[Forma UI] Leaderboard",
@@ -10472,6 +10727,21 @@
         "library": "forma-ui",
         "slug": "tui-status-bar",
         "canonicalUrl": "https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json"
+      }
+    },
+    {
+      "name": "forma-ui--type-scale",
+      "type": "registry:block",
+      "title": "[Forma UI] TypeScale",
+      "description": "Interactive typographic scale specimen with harmonic ratios (DIN √2, Perfect Fourth, Major Third), live Vietnamese diacritic preview, and computed px/rem/line-height telemetry.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/type-scale.json"
+      ],
+      "docs": "https://trungtien-org.github.io/forma-ui/docs/type-scale",
+      "meta": {
+        "library": "forma-ui",
+        "slug": "type-scale",
+        "canonicalUrl": "https://trungtien-org.github.io/forma-ui/r/type-scale.json"
       }
     },
     {
@@ -11003,7 +11273,7 @@
       "name": "gov-ui--error-summary",
       "type": "registry:ui",
       "title": "[Gov UI] Error Summary (GOV.UK)",
-      "description": "GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics.",
+      "description": "GOV.UK-style form error summary box linking directly to each invalid field with accessible alert semantics.",
       "registryDependencies": [
         "https://trungtien-org.github.io/gov-ui/r/error-summary.json"
       ],
@@ -11672,6 +11942,21 @@
         "library": "gov-ui",
         "slug": "app-shell",
         "canonicalUrl": "https://trungtien-org.github.io/gov-ui/r/app-shell.json"
+      }
+    },
+    {
+      "name": "gov-ui--appointment-booking",
+      "type": "registry:block",
+      "title": "[Gov UI] Appointment Booking",
+      "description": "Accessible slot selection and local appointment review for a public service counter. No personal information or network requests.",
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/appointment-booking.json"
+      ],
+      "docs": "https://trungtien-org.github.io/gov-ui/docs/appointment-booking",
+      "meta": {
+        "library": "gov-ui",
+        "slug": "appointment-booking",
+        "canonicalUrl": "https://trungtien-org.github.io/gov-ui/r/appointment-booking.json"
       }
     },
     {

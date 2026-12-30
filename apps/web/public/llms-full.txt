@@ -1,6 +1,6 @@
 # trungtien-org UI Ecosystem (v1.2.0)
 
-> Unified discovery portal, registry meta-index, CLI and single stdio MCP server for all 7 independent React 19 + Tailwind CSS v4 UI libraries by trungtien-org (824 shadcn registry items, 35 themes × Light/Dark = 70 modes, 62 modular AI skills).
+> Unified discovery portal, registry meta-index, CLI and single stdio MCP server for all 7 independent React 19 + Tailwind CSS v4 UI libraries by trungtien-org (843 shadcn registry items, 35 themes × Light/Dark = 70 modes, 62 modular AI skills).
 
 ## Machine-Readable Endpoints
 - Portal: https://trungtien-org.github.io/
@@ -12,11 +12,11 @@
 ```bash
 # List all 7 libraries
 trungtien-ui libs
-# Search across all 824 registry items
+# Search across all 843 registry items
 trungtien-ui search kanban
 # Install any component via canonical shadcn registry URL
 trungtien-ui add prism-ui/optical-card
-# Start single stdio MCP server covering all 824 items, 20 cross-world comparisons & 62 skills
+# Start single stdio MCP server covering all 843 items, 20 cross-world comparisons & 62 skills
 trungtien-ui mcp
 ```
 
@@ -30,7 +30,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/nibble-ui/llms.txt
 - Repository: https://github.com/trungtien-org/nibble-ui
 
-### Dial UI (`dial-ui` v2.4.0) — 114 items · 5 themes · 8 skills
+### Dial UI (`dial-ui` v2.4.0) — 118 items · 5 themes · 8 skills
 - Summary: Tactile hardware, industrial design & analog synth UI with rotary/catenary physics, zero-asset mechanical acoustics & 71 vector icons.
 - Themes: `rams`, `field`, `eurorack`, `avionics`, `oscilloscope`
 - Live Showcase: https://trungtien-org.github.io/dial-ui/
@@ -38,7 +38,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/dial-ui/llms.txt
 - Repository: https://github.com/trungtien-org/dial-ui
 
-### Folio UI (`folio-ui` v2.4.0) — 118 items · 5 themes · 8 skills
+### Folio UI (`folio-ui` v2.4.0) — 125 items · 5 themes · 8 skills
 - Summary: Tactile print, paper craft & editorial publishing UI across Risograph, Broadsheet, Notebook, Blueprint & Zine with Vietnamese typography.
 - Themes: `risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`
 - Live Showcase: https://trungtien-org.github.io/folio-ui/
@@ -54,7 +54,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/inkwell-ui/llms.txt
 - Repository: https://github.com/trungtien-org/inkwell-ui
 
-### Prism UI (`prism-ui` v2.4.0) — 113 items · 5 themes · 10 skills
+### Prism UI (`prism-ui` v2.4.0) — 118 items · 5 themes · 10 skills
 - Summary: Optical glass, pointer-reactive light rig & tactile architectural materials across Liquid Glass, Acrylic, Ceramic, Anodized & Obsidian.
 - Themes: `liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`
 - Live Showcase: https://trungtien-org.github.io/prism-ui/
@@ -62,7 +62,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/prism-ui/llms.txt
 - Repository: https://github.com/trungtien-org/prism-ui
 
-### Forma UI (`forma-ui` v2.4.0) — 117 items · 5 themes · 8 skills
+### Forma UI (`forma-ui` v2.4.0) — 119 items · 5 themes · 8 skills
 - Summary: Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster UI with Solari SplitFlapBoard, SBB RailwayClock & 12-col grid.
 - Themes: `swiss`, `bauhaus`, `brutal`, `tui`, `poster`
 - Live Showcase: https://trungtien-org.github.io/forma-ui/
@@ -70,7 +70,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/forma-ui/llms.txt
 - Repository: https://github.com/trungtien-org/forma-ui
 
-### Gov UI (`gov-ui` v2.3.1) — 123 items · 5 themes · 8 skills
+### Gov UI (`gov-ui` v2.3.1) — 124 items · 5 themes · 8 skills
 - Summary: Authoritative WCAG 2.2 AA/AAA UI for Universities, Research Institutes, Public Services & Government with Decree 30/2020/ND-CP A4 print.
 - Themes: `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc`
 - Live Showcase: https://trungtien-org.github.io/gov-ui/
@@ -206,7 +206,7 @@ trungtien-ui mcp
 - `gov-ui/gov-admin-ops-density` (High-Density QLVB & Admin Operations Workbenches): Configure compact 8-hour admin-ops tables, dispatch Kanban boards, split panes, and audit logs without visual clutter.
 - `gov-ui/gov-mcp-registry` (Gov UI CLI, shadcn Registry & MCP Integration): Install Gov UI items via CLI or shadcn registry JSON, run stdio MCP server, and validate 100% showcase coverage.
 
-## Complete Registry Index (824 Items)
+## Complete Registry Index (843 Items)
 
 ### Nibble UI (125 items)
 - `nibble-ui/nibble-styles` [registry:style] — Nibble Styles & Themes: Core --nb-* CSS tokens, 4 micro-pixel densities, PixelCursor, pixel primitives (.nb-surface, .nb-frame, .nb-inset, .nb-interactive, .nb-titlebar), CRT overlay, and all 5 pixel themes (8bit, gameboy, rpg, win98, neo) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json`
@@ -335,7 +335,7 @@ trungtien-ui mcp
 - `nibble-ui/timeline` [registry:block] — Stepper & Activity Feed: Multi-era pixel workflow Stepper (horizontal/vertical) and filterable ActivityFeed timeline with semantic pixel markers. | `npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/timeline.json`
 - `nibble-ui/uptime-heatmap` [registry:block] — Uptime Bar & Pixel Heatmap: Service status uptime bar (30-60 days) with day detail inspector and GitHub-style pixel contribution heatmap with 5 theme-aware intensity levels. | `npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/uptime-heatmap.json`
 
-### Dial UI (114 items)
+### Dial UI (118 items)
 - `dial-ui/dial-styles` [registry:style] — Dial Styles & 5 Hardware Themes: Core --dial-* CSS tokens, tactile hardware primitives (.dial-chassis, .dial-panel, .dial-recessed, .dial-screen, .dial-grille, .dial-graticule), and all 5 industrial themes (rams, field, eurorack, avionics, oscilloscope) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/dial-styles.json`
 - `dial-ui/dial-provider` [registry:ui] — DialProvider, Physics & Web Audio Synth: Context provider managing 5 hardware eras, light/dark modes, density, tactileFeel, OS prefers-reduced-motion sync, scoped preview stages (target='self'), catenary/spring physics, and zero-asset procedural Web Audio synthesis. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/dial-provider.json`
 - `dial-ui/dial-icons` [registry:ui] — Dial Technical Vector Icons (71): 71 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/dial-icons.json`
@@ -410,6 +410,7 @@ trungtien-ui mcp
 - `dial-ui/app-shell` [registry:block] — AppShell: Complete hardware workstation layout featuring collapsible rail sidebar, anodized topbar, status LEDs, and main rack viewport. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/app-shell.json`
 - `dial-ui/audio-deck-player` [registry:block] — AudioDeckPlayer: Tactile studio tape/deck synthesizer player with real procedural Web Audio chord playback, live SVG waveform bars, scrub slider, and track selector. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/audio-deck-player.json`
 - `dial-ui/auth-card` [registry:block] — AuthCard: Precision operator access console supporting Credentials and 6-digit Security PIN authentication tabs with status LED feedback. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/auth-card.json`
+- `dial-ui/channel-strip` [registry:block] — ChannelStrip: Studio mixing console channel strip combining input gain trim, pan encoder, illuminated Mute/Solo/Rec switches, vertical unity-detent fader, and segmented LED peak meter. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/channel-strip.json`
 - `dial-ui/control-center` [registry:block] — ControlCenter: Teenage Engineering OP-1 / Field-inspired quick control deck combining wireless/audio/sync switches with calibrated luminance and output gain sliders. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/control-center.json`
 - `dial-ui/data-flow` [registry:block] — DataFlow: Interactive hardware signal-routing node graph with smooth bezier bus traces, animated signal pulses, and live node telemetry inspection. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/data-flow.json`
 - `dial-ui/data-table` [registry:block] — DataTable: Precision hardware telemetry DataTable with sortable columns, live search, row selection checkboxes, pagination, and tabular readouts. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/data-table.json`
@@ -430,6 +431,7 @@ trungtien-ui mcp
 - `dial-ui/leaderboard` [registry:block] — Leaderboard: Precision hardware performance standings rack with rank badges, segmented score meters, and metric sorting. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/leaderboard.json`
 - `dial-ui/led-indicator` [registry:block] — LedIndicator: Recessed anodized bezel LED lamp with diffuse radial glow and optional pulse state. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/led-indicator.json`
 - `dial-ui/marketing-showcase` [registry:block] — MarketingShowcase: Industrial Bento product showcase combining feature spec modules, live telemetry proof metrics, and engineer quotes. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/marketing-showcase.json`
+- `dial-ui/modulation-matrix` [registry:block] — ModulationMatrix: Bipolar synth modulation routing matrix mapping modulation sources (LFO, ENV, VEL, XY) to target destinations with click/arrow bipolar depth cells (-100%..+100%), bypass, and clear controls. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/modulation-matrix.json`
 - `dial-ui/notification-center` [registry:block] — NotificationCenter: Centralized hardware annunciator inbox with All/Unread/Alert filters, mark-all-read action, and individual acknowledgement. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/notification-center.json`
 - `dial-ui/oscilloscope-canvas` [registry:block] — OscilloscopeCanvas: Tektronix-inspired HiDPI smooth vector CRT oscilloscope with 10×8 technical graticule, phosphor persistence glow, multiple waveforms, FM synthesis, Lissajous XY mode, and freeze toggle. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/oscilloscope-canvas.json`
 - `dial-ui/palette-picker` [registry:block] — PalettePicker: Industrial hardware chassis finish & anodization swatch selector with live material inspection and hex token copy. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/palette-picker.json`
@@ -447,11 +449,13 @@ trungtien-ui mcp
 - `dial-ui/theme-console` [registry:block] — ThemeConsole: Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle. Adapts cleanly on narrow mobile viewports so every era and active selection remains visible. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/theme-console.json`
 - `dial-ui/timeline` [registry:block] — Timeline: Precision technical event log and calibration rail displaying timestamped milestones, status LEDs, and metadata. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/timeline.json`
 - `dial-ui/toggle-guard-switch` [registry:block] — ToggleGuardSwitch: Avionics-inspired two-step safety toggle switch with flip-up hazard-striped guard cover, heavy bat-handle lever, illuminated armed LED, and procedural guard/relay acoustics. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/toggle-guard-switch.json`
+- `dial-ui/transport-bar` [registry:block] — TransportBar: Standalone DAW and hardware sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome, live tabular timecode, BPM stepper, and Tap Tempo. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/transport-bar.json`
 - `dial-ui/uptime-heatmap` [registry:block] — UptimeHeatmap: 90-day luminous hardware LED uptime matrix with hover/focus telemetry inspector showing uptime percentage and incident count. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/uptime-heatmap.json`
 - `dial-ui/vu-meter` [registry:block] — VuMeter: Dual-mode VU meter supporting analog moving-coil needle with spring-damper physics and segmented LED peak-hold bar. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/vu-meter.json`
 - `dial-ui/weather-instrument` [registry:block] — WeatherInstrument: Precision meteorological barometer, thermometer, and wind-vane hardware station with selectable field locations. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/weather-instrument.json`
+- `dial-ui/xy-pad` [registry:block] — XYPad: Tactile 2D vector modulation pad with pointer-capture drag, phosphor crosshair trail, optional spring-return, axis locking, keyboard arrows with Shift fine-tuning, and Web Audio feedback. | `npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/xy-pad.json`
 
-### Folio UI (118 items)
+### Folio UI (125 items)
 - `folio-ui/folio-styles` [registry:style] — Folio Styles & 5 Print Materials: Core --folio-* CSS tokens, GPU-safe tiled SVG feTurbulence paper grain, print primitives (.folio-paper, .folio-sheet, .folio-overprint, .folio-drop-cap, .folio-highlight), and 5 materials (risograph, broadsheet, notebook, blueprint, zine) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-styles.json`
 - `folio-ui/folio-provider` [registry:ui] — FolioProvider, Paper Audio & Halftone Engine: Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, prefers-reduced-motion & prefers-color-scheme, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json`
 - `folio-ui/folio-icons` [registry:ui] — Folio Editorial Ink Icons (52 × 24×24): 52 custom hand-crafted 24x24 editorial, printmaking, stationery & drafting SVG icons with FOLIO_ICONS map and category metadata. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-icons.json`
@@ -466,6 +470,7 @@ trungtien-ui mcp
 - `folio-ui/badge` [registry:ui] — Badge: Editorial press stamp, catalog tag, and ink-spot badge across 5 materials. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/badge.json`
 - `folio-ui/breadcrumb` [registry:ui] — Breadcrumb: Editorial section path breadcrumb with hairline slash dividers. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/breadcrumb.json`
 - `folio-ui/button` [registry:ui] — Button: Tactile paper-press button with primary, outline, ghost, editorial, ink, and destructive variants. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/button.json`
+- `folio-ui/byline` [registry:ui] — Byline: Editorial author byline and contributor strip with monogram avatar, beat/role, dateline, date, and reading time. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/byline.json`
 - `folio-ui/calendar` [registry:ui] — Calendar: Tear-off archival press & Midori monthly calendar sheet with date selection and issue highlights. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/calendar.json`
 - `folio-ui/callout` [registry:ui] — Margin Callout: Hairline editorial callout note for corrections, printer's proofs, and archival remarks with smooth dismiss fold. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/callout.json`
 - `folio-ui/card` [registry:ui] — Card: Tactile printed sheet card with header, folio number, title, description, content, and footer. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/card.json`
@@ -485,6 +490,7 @@ trungtien-ui mcp
 - `folio-ui/empty-state` [registry:ui] — Empty State: Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/empty-state.json`
 - `folio-ui/file-dropzone` [registry:ui] — File Dropzone: Manuscript & press plate drop tray with architectural crop-mark corners, drag highlight, and uploaded proof list. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/file-dropzone.json`
 - `folio-ui/floating-action-bar` [registry:ui] — Floating Action Bar: Contextual bulk-selection toolbar with flex centering, safe-area padding, Escape dismissal, and asymmetric open/close motion. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/floating-action-bar.json`
+- `folio-ui/footnote` [registry:ui] — Footnote: Accessible editorial footnote reference markers with inline disclosure preview and bidirectional endnote list. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/footnote.json`
 - `folio-ui/form-field` [registry:ui] — Form Field: Editorial form field wrapper with label, optional catalog code, required indicator, margin hint, and errata validation text. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/form-field.json`
 - `folio-ui/hold-button` [registry:ui] — Hold Button: Press-and-hold confirmation button with rising soy-ink fill progress and rubber-stamp audio thud on completion. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/hold-button.json`
 - `folio-ui/hover-card` [registry:ui] — Hover Card: Accessible Base UI citation/glossary preview card on hover. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/hover-card.json`
@@ -500,6 +506,7 @@ trungtien-ui mcp
 - `folio-ui/progress` [registry:ui] — Progress: Accessible Base UI press-run progress bar with halftone track texture. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/progress.json`
 - `folio-ui/radio-group` [registry:ui] — Radio Group: Accessible Base UI radio group styled like archival catalog checkboxes. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/radio-group.json`
 - `folio-ui/rating` [registry:ui] — Editorial Rating: Print-editorial rating control supporting half-step scores, star/seal/nib glyphs, and full roving keyboard navigation. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/rating.json`
+- `folio-ui/reading-progress` [registry:ui] — Reading Progress: Editorial reading progress hairline and folio page counter with controlled or scroll-linked tracking. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/reading-progress.json`
 - `folio-ui/resizable` [registry:ui] — Resizable: Pointer-draggable editorial column split divider with hairline grip rule and live proportion ratio indicator. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/resizable.json`
 - `folio-ui/scroll-area` [registry:ui] — Scroll Area: Accessible Base UI archival scrollable viewport with slim hairline scrollbar. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/scroll-area.json`
 - `folio-ui/secret-field` [registry:ui] — Secret Field: Archival press key & API secret field with redacted ink masking, show/hide toggle, and one-click copy. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/secret-field.json`
@@ -522,6 +529,7 @@ trungtien-ui mcp
 - `folio-ui/tooltip` [registry:ui] — Tooltip: Accessible Base UI marginalia tooltip on hover or focus. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/tooltip.json`
 - `folio-ui/ai-agent-card` [registry:block] — AI Agent Card: Editorial AI assistant desk card displaying live researching/citing/drafting status, verified source citations, and press controls. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/ai-agent-card.json`
 - `folio-ui/app-shell` [registry:block] — App Shell: Editorial publishing workspace frame combining a collapsible index sidebar, masthead header, paper stage, and colophon status bar. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/app-shell.json`
+- `folio-ui/article-header` [registry:block] — Article Header: Editorial magazine article opener with section kicker, headline, standfirst deck, byline, and optional plate slot. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/article-header.json`
 - `folio-ui/audio-article-player` [registry:block] — Audio Article Player: Narrated editorial article & podcast player with interactive ink-bar waveform scrub, playback speed control, and chapters. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/audio-article-player.json`
 - `folio-ui/auth-card` [registry:block] — Auth Card: Archival reader library card & sign-in/register form with card number stamp, mode switch, and submission feedback. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/auth-card.json`
 - `folio-ui/blueprint-frame` [registry:block] — Blueprint Frame & Title Block: Architectural cyanotype drafting frame with corner crop marks and engineering title block. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/blueprint-frame.json`
@@ -542,15 +550,18 @@ trungtien-ui mcp
 - `folio-ui/folio-theme-switcher` [registry:block] — Folio Theme Switcher: Interactive paper-swatch selector for switching all 5 print materials, Light/Dark, Paper Grain, and Sound FX. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-theme-switcher.json`
 - `folio-ui/full-chat` [registry:block] — Full Chat: Multi-channel newsroom & editorial AI desk chat workspace with channel index, cited replies, and live message composer. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/full-chat.json`
 - `folio-ui/index-card` [registry:block] — Index Card: Archival library index card and tabbed IndexCardDeck with catalog rules and red header line. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/index-card.json`
+- `folio-ui/issue-cover` [registry:block] — Issue Cover: Print magazine and journal cover frame with masthead nameplate, issue metadata, artwork plate, and featured cover lines. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/issue-cover.json`
 - `folio-ui/kanban-board` [registry:block] — Kanban Board: Newsroom & editorial desk Kanban board (Ideas → Editing → Typesetting → Press Ready) with interactive stage movement and quick card entry. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/kanban-board.json`
 - `folio-ui/leaderboard` [registry:block] — Leaderboard: Ranked editorial bestseller and issue leaderboard with Roman ordinal badges, ink coverage bars, and edition metadata. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/leaderboard.json`
 - `folio-ui/margin-note` [registry:block] — Margin Note (Tufte Sidenote): Edward Tufte-inspired sidenote anchored in the desktop margin with graceful inline disclosure on mobile. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/margin-note.json`
 - `folio-ui/marketing-showcase` [registry:block] — Marketing Showcase: Broadsheet editorial feature spread with numbered feature columns, pull quote, specimen metrics, and press CTA bar. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/marketing-showcase.json`
 - `folio-ui/notification-center` [registry:block] — Notification Center: Editorial correspondence & press alerts tray with All/Unread filters, per-item mark-read, and bulk clear. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/notification-center.json`
+- `folio-ui/page-spread` [registry:block] — Page Spread: Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/page-spread.json`
 - `folio-ui/palette-picker` [registry:block] — Palette Picker: Risograph soy-ink swatch book & paper stock picker with live duotone multiply overprint preview and CSS token copy. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/palette-picker.json`
 - `folio-ui/perforated-ticket` [registry:block] — Perforated Ticket: Tactile event or press admission ticket with semicircular punch notches and interactive tear-off stub. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json`
 - `folio-ui/press-terminal` [registry:block] — Press Terminal: Interactive publishing & print-shop command console supporting built-in commands (help, status, proof, inks, clear). | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/press-terminal.json`
 - `folio-ui/pricing-table` [registry:block] — Pricing Table: Print & SaaS subscription tiers with Monthly/Annual billing toggle, savings stamp, editorial feature list, and highlighted patron tier. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/pricing-table.json`
+- `folio-ui/print-preview` [registry:block] — Print Preview: Isolated browser print-proof previewer with true paper aspect ratios (A5/A4/Letter/Broadsheet), outer bleed vs. inner safe-area guides in mm, trim crop marks, grayscale check, and scoped @page printing. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/print-preview.json`
 - `folio-ui/project-checklist` [registry:block] — Project Checklist: Pre-press proofing & QA checklist with pencil strikethrough marks, completion meter, and interactive PASS rubber stamp. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/project-checklist.json`
 - `folio-ui/prompt-library` [registry:block] — Prompt Library: Archival index-card drawer of reusable editorial & AI prompts with category tabs, live search, and instant copy. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/prompt-library.json`
 - `folio-ui/questionnaire` [registry:block] — Questionnaire: Multi-step reader survey and editorial intake slip with step pagination, selectable options, and stamped completion receipt. | `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/questionnaire.json`
@@ -645,7 +656,7 @@ trungtien-ui mcp
 - `inkwell-ui/comic-panel-grid` [registry:block] — ComicPanelGrid & SpeechBubble: Manga & storybook multi-panel grid with inked gutters, caption banners, and speech/thought bubbles. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/comic-panel-grid.json`
 - `inkwell-ui/control-center` [registry:block] — ControlCenter: Live studio control panel for switching 5 art mediums, Light/Dark mode, roughness level, animated strokes, and paper foley audio. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/control-center.json`
 - `inkwell-ui/data-table` [registry:block] — DataTable: Sortable, searchable, selectable, and paginated hand-drawn ledger DataTable built on Inkwell Table. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/data-table.json`
-- `inkwell-ui/doodle-annotations` [registry:block] — DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote: Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json`
+- `inkwell-ui/doodle-annotations` [registry:block] — DoodleUnderline, DoodleCircle, HighlighterMark, MarginNote, StickyNote, PaperTape & DoodleConnector: Hand-drawn underlines, organic hand-circled emphasis loops, translucent watercolor highlighters, editorial margin annotations, taped field-journal sticky notes, and curved SVG callout connectors. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json`
 - `inkwell-ui/execution-trace` [registry:block] — ExecutionTrace: Notebook-styled expandable AI agent reasoning & tool execution waterfall with hand-drawn spine, status badges, and duration metrics. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/execution-trace.json`
 - `inkwell-ui/export-panel` [registry:block] — ExportPanel: Artwork & design token export panel supporting SVG, PNG, and JSON presets with scale, paper-grain toggle, and one-click download. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/export-panel.json`
 - `inkwell-ui/flashcard-deck` [registry:block] — FlashcardDeck: Tactile hand-drawn flip-card study deck for EdTech with spaced-repetition mastery tracking and page-turn audio. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/flashcard-deck.json`
@@ -687,12 +698,13 @@ trungtien-ui mcp
 - `inkwell-ui/window-frame` [registry:block] — WindowFrame: Woodblock & hand-inked gallery window container with sculpted titlebar, minimize/expand toggles, ruled or wash interior, and status footer. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/window-frame.json`
 - `inkwell-ui/woodblock-seal` [registry:block] — WoodblockSeal: Traditional Vietnamese Dong Ho & East Asian carved cinnabar chop stamp supporting custom Vietnamese, Latin, or CJK text. | `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json`
 
-### Prism UI (113 items)
+### Prism UI (118 items)
 - `prism-ui/prism-styles` [registry:style] — Prism Styles & 5 Architectural Materials: Core --prism-* optical CSS tokens, specular rim primitives, WCAG AA contrast floors, reduced-transparency fallbacks, and all 5 physical materials (liquid-glass, acrylic, ceramic, anodized, obsidian) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/prism-styles.json`
 - `prism-ui/prism-provider` [registry:ui] — PrismProvider, LightRig & Acoustic Synth: Context provider managing 5 optical materials, Light/Dark modes, rAF-throttled pointer/ambient/fixed Light Rig CSS variables, SVG refraction filters, OS reduced-motion/transparency listeners, and zero-asset glass/ceramic Web Audio cues. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/prism-provider.json`
 - `prism-ui/prism-icons` [registry:ui] — Prism Geometric Icons (76): 76 sleek minimal 1.65px-stroke geometric SVG icons with PRISM_ICONS map and PRISM_ICON_NAMES export. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/prism-icons.json`
 - `prism-ui/accordion` [registry:ui] — Accordion: Smooth accessible disclosure accordion built on @base-ui/react/accordion. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/accordion.json`
 - `prism-ui/action-button` [registry:ui] — ActionButton: Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/action-button.json`
+- `prism-ui/adaptive-surface` [registry:ui] — AdaptiveSurface: Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/adaptive-surface.json`
 - `prism-ui/alert` [registry:ui] — Alert: High-legibility semantic optical banner alert for info, success, warning, and danger notices. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/alert.json`
 - `prism-ui/alert-dialog` [registry:ui] — AlertDialog: Accessible modal confirmation and alert dialog built on @base-ui/react/alert-dialog with semantic optical tones and acoustic feedback. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/alert-dialog.json`
 - `prism-ui/animated-number` [registry:ui] — AnimatedNumber: Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/animated-number.json`
@@ -716,6 +728,7 @@ trungtien-ui mcp
 - `prism-ui/copy-field` [registry:ui] — CopyField: Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and screen-reader confirmation. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/copy-field.json`
 - `prism-ui/countdown` [registry:ui] — Countdown: Four-tile optical glass and ceramic countdown timer with tabular-nums, specular edges, and live ticking support. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/countdown.json`
 - `prism-ui/date-picker` [registry:ui] — DatePicker: Optical date picker combining a recessed glass trigger, @base-ui/react popover, interactive Calendar, Today shortcut, and clear control. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/date-picker.json`
+- `prism-ui/depth-slider` [registry:ui] — DepthSlider: Calibrated studio parameter slider for light azimuth, intensity, elevation, or blur depth with tabular readout, scale ticks, and keyboard precision. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/depth-slider.json`
 - `prism-ui/dialog` [registry:ui] — Dialog: Floating optical modal dialog with frosted backdrop and specular elevation built on @base-ui/react/dialog. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/dialog.json`
 - `prism-ui/drawer` [registry:ui] — Drawer: Slide-in frosted optical glass drawer from bottom or right edge with tactile grip handle, backdrop blur, and Escape dismissal. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/drawer.json`
 - `prism-ui/dropdown-menu` [registry:ui] — DropdownMenu: Optical contextual dropdown menu built on @base-ui/react/menu. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json`
@@ -731,6 +744,7 @@ trungtien-ui mcp
 - `prism-ui/kbd` [registry:ui] — Kbd: Tactile sculpted keycap badge for keyboard shortcuts. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/kbd.json`
 - `prism-ui/label` [registry:ui] — Label: Accessible optical typography label with optional required indicator and secondary hint badge. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/label.json`
 - `prism-ui/liquid-progress-bar` [registry:ui] — LiquidProgressBar: Signature fluid optical progress tube adapting across all 5 physical materials with specular meniscus highlight. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/liquid-progress-bar.json`
+- `prism-ui/material-picker` [registry:ui] — MaterialPicker: Tactile 5-material switcher for Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian with physical surface swatches and optional Light/Dark toggle. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/material-picker.json`
 - `prism-ui/meter` [registry:ui] — OpticalMeter: Semantic 3-zone capacity meter with GPU scaleX transform fill, optional segmented ticks, and WCAG meter ARIA roles. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/meter.json`
 - `prism-ui/number-stepper` [registry:ui] — NumberStepper: Precision tactile numeric stepper with tabular-nums readout, long-press repeat, keyboard spinbutton semantics, and boundary clamping. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/number-stepper.json`
 - `prism-ui/otp-input` [registry:ui] — OtpInput: Multi-slot optical glass verification code input with paste distribution, Arrow/Backspace navigation, and optional masked mode. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/otp-input.json`
@@ -741,7 +755,7 @@ trungtien-ui mcp
 - `prism-ui/rating` [registry:ui] — PrismRating: Accessible optical star rating control with keyboard radiogroup navigation, pointer-only hover preview, and tabular numeric readout. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/rating.json`
 - `prism-ui/resizable` [registry:ui] — Resizable: Smooth pointer-draggable optical split-pane workspace (ResizableSplit) supporting horizontal or vertical orientation and keyboard resizing. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/resizable.json`
 - `prism-ui/scroll-area` [registry:ui] — ScrollArea: Accessible optical scroll container built on @base-ui/react/scroll-area. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/scroll-area.json`
-- `prism-ui/secret-field` [registry:ui] — SecretField: Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/secret-field.json`
+- `prism-ui/secret-field` [registry:ui] — SecretField: Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy with real failure feedback, and optional regenerate action. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/secret-field.json`
 - `prism-ui/segmented-control` [registry:ui] — OpticalSegmentedControl: Tactile segmented radio group with a GPU-accelerated sliding optical pill, roving tabindex, and concentric radius geometry. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/segmented-control.json`
 - `prism-ui/select` [registry:ui] — Select: Translucent optical select dropdown built on @base-ui/react/select. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/select.json`
 - `prism-ui/separator` [registry:ui] — Separator: Precision hairline specular divider built on @base-ui/react/separator. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/separator.json`
@@ -771,11 +785,12 @@ trungtien-ui mcp
 - `prism-ui/data-flow` [registry:block] — DataFlow: Interactive optical pipeline graph with luminous SVG bezier light beams, selectable refractive nodes, and live telemetry readout. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/data-flow.json`
 - `prism-ui/data-table` [registry:block] — DataTable: Full optical glass and matte ceramic data table with live search filtering, column sorting, multi-row selection, status pills, and pagination. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/data-table.json`
 - `prism-ui/execution-trace` [registry:block] — ExecutionTrace: Step-by-step AI agent execution trace inspector with proportional latency bars, token metrics, status icons, and expandable JSON payload details. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/execution-trace.json`
-- `prism-ui/export-panel` [registry:block] — ExportPanel: Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/export-panel.json`
+- `prism-ui/export-panel` [registry:block] — ExportPanel: Multi-format optical token and component exporter supporting CSS Tokens, JSON, React JSX, and CLI with live Light Rig sync, real clipboard feedback, and file download. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/export-panel.json`
 - `prism-ui/floating-command-orb` [registry:block] — FloatingCommandOrb: Multi-state material-aware AI companion sphere (idle, listening, thinking, speaking) adapting to Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian surfaces. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/floating-command-orb.json`
 - `prism-ui/focus-timer` [registry:block] — FocusTimer: Interactive optical Pomodoro focus ring timer with SVG luminous progress arc, Focus/Break presets, play/pause/reset, and session tracking. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/focus-timer.json`
 - `prism-ui/folder-deck` [registry:block] — FolderDeck: Subtle 3D layered optical glass folder stack with interactive fan-out selection, document counters, and active folder preview. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/folder-deck.json`
 - `prism-ui/full-chat` [registry:block] — FullChat: Multi-room optical AI workspace chat featuring a frosted channel sidebar, model badge, quick prompt chips, and live interactive conversation. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/full-chat.json`
+- `prism-ui/glass-inspector` [registry:block] — GlassInspector: Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/glass-inspector.json`
 - `prism-ui/glass-metric-strip` [registry:block] — GlassMetricStrip: Multi-metric optical KPI strip with crisp SVG sparklines and tabular numerals. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/glass-metric-strip.json`
 - `prism-ui/glass-terminal` [registry:block] — GlassTerminal: Smoked optical glass interactive command-line terminal executing live built-in commands (help, status, theme, ls, prism, clear). | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/glass-terminal.json`
 - `prism-ui/kanban-board` [registry:block] — KanbanBoard: Layered optical glass Kanban board with interactive column transitions, priority tags, quick card creation, and column counters. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/kanban-board.json`
@@ -791,18 +806,19 @@ trungtien-ui mcp
 - `prism-ui/palette-picker` [registry:block] — PalettePicker: Optical lighting and surface tint configurator allowing live switching across all 5 Prism architectural materials, mode toggle, and specular presets. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/palette-picker.json`
 - `prism-ui/pricing-glass-matrix` [registry:block] — PricingGlassMatrix: Commercial-grade tiered pricing matrix with specular highlighted recommended tier and crisp feature checklist. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/pricing-glass-matrix.json`
 - `prism-ui/project-checklist` [registry:block] — ProjectChecklist: Interactive optical milestone checklist with liquid progress indicator, category pills, toggleable tasks, and quick-add input. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/project-checklist.json`
-- `prism-ui/prompt-library` [registry:block] — PromptLibrary: Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/prompt-library.json`
+- `prism-ui/prompt-library` [registry:block] — PromptLibrary: Filterable optical prompt template gallery with category chips, instant search, and one-click clipboard copy with honest error feedback. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/prompt-library.json`
 - `prism-ui/questionnaire` [registry:block] — Questionnaire: Multi-step optical onboarding and calibration wizard with step indicator, selectable glass cards, progress bar, and completion summary. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/questionnaire.json`
 - `prism-ui/refraction-lens` [registry:block] — RefractionLens: Interactive draggable optical glass lens demonstrating curved bevel highlights, backdrop magnification, and optional SVG displacement. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/refraction-lens.json`
 - `prism-ui/smart-device-tile` [registry:block] — SmartDeviceTile: Tactile smart-home optical device control tile with glowing active state, CeramicToggle, and status telemetry. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/smart-device-tile.json`
 - `prism-ui/spatial-dock` [registry:block] — SpatialDock: Floating visionOS-inspired optical glass dock with smooth pointer proximity spring magnification. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-dock.json`
 - `prism-ui/spatial-notification-stack` [registry:block] — SpatialNotificationStack: Layered spatial glass notification stack with expand/collapse physics and unread counters. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-notification-stack.json`
+- `prism-ui/spatial-toolbar` [registry:block] — SpatialToolbar: Slim floating optical studio toolbar with active tool states, grouped dividers, trailing telemetry readout, and reduced-transparency fallback. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-toolbar.json`
 - `prism-ui/spatial-window` [registry:block] — SpatialWindow: Floating visionOS and macOS inspired spatial window frame with frosted titlebar, interactive window controls, toolbar slot, and status bar. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-window.json`
 - `prism-ui/tactile-dial-control` [registry:block] — TactileDialControl: Machined rotary dial control for temperature, dimmer, or audio gain with keyboard arrows and precision SVG arc. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/tactile-dial-control.json`
 - `prism-ui/timeline` [registry:block] — Timeline: Luminous vertical optical timeline with glowing milestone nodes, timestamps, status badges, and optional expandable metadata. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/timeline.json`
 - `prism-ui/uptime-heatmap` [registry:block] — UptimeHeatmap: 90-day optical reliability matrix with luminous status cells, hover specular inspection bar, and aggregate SLA percentage. | `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/uptime-heatmap.json`
 
-### Forma UI (117 items)
+### Forma UI (119 items)
 - `forma-ui/forma-styles` [registry:style] — Forma Styles & 5 Graphic Movements: Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, focus-visible rings, OS reduced-motion support, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-styles.json`
 - `forma-ui/forma-provider` [registry:ui] — FormaProvider & Mechanical Acoustics: Context provider managing theme, mode, density, 12-column Swiss grid overlay, OS prefers-reduced-motion sync, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json`
 - `forma-ui/forma-icons` [registry:ui] — Forma Geometric Icons (48 × 24x24): 48 custom geometric Swiss SVG icons with FORMA_ICONS map, FORMA_ICON_NAMES array, and category metadata. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-icons.json`
@@ -893,6 +909,7 @@ trungtien-ui mcp
 - `forma-ui/kanban-board` [registry:block] — KanbanBoard: Numbered Swiss 01/02/03 editorial kanban board with live card transfers across columns and quick card creation. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/kanban-board.json`
 - `forma-ui/kinetic-404` [registry:block] — Kinetic404: Interactive Swiss exhibition 404 screen powered by a live Solari SplitFlapBoard, diagnostic codes, and route recovery triggers. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/kinetic-404.json`
 - `forma-ui/kinetic-headline` [registry:block] — KineticHeadline: Interactive kinetic display typography preserving Vietnamese stacked diacritics via word-level motion choreography (wave, shear, track-expand, split-invert). | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/kinetic-headline.json`
+- `forma-ui/layout-ruler` [registry:block] — LayoutRuler: Interactive Swiss architectural grid and caliper ruler for inspecting asymmetric column spans, gutters, and 4px/8px baseline rhythm. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/layout-ruler.json`
 - `forma-ui/leaderboard` [registry:block] — Leaderboard: Ranked Swiss index standings table with geometric rank badges, delta indicators, and proportional magnitude tracks. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/leaderboard.json`
 - `forma-ui/marketing-showcase` [registry:block] — MarketingShowcase: Kunsthalle exhibition-inspired asymmetric Bento showcase grid with oversized Swiss display numerals and architectural callouts. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/marketing-showcase.json`
 - `forma-ui/metric-specimen` [registry:block] — MetricSpecimen: Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/metric-specimen.json`
@@ -917,11 +934,12 @@ trungtien-ui mcp
 - `forma-ui/timeline` [registry:block] — Timeline: Swiss vertical grid-axis chronology with tabular ISO timestamps, status squares, and filterable operational milestones. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/timeline.json`
 - `forma-ui/tui-pane` [registry:block] — TuiPane: High-density terminal panel with embedded top-border title (┌─[ TITLE ]─┐), focus border state, and shortcut badge. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/tui-pane.json`
 - `forma-ui/tui-status-bar` [registry:block] — TuiStatusBar: Persistent Ratatui/Lazygit-style terminal control bar with mode pill, pane breadcrumb, contextual keyboard hints, and live telemetry. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json`
+- `forma-ui/type-scale` [registry:block] — TypeScale: Interactive typographic scale specimen with harmonic ratios (DIN √2, Perfect Fourth, Major Third), live Vietnamese diacritic preview, and computed px/rem/line-height telemetry. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/type-scale.json`
 - `forma-ui/uptime-heatmap` [registry:block] — UptimeHeatmap: 90-day crisp geometric operational availability matrix with hover/focus day inspection and SLA percentage readout. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/uptime-heatmap.json`
 - `forma-ui/weather-grid-card` [registry:block] — WeatherGridCard: Swiss meteorological telemetry card featuring an SVG wind vector compass, barometric pressure, hourly strip, and °C/°F unit switcher. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/weather-grid-card.json`
 - `forma-ui/window-frame` [registry:block] — WindowFrame: TUI and Neo-Brutal desktop window container with embedded header chrome, collapse/expand toggles, and status bar. | `npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/window-frame.json`
 
-### Gov UI (123 items)
+### Gov UI (124 items)
 - `gov-ui/gov-styles` [registry:style] — Gov UI Styles & 5 Institutional Themes: Core --gov-* CSS tokens, citizen font scale (A-/A/A+), high contrast, @media print A4 Decree 30 rules, and all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc) in Light & Dark modes. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-styles.json`
 - `gov-ui/gov-provider` [registry:ui] — GovProvider & Citizen Accessibility Context: Context provider managing data-gov-theme, data-gov-mode, data-gov-scale (sm/md/lg), highContrast, reducedMotion, and scoped stages (target='self'). | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json`
 - `gov-ui/gov-icons` [registry:ui] — Gov Civic & Academic Icons (68 × 24x24): 68 custom civic, government, legal Decree 30, and university vector SVG icons with GOV_ICONS map, GOV_ICON_NAMES array, and VI/EN category metadata. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-icons.json`
@@ -954,7 +972,7 @@ trungtien-ui mcp
 - `gov-ui/drawer` [registry:ui] — Drawer: Bottom or side slide-over drawer built on @base-ui/react for mobile service filters and quick dossier inspection. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/drawer.json`
 - `gov-ui/dropdown-menu` [registry:ui] — Dropdown Menu: Accessible action dropdown menu built on @base-ui/react for official portal toolbars and user menus. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/dropdown-menu.json`
 - `gov-ui/empty-state` [registry:ui] — EmptyState: Authoritative institutional empty state with role='status' for zero-dossier queues, missing course matches, or empty document inboxes. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/empty-state.json`
-- `gov-ui/error-summary` [registry:ui] — Error Summary (GOV.UK): GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/error-summary.json`
+- `gov-ui/error-summary` [registry:ui] — Error Summary (GOV.UK): GOV.UK-style form error summary box linking directly to each invalid field with accessible alert semantics. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/error-summary.json`
 - `gov-ui/file-attachment` [registry:ui] — FileAttachment: Compact single-row document attachment item displaying file format badge, tabular byte size, CA digital signature verification status, and touch-safe preview/download/remove actions. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/file-attachment.json`
 - `gov-ui/file-dropzone` [registry:ui] — File Dropzone: Accessible dossier attachment upload zone supporting PDF/DOCX/XML signed document verification. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/file-dropzone.json`
 - `gov-ui/filter-chip-bar` [registry:ui] — FilterChipBar: Accessible single- or multi-select filter chip bar with aria-pressed states, tabular item counts, tactile press response, optional mobile horizontal scroll fade, and quick reset. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/filter-chip-bar.json`
@@ -999,6 +1017,7 @@ trungtien-ui mcp
 - `gov-ui/academic-schedule-grid` [registry:block] — Academic Schedule Grid: University weekly timetable and exam schedule organized by period, room, course code, and lecturer with Teaching/Exam view switcher. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/academic-schedule-grid.json`
 - `gov-ui/ai-agent-card` [registry:block] — Public Service & Academic AI Agent Card: Transparent institutional AI assistant card for procedure guidance and student academic advising with citations and disclaimer. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/ai-agent-card.json`
 - `gov-ui/app-shell` [registry:block] — Portal App Shell: Authoritative government and university application frame with sidebar navigation, masthead, and main workspace region. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/app-shell.json`
+- `gov-ui/appointment-booking` [registry:block] — Appointment Booking: Accessible slot selection and local appointment review for a public service counter. No personal information or network requests. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/appointment-booking.json`
 - `gov-ui/audio-notice-player` [registry:block] — Accessible Audio Notice Player: Assistive audio bulletin reader supporting visually impaired citizens with play/pause, speed control, and synchronized transcript. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/audio-notice-player.json`
 - `gov-ui/audit-log-terminal` [registry:block] — Security & Audit Log Terminal: Read-only high-clarity system audit log viewer for CA signature verification, SSO demo logins, and Decree 30 dispatch integrity. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/audit-log-terminal.json`
 - `gov-ui/check-answers` [registry:block] — Check Answers Summary List (GOV.UK): GOV.UK Check Answers review pattern displaying declared citizen/student data with inline Change actions before final official submission. | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/check-answers.json`

@@ -2,7 +2,7 @@ import * as React from "react";
 import catalogRaw from "./generated-catalog";
 import type { CatalogData, ColorMode, Locale } from "./types/catalog";
 import { matchRoute } from "./lib/router";
-import { getPageTitle } from "./lib/i18n";
+import { formatNumber, getPageTitle } from "./lib/i18n";
 import { Topbar } from "./components/Topbar";
 import { Footer } from "./components/Footer";
 import { CommandPalette } from "./components/CommandPalette";
@@ -77,7 +77,7 @@ export function App() {
   // Sync <html lang> and document title dynamically
   React.useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = getPageTitle(route.page, locale);
+    document.title = getPageTitle(route.page, locale, catalog.stats);
     try {
       localStorage.setItem("tt-hub-lang", locale);
     } catch {
@@ -131,6 +131,8 @@ export function App() {
         activePage={route.page}
         locale={locale}
         mode={mode}
+        itemCount={catalog.stats.itemCount}
+        themeCount={catalog.stats.themeCount}
         onNavigate={navigate}
         onToggleMode={() => setMode((m) => (m === "dark" ? "light" : "dark"))}
         onToggleLocale={() => setLocale((l) => (l === "vi" ? "en" : "vi"))}
@@ -178,7 +180,9 @@ export function App() {
                 onClick={() => navigate("/explore")}
                 className="inline-flex h-11 cursor-pointer items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] sm:h-9"
               >
-                {vi ? "Khám phá 737" : "Explore 737"}
+                {vi
+                  ? `Khám phá ${formatNumber(catalog.stats.itemCount, locale)}`
+                  : `Explore ${formatNumber(catalog.stats.itemCount, locale)}`}
               </button>
             </div>
           </div>

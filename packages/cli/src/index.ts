@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { loadCatalog } from "./catalog";
 import { runMcpServer } from "./mcp";
 
-const VERSION = "1.0.0";
+const VERSION = "1.2.0";
 
 function getFlag(args: string[], flag: string): string | undefined {
   const idx = args.indexOf(flag);

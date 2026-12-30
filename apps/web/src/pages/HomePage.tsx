@@ -32,6 +32,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
   );
   const [codeTab, setCodeTab] = React.useState<"cli" | "mcp">("cli");
   const vi = locale === "vi";
+  const formattedItemCount = formatNumber(catalog.stats.itemCount, locale);
 
   const activeComparison =
     catalog.comparisons.find((c) => c.key === activeCompKey) ?? catalog.comparisons[0];
@@ -95,8 +96,8 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
           className="mt-4 max-w-[24ch] text-3xl font-semibold tracking-[-0.03em] leading-[1.08] text-foreground sm:text-[42px]"
         >
           {vi
-            ? "7 Thế giới Thẩm mỹ. 35 Themes. 737 Components."
-            : "7 Aesthetic Worlds. 35 Themes. 737 Components."}
+            ? `${catalog.stats.libraryCount} Thế giới Thẩm mỹ. ${catalog.stats.themeCount} Themes. ${formattedItemCount} Components.`
+            : `${catalog.stats.libraryCount} Aesthetic Worlds. ${catalog.stats.themeCount} Themes. ${formattedItemCount} Components.`}
         </h1>
 
         <p className="mt-4 max-w-[58ch] text-[14px] leading-[1.6] text-muted-foreground sm:text-[15px]">
@@ -121,11 +122,13 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
               onChange={(e) => setHeroQuery(e.target.value)}
               placeholder={
                 vi
-                  ? "Tìm trong 737 components (kanban, optical, knob)…"
-                  : "Search 737 components (kanban, optical, knob)…"
+                  ? `Tìm trong ${formattedItemCount} components (kanban, optical, knob)…`
+                  : `Search ${formattedItemCount} components (kanban, optical, knob)…`
               }
               aria-label={
-                vi ? "Tìm trong toàn bộ 737 components" : "Search across all 737 components"
+                vi
+                  ? `Tìm trong toàn bộ ${formattedItemCount} components`
+                  : `Search across all ${formattedItemCount} components`
               }
               className="h-11 w-full rounded-lg border border-input bg-card pr-14 pl-10 text-base text-foreground placeholder:text-muted-foreground transition-[border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) focus-visible:border-ring sm:text-[14px]"
             />
@@ -138,7 +141,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
             type="submit"
             className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[13px] font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none"
           >
-            <span>{vi ? "Khám phá 737" : "Explore 737"}</span>
+            <span>{vi ? `Khám phá ${formattedItemCount}` : `Explore ${formattedItemCount}`}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
 
@@ -421,7 +424,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
               </p>
             </div>
             <span className="font-mono text-xs tabular-nums text-muted-foreground">
-              7 / 7 {vi ? "thư viện" : "libraries"}
+              {catalog.comparisons.length} {vi ? "khái niệm" : "concepts"} · {catalog.stats.libraryCount} / {catalog.stats.libraryCount} {vi ? "thư viện" : "libraries"}
             </span>
           </div>
 
@@ -544,8 +547,8 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
 
             <p className="mt-2.5 max-w-[52ch] text-[13px] leading-[1.6] text-muted-foreground">
               {vi
-                ? "Cài đặt bất kỳ mục nào trong 737 components qua một CLI duy nhất hoặc gắn một stdio MCP server không phụ thuộc cho Claude Desktop, Cursor, Windsurf và Antigravity."
-                : "Install any of the 737 items from one unified CLI or wire a single zero-dependency stdio MCP server into Claude Desktop, Cursor, Windsurf, and Antigravity."}
+                ? `Cài đặt bất kỳ mục nào trong ${formattedItemCount} components qua một CLI duy nhất hoặc gắn một stdio MCP server không phụ thuộc cho Claude Desktop, Cursor, Windsurf và Antigravity.`
+                : `Install any of the ${formattedItemCount} items from one unified CLI or wire a single zero-dependency stdio MCP server into Claude Desktop, Cursor, Windsurf, and Antigravity.`}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -559,7 +562,9 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                 className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none sm:h-9"
               >
                 <span>
-                  {vi ? "Cấu hình MCP & 62 Skills" : "MCP Setup & 62 Skills"}
+                  {vi
+                    ? `Cấu hình MCP & ${catalog.stats.skillCount} Skills`
+                    : `MCP Setup & ${catalog.stats.skillCount} Skills`}
                 </span>
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </a>

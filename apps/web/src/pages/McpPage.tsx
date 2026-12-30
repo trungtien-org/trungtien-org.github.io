@@ -18,47 +18,95 @@ const MCP_JSON_CONFIG = `{
   }
 }`;
 
-const CLI_SNIPPET_VI = `# Liệt kê 7 thư viện và số lượng thật
+function buildCliSnippet(vi: boolean, stats: CatalogData["stats"], locale: Locale): string {
+  const items = formatNumber(stats.itemCount, locale);
+  if (vi) {
+    return `# Liệt kê ${stats.libraryCount} thư viện và số lượng thật
 trungtien-ui libs
 
-# Tìm kiếm trên toàn bộ 737 components
+# Tìm kiếm trên toàn bộ ${items} components
 trungtien-ui search kanban
 
-# Liệt kê 35 themes hoặc 62 AI skills
+# Liệt kê ${stats.themeCount} themes hoặc ${stats.skillCount} AI skills
 trungtien-ui themes --lib prism-ui
 trungtien-ui skill list --lib gov-ui
 
 # Cài bất kỳ component nào qua canonical HTTPS registry
 trungtien-ui add prism-ui/optical-card`;
-
-const CLI_SNIPPET_EN = `# List all 7 libraries with live counts
+  }
+  return `# List all ${stats.libraryCount} libraries with live counts
 trungtien-ui libs
 
-# Search across all 737 components
+# Search across all ${items} components
 trungtien-ui search kanban
 
-# Browse 35 themes or 62 AI skills
+# Browse ${stats.themeCount} themes or ${stats.skillCount} AI skills
 trungtien-ui themes --lib prism-ui
 trungtien-ui skill list --lib gov-ui
 
 # Install any component via canonical HTTPS registry
 trungtien-ui add prism-ui/optical-card`;
+}
 
-const MCP_TOOLS = [
-  { name: "list_libraries", descVi: "Trả đủ 7 thư viện, phiên bản, 5 themes và URL live/registry.", descEn: "Returns all 7 libraries, versions, themes and live/registry URLs." },
-  { name: "list_components", descVi: "Liệt kê đủ 737 items, hỗ trợ lọc theo thư viện và loại.", descEn: "Lists all 737 items with optional library and type filters." },
-  { name: "search_components", descVi: "Tìm kiếm toàn văn trên 737 components theo từ khóa VI/EN.", descEn: "Full-text search across all 737 components." },
-  { name: "get_component", descVi: "Xem chi tiết metadata, dependencies, docsUrl và lệnh cài của 1 item.", descEn: "Returns full metadata, dependencies, docsUrl and install command." },
-  { name: "compare_across_libraries", descVi: "So sánh cùng một khái niệm component (button, kanban, 404…) qua 7 thư viện.", descEn: "Compares a component concept across all 7 libraries." },
-  { name: "list_themes", descVi: "Trả đủ 35 themes × Sáng/Tối kèm link mở trực tiếp.", descEn: "Returns all 35 themes × Light/Dark with live deep links." },
-  { name: "list_skills", descVi: "Trả đủ 62 modular AI skills theo thư viện.", descEn: "Returns all 62 modular AI skills filterable by library." },
-  { name: "get_install_command", descVi: "Sinh lệnh npx shadcn@latest add chuẩn HTTPS cho bất kỳ <lib>/<slug>.", descEn: "Generates the canonical npx shadcn@latest add command for any <lib>/<slug>." },
-];
+function buildMcpTools(stats: CatalogData["stats"], locale: Locale) {
+  const items = formatNumber(stats.itemCount, locale);
+  return [
+    {
+      name: "list_libraries",
+      descVi: `Trả đủ ${stats.libraryCount} thư viện, phiên bản, 5 themes và URL live/registry.`,
+      descEn: `Returns all ${stats.libraryCount} libraries, versions, themes and live/registry URLs.`,
+    },
+    {
+      name: "list_components",
+      descVi: `Liệt kê đủ ${items} items, hỗ trợ lọc theo thư viện và loại.`,
+      descEn: `Lists all ${items} items with optional library and type filters.`,
+    },
+    {
+      name: "search_components",
+      descVi: `Tìm kiếm toàn văn trên ${items} components theo từ khóa VI/EN.`,
+      descEn: `Full-text search across all ${items} components.`,
+    },
+    {
+      name: "get_component",
+      descVi: "Xem chi tiết metadata, dependencies, docsUrl và lệnh cài của 1 item.",
+      descEn: "Returns full metadata, dependencies, docsUrl and install command.",
+    },
+    {
+      name: "compare_across_libraries",
+      descVi: `So sánh ${stats.comparisonCount} khái niệm component (button, kanban, segmented-control, sparkline…) qua ${stats.libraryCount} thư viện.`,
+      descEn: `Compares ${stats.comparisonCount} curated component concepts across all ${stats.libraryCount} libraries.`,
+    },
+    {
+      name: "list_themes",
+      descVi: `Trả đủ ${stats.themeCount} themes × Sáng/Tối kèm link mở trực tiếp.`,
+      descEn: `Returns all ${stats.themeCount} themes × Light/Dark with live deep links.`,
+    },
+    {
+      name: "list_skills",
+      descVi: `Trả đủ ${stats.skillCount} modular AI skills theo thư viện.`,
+      descEn: `Returns all ${stats.skillCount} modular AI skills filterable by library.`,
+    },
+    {
+      name: "get_install_command",
+      descVi: "Sinh lệnh npx shadcn@latest add chuẩn HTTPS cho bất kỳ <lib>/<slug>.",
+      descEn: "Generates the canonical npx shadcn@latest add command for any <lib>/<slug>.",
+    },
+  ];
+}
 
 export function McpPage({ catalog, locale }: McpPageProps) {
   const [skillQuery, setSkillQuery] = React.useState("");
   const [skillLib, setSkillLib] = React.useState("all");
   const vi = locale === "vi";
+  const formattedItemCount = formatNumber(catalog.stats.itemCount, locale);
+  const cliSnippet = React.useMemo(
+    () => buildCliSnippet(vi, catalog.stats, locale),
+    [vi, catalog.stats, locale],
+  );
+  const mcpTools = React.useMemo(
+    () => buildMcpTools(catalog.stats, locale),
+    [catalog.stats, locale],
+  );
 
   const filteredSkills = React.useMemo(() => {
     const q = skillQuery.trim().toLowerCase();
@@ -83,14 +131,12 @@ export function McpPage({ catalog, locale }: McpPageProps) {
           <span>@trungtien-org/ui-cli v{catalog.version}</span>
         </div>
         <h1 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-          {vi
-            ? "1 Unified CLI, 1 Single MCP Server & 62 AI Skills"
-            : "1 Unified CLI, 1 Single MCP Server & 62 AI Skills"}
+          {`1 Unified CLI, 1 Single MCP Server & ${catalog.stats.skillCount} AI Skills`}
         </h1>
         <p className="mt-2 text-[13px] leading-[1.6] text-muted-foreground">
           {vi
-            ? "Gắn duy nhất một stdio MCP server cho Claude Desktop, Cursor, Windsurf hay Antigravity để tra cứu, so sánh và cài đặt toàn bộ 737 components & 62 skills."
-            : "Connect a single zero-dependency stdio MCP server for Claude Desktop, Cursor, Windsurf, or Antigravity to search, compare, and install all 737 components and 62 AI skills."}
+            ? `Gắn duy nhất một stdio MCP server cho Claude Desktop, Cursor, Windsurf hay Antigravity để tra cứu, so sánh và cài đặt toàn bộ ${formattedItemCount} components & ${catalog.stats.skillCount} skills.`
+            : `Connect a single zero-dependency stdio MCP server for Claude Desktop, Cursor, Windsurf, or Antigravity to search, compare, and install all ${formattedItemCount} components and ${catalog.stats.skillCount} AI skills.`}
         </p>
       </div>
 
@@ -152,7 +198,7 @@ export function McpPage({ catalog, locale }: McpPageProps) {
               </p>
             </div>
             <CopyButton
-              text={vi ? CLI_SNIPPET_VI : CLI_SNIPPET_EN}
+              text={cliSnippet}
               variant="outline"
               label={vi ? "Sao chép" : "Copy"}
               copiedLabel={vi ? "Đã chép" : "Copied"}
@@ -161,7 +207,7 @@ export function McpPage({ catalog, locale }: McpPageProps) {
           </div>
 
           <pre className="mt-4 overflow-x-auto rounded-xl bg-muted/55 p-4 font-mono text-xs leading-relaxed text-foreground">
-            <code>{vi ? CLI_SNIPPET_VI : CLI_SNIPPET_EN}</code>
+            <code>{cliSnippet}</code>
           </pre>
 
           <div className="mt-auto pt-5">
@@ -199,7 +245,7 @@ export function McpPage({ catalog, locale }: McpPageProps) {
           {vi ? "8 MCP Tools Hợp Nhất" : "8 Unified MCP Tools"}
         </h2>
         <div className="mt-3.5 grid overflow-hidden rounded-2xl border border-border/80 bg-card sm:grid-cols-2 lg:grid-cols-4">
-          {MCP_TOOLS.map((tool, idx) => (
+          {mcpTools.map((tool, idx) => (
             <div
               key={tool.name}
               className={`p-4 ${idx > 0 ? "border-t border-border/60 sm:border-t-0" : ""} ${
@@ -249,10 +295,14 @@ export function McpPage({ catalog, locale }: McpPageProps) {
               onChange={(e) => setSkillQuery(e.target.value)}
               placeholder={
                 vi
-                  ? "Tìm trong 62 AI skills (vd: dither, risograph, decree, light-rig, swiss)…"
-                  : "Search 62 AI skills (e.g. dither, risograph, decree, light-rig, swiss)…"
+                  ? `Tìm trong ${catalog.stats.skillCount} AI skills (vd: dither, risograph, decree, light-rig, swiss)…`
+                  : `Search ${catalog.stats.skillCount} AI skills (e.g. dither, risograph, decree, light-rig, swiss)…`
               }
-              aria-label={vi ? "Tìm trong 62 AI skills" : "Search 62 AI skills"}
+              aria-label={
+                vi
+                  ? `Tìm trong ${catalog.stats.skillCount} AI skills`
+                  : `Search ${catalog.stats.skillCount} AI skills`
+              }
               className="h-11 w-full rounded-lg border border-input bg-background pr-3 pl-10 text-base text-foreground placeholder:text-muted-foreground sm:h-9 sm:pl-9 sm:text-[13px]"
             />
           </div>

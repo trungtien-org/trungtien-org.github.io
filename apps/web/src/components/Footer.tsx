@@ -23,7 +23,7 @@ export function Footer({ catalog, locale, onNavigate }: FooterProps) {
                 : "7 independent React 19 & Tailwind CSS v4 UI libraries unified through one discovery portal, one shadcn meta-registry, one CLI, and one stdio MCP Server."}
             </p>
             <p className="mt-4 font-mono text-[11px] tabular-nums text-muted-foreground">
-              MIT License · Portal v1.1.0 · Catalog v{catalog.version}
+              MIT License · Portal v{catalog.version} · Catalog v{catalog.version}
             </p>
           </div>
 

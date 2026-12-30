@@ -1,29 +1,26 @@
 import * as React from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import type { ColorMode, Locale, RoutePage } from "../types/catalog";
+import { formatNumber } from "../lib/i18n";
 
 interface TopbarProps {
   activePage: RoutePage;
   locale: Locale;
   mode: ColorMode;
+  itemCount: number;
+  themeCount: number;
   onNavigate: (to: string) => void;
   onToggleMode: () => void;
   onToggleLocale: () => void;
   onOpenPalette: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: RoutePage; href: string; vi: string; en: string }> = [
-  { id: "home", href: "/", vi: "Tổng quan", en: "Overview" },
-  { id: "explore", href: "/explore", vi: "Khám phá 737", en: "Explore 737" },
-  { id: "themes", href: "/themes", vi: "35 Themes", en: "35 Themes" },
-  { id: "compare", href: "/compare", vi: "So sánh", en: "Compare" },
-  { id: "mcp", href: "/mcp", vi: "CLI & MCP", en: "CLI & MCP" },
-];
-
 export function Topbar({
   activePage,
   locale,
   mode,
+  itemCount,
+  themeCount,
   onNavigate,
   onToggleMode,
   onToggleLocale,
@@ -35,6 +32,19 @@ export function Topbar({
   const itemRefs = React.useRef<Record<string, HTMLAnchorElement | null>>({});
   const hasPaintedRef = React.useRef(false);
   const vi = locale === "vi";
+  const formattedItems = formatNumber(itemCount, locale);
+  const formattedThemes = formatNumber(themeCount, locale);
+
+  const navItems = React.useMemo<Array<{ id: RoutePage; href: string; vi: string; en: string }>>(
+    () => [
+      { id: "home", href: "/", vi: "Tổng quan", en: "Overview" },
+      { id: "explore", href: "/explore", vi: `Khám phá ${formattedItems}`, en: `Explore ${formattedItems}` },
+      { id: "themes", href: "/themes", vi: `${formattedThemes} Themes`, en: `${formattedThemes} Themes` },
+      { id: "compare", href: "/compare", vi: "So sánh", en: "Compare" },
+      { id: "mcp", href: "/mcp", vi: "CLI & MCP", en: "CLI & MCP" },
+    ],
+    [formattedItems, formattedThemes],
+  );
 
   const syncIndicator = React.useCallback((animate: boolean) => {
     const indicator = indicatorRef.current;
@@ -109,7 +119,7 @@ export function Topbar({
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-0 h-8 rounded-lg bg-muted opacity-0"
               />
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const isActive = activePage === item.id;
                 return (
                   <a
@@ -140,8 +150,8 @@ export function Topbar({
             onClick={onOpenPalette}
             aria-label={
               vi
-                ? "Tìm nhanh toàn bộ 737 components (Cmd+K)"
-                : "Quick search 737 components (Cmd+K)"
+                ? `Tìm nhanh toàn bộ ${formattedItems} components (Cmd+K)`
+                : `Quick search ${formattedItems} components (Cmd+K)`
             }
             className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-xs font-medium text-muted-foreground transition-[background-color,color,border-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:gap-2"
           >
@@ -221,7 +231,7 @@ export function Topbar({
             aria-label={vi ? "Điều hướng di động" : "Mobile navigation"}
             className="flex flex-col gap-1 px-4 py-3"
           >
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = activePage === item.id;
               return (
                 <a

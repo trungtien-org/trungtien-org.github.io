@@ -1,6 +1,6 @@
 # `@trungtien-org/ui-cli`
 
-Unified CLI and single stdio MCP server for all 7 `trungtien-org` React 19 + Tailwind CSS v4 UI libraries (**737 shadcn registry items · 35 themes × Light/Dark · 62 modular AI skills**).
+Unified CLI and single stdio MCP server for all 7 `trungtien-org` React 19 + Tailwind CSS v4 UI libraries (**824 shadcn registry items · 35 themes × Light/Dark · 20 cross-world comparisons · 62 modular AI skills**).
 
 ## Quick Usage
 
@@ -8,7 +8,7 @@ Unified CLI and single stdio MCP server for all 7 `trungtien-org` React 19 + Tai
 # List all 7 libraries
 trungtien-ui libs
 
-# Search across all 737 components
+# Search across all 824 components
 trungtien-ui search kanban
 
 # Browse 35 themes or 62 AI skills

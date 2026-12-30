@@ -1,34 +1,43 @@
-import type { Locale } from "../types/catalog";
+import type { CatalogData, Locale } from "../types/catalog";
 
 export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US").format(value);
 }
 
-export function getPageTitle(page: string, locale: Locale): string {
+export function getPageTitle(
+  page: string,
+  locale: Locale,
+  stats: CatalogData["stats"],
+): string {
   const vi = locale === "vi";
+  const items = formatNumber(stats.itemCount, locale);
+  const libs = formatNumber(stats.libraryCount, locale);
+  const themes = formatNumber(stats.themeCount, locale);
+  const skills = formatNumber(stats.skillCount, locale);
+
   switch (page) {
     case "explore":
       return vi
-        ? "Khám phá 737 Components — trungtien-ui"
-        : "Explore 737 Components — trungtien-ui";
+        ? `Khám phá ${items} Components — trungtien-ui`
+        : `Explore ${items} Components — trungtien-ui`;
     case "themes":
       return vi
-        ? "35 Themes × Sáng/Tối — trungtien-ui"
-        : "35 Themes × Light/Dark — trungtien-ui";
+        ? `${themes} Themes × Sáng/Tối — trungtien-ui`
+        : `${themes} Themes × Light/Dark — trungtien-ui`;
     case "compare":
       return vi
-        ? "So sánh 7 Thư viện UI — trungtien-ui"
-        : "Compare 7 UI Libraries — trungtien-ui";
+        ? `So sánh ${libs} Thư viện UI — trungtien-ui`
+        : `Compare ${libs} UI Libraries — trungtien-ui`;
     case "mcp":
       return vi
-        ? "1 CLI, 1 MCP Server & 62 AI Skills — trungtien-ui"
-        : "1 CLI, 1 MCP Server & 62 AI Skills — trungtien-ui";
+        ? `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`
+        : `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`;
     case "not-found":
       return vi ? "Không tìm thấy trang — trungtien-ui" : "Page Not Found — trungtien-ui";
     default:
       return vi
-        ? "trungtien-ui — 7 Thế giới · 35 Themes · 737 Components · 1 CLI & MCP"
-        : "trungtien-ui — 7 Worlds · 35 Themes · 737 Components · 1 CLI & MCP";
+        ? `trungtien-ui — ${libs} Thế giới · ${themes} Themes · ${items} Components · 1 CLI & MCP`
+        : `trungtien-ui — ${libs} Worlds · ${themes} Themes · ${items} Components · 1 CLI & MCP`;
   }
 }
 

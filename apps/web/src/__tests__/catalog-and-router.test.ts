@@ -16,20 +16,37 @@ const CHILD_LIBS = [
 ];
 
 describe("Catalog integrity & ecosystem invariants", () => {
-  it("aggregates exactly 7 libraries, 737 items, 35 themes, and 62 skills", () => {
+  it("aggregates exactly 7 libraries, 824 items, 35 themes, 62 skills, and 20 comparisons (Wave 6 v1.2.0)", () => {
+    expect(catalog.version).toBe("1.2.0");
     expect(catalog.stats.libraryCount).toBe(7);
     expect(catalog.libraries).toHaveLength(7);
-    expect(catalog.stats.itemCount).toBe(737);
-    expect(catalog.items).toHaveLength(737);
+    expect(catalog.stats.itemCount).toBe(824);
+    expect(catalog.items).toHaveLength(catalog.stats.itemCount);
     expect(catalog.stats.themeCount).toBe(35);
     expect(catalog.themes).toHaveLength(35);
     expect(catalog.stats.modeCount).toBe(70);
     expect(catalog.stats.skillCount).toBe(62);
     expect(catalog.skills).toHaveLength(62);
+    expect(catalog.stats.comparisonCount).toBe(20);
+    expect(catalog.comparisons).toHaveLength(20);
   });
 
-  it("maps every cross-world comparison across all 7 libraries", () => {
-    expect(catalog.comparisons.length).toBeGreaterThanOrEqual(10);
+  it("maps every cross-world comparison across all 7 libraries including Wave 6 micro-components", () => {
+    expect(catalog.comparisons.length).toBeGreaterThanOrEqual(20);
+    const keys = new Set(catalog.comparisons.map((c) => c.key));
+    for (const wave6Key of [
+      "segmented-control",
+      "number-stepper",
+      "status-dot",
+      "copy-field",
+      "inline-edit",
+      "avatar-group",
+      "rating",
+      "sparkline",
+      "empty-state",
+    ]) {
+      expect(keys.has(wave6Key)).toBe(true);
+    }
     for (const comp of catalog.comparisons) {
       expect(comp.entries).toHaveLength(7);
       const libs = new Set(comp.entries.map((e) => e.lib));

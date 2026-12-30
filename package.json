@@ -1,8 +1,8 @@
 {
   "name": "trungtien-ui-hub",
   "private": true,
-  "version": "1.0.0",
-  "description": "Unified UI Ecosystem Portal, 737-Component Explorer, 35-Theme Directory, and Single CLI + stdio MCP Server for all 7 trungtien-org UI libraries",
+  "version": "1.2.0",
+  "description": "Unified UI Ecosystem Portal, 824-Component Explorer, 35-Theme Directory, 20-Concept Cross-World Comparator, and Single CLI + stdio MCP Server for all 7 trungtien-org UI libraries",
   "license": "MIT",
   "engines": {
     "node": ">=22"

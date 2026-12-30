@@ -2,6 +2,7 @@ import * as React from "react";
 import { ArrowUpRight, Layers, Palette, Search, Terminal, X } from "lucide-react";
 import type { CatalogData, Locale } from "../types/catalog";
 import { buildExploreHref } from "../lib/router";
+import { formatNumber } from "../lib/i18n";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -57,11 +58,16 @@ export function CommandPalette({
     const q = query.trim().toLowerCase();
     const out: PaletteResult[] = [];
 
+    const itemsLabel = formatNumber(catalog.stats.itemCount, locale);
+    const themesLabel = formatNumber(catalog.stats.themeCount, locale);
+    const libsLabel = formatNumber(catalog.stats.libraryCount, locale);
+    const skillsLabel = formatNumber(catalog.stats.skillCount, locale);
+
     const pages: PaletteResult[] = [
       {
         id: "page-explore",
         kind: "page",
-        title: vi ? "Khám phá 737 Components" : "Explore 737 Components",
+        title: vi ? `Khám phá ${itemsLabel} Components` : `Explore ${itemsLabel} Components`,
         subtitle: "/explore",
         href: "/explore",
         badge: vi ? "Trang" : "Page",
@@ -69,7 +75,7 @@ export function CommandPalette({
       {
         id: "page-themes",
         kind: "page",
-        title: vi ? "Ma trận 35 Themes × Sáng/Tối" : "35 Themes × Light/Dark Matrix",
+        title: vi ? `Ma trận ${themesLabel} Themes × Sáng/Tối` : `${themesLabel} Themes × Light/Dark Matrix`,
         subtitle: "/themes",
         href: "/themes",
         badge: vi ? "Trang" : "Page",
@@ -77,7 +83,7 @@ export function CommandPalette({
       {
         id: "page-compare",
         kind: "page",
-        title: vi ? "So sánh 7 Thư viện UI" : "Compare 7 UI Libraries",
+        title: vi ? `So sánh ${libsLabel} Thư viện UI` : `Compare ${libsLabel} UI Libraries`,
         subtitle: "/compare",
         href: "/compare",
         badge: vi ? "Trang" : "Page",
@@ -85,7 +91,7 @@ export function CommandPalette({
       {
         id: "page-mcp",
         kind: "page",
-        title: vi ? "1 CLI, 1 MCP Server & 62 AI Skills" : "1 CLI, 1 MCP Server & 62 AI Skills",
+        title: vi ? `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills` : `1 CLI, 1 MCP Server & ${skillsLabel} AI Skills`,
         subtitle: "/mcp",
         href: "/mcp",
         badge: vi ? "Trang" : "Page",
@@ -165,7 +171,7 @@ export function CommandPalette({
     }
 
     return out;
-  }, [catalog, query, vi]);
+  }, [catalog, locale, query, vi]);
 
   React.useEffect(() => {
     setSelectedIndex(0);
@@ -237,8 +243,8 @@ export function CommandPalette({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               vi
-                ? "Tìm trong 7 thư viện, 35 themes, 737 components…"
-                : "Jump to 7 libraries, 35 themes, or 737 components…"
+                ? `Tìm trong ${catalog.stats.libraryCount} thư viện, ${catalog.stats.themeCount} themes, ${formatNumber(catalog.stats.itemCount, locale)} components…`
+                : `Jump to ${catalog.stats.libraryCount} libraries, ${catalog.stats.themeCount} themes, or ${formatNumber(catalog.stats.itemCount, locale)} components…`
             }
             aria-label={vi ? "Từ khóa tìm kiếm toàn cục" : "Global search query"}
             className="h-9 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none sm:h-8 sm:text-[14px]"

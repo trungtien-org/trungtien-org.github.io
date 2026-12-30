@@ -8,7 +8,7 @@ const origin = process.argv[2];
 const out = process.argv[3];
 if (out) await mkdir(out, { recursive: true });
 const routes = {
-  "/": /vé tàu|ticket/i,
+  "/": /React/i,
   "/explore": /registry/i,
   "/compare": /so sánh|compare/i,
   "/themes": /35/,
@@ -42,10 +42,16 @@ try {
     );
     page.setDefaultTimeout(7000);
     const check = async (name) => {
-      await page.locator('main img').evaluateAll(images => Promise.all(images.filter(image => {
-        const rect = image.getBoundingClientRect();
-        return rect.top < innerHeight && rect.bottom > 0;
-      }).map(image => image.decode())));
+      await page.locator("main img").evaluateAll((images) =>
+        Promise.all(
+          images
+            .filter((image) => {
+              const rect = image.getBoundingClientRect();
+              return rect.top < innerHeight && rect.bottom > 0;
+            })
+            .map((image) => image.decode()),
+        ),
+      );
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.equal(overflow, 0, `${width} ${name}: overflow ${overflow}`);
       if (out) await page.screenshot({ path: join(out, `${width}-${mode}-${lang}-${name}.png`) });
@@ -63,6 +69,12 @@ try {
       assert.match(await page.locator("main h1").innerText(), heading);
       await check(path.slice(1) || "home");
       if (path === "/") {
+        const note = page.locator("main details");
+        assert.equal(await note.evaluate((el) => el.open), false);
+        await note.locator("summary").click();
+        assert.match(await note.innerText(), /provider/);
+        await note.locator("summary").click();
+        assert.equal(await page.locator(".ticket select option:checked").innerText(), "Huế");
         await page.locator(".ticket button").last().click();
         await page.locator(".ticket select").selectOption("1");
         for (const style of await page.locator(".choice").all()) {
@@ -71,6 +83,8 @@ try {
           assert.equal(await page.locator(".ticket select").inputValue(), "1");
         }
       } else if (path === "/explore") {
+        assert.doesNotMatch(await page.locator("main").innerText(), /Wave 6/);
+        assert.equal(await page.locator("article .snapshot img[loading=lazy]").count(), 7);
         const hrefs = await page
           .locator("article h2 a")
           .evaluateAll((nodes) => nodes.slice(0, 7).map((a) => a.href));
@@ -82,12 +96,17 @@ try {
         await page.locator("iframe").waitFor({ state: "detached" });
         await page.locator("article summary").first().click();
         assert.equal(await page.locator("article code:visible").count(), 2);
+        assert.match(
+          await page.locator("article details[open]").innerText(),
+          /Wave 6|local build|bản dựng cục bộ/,
+        );
         await page.locator("main input[type=search]").fill("zzz_no_match");
         await check("empty");
         await page.locator("main button.control").first().click();
         await page.locator("article").first().waitFor();
       } else if (path === "/compare") {
         assert.equal(await page.locator(".snapshot img").count(), 7);
+        assert.doesNotMatch(await page.locator("main").innerText(), /Wave 6/);
         const originals = page.getByRole("button", { name: /Đối chiếu bản thật|Compare originals/ });
         await originals.click();
         assert.equal(await page.locator("iframe").count(), 2);

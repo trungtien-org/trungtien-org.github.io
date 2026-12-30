@@ -4,7 +4,7 @@ import { GROUP_LABELS } from "../lib/i18n";
 import { buildExploreHref } from "../lib/router";
 import { searchItems } from "../lib/search";
 import { CopyButton } from "../components/CopyButton";
-import { CountNote, Sample, Snapshot, Stage } from "../components/Specimen";
+import { CountNote, previewFor, Sample, Snapshot, Stage } from "../components/Specimen";
 
 interface ExplorePageProps {
   catalog: CatalogData;
@@ -43,7 +43,7 @@ function DocsPreview({ item, vi }: { item: CatalogItem; vi: boolean }) {
           dialog.current?.showModal();
         }}
       >
-        {vi ? "Xem tại đây" : "Preview here"}
+        {vi ? "Thử trong tài liệu" : "Try in docs"}
       </button>
       <dialog
         ref={dialog}
@@ -154,8 +154,8 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
       <p role="status" className="my-4 text-muted-foreground">
         {results.length}{" "}
         {vi
-          ? "kết quả · Button và Input là ảnh tài liệu Wave 6. Các mẫu khác là minh họa."
-          : "results · Button and Input are Wave 6 screenshots. Other samples are illustrations."}
+          ? "kết quả · Mở tài liệu để thử ví dụ gốc."
+          : "results · Open docs to try the original examples."}
       </p>
       {!results.length && (
         <p className="py-10 text-center">
@@ -170,7 +170,7 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
             key={item.id}
             style={{ contentVisibility: "auto", containIntrinsicSize: "auto 235px" }}
           >
-            {["button", "input"].includes(item.slug) ? (
+            {previewFor(item) ? (
               <Snapshot item={item} vi={vi} />
             ) : (
               <Stage theme={catalog.libraries.find((l) => l.slug === item.lib)!.themes[0]}>
@@ -183,16 +183,33 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                   {item.title} ↗
                 </a>
               </h2>
-              <span className="shrink-0 text-muted-foreground">{item.libName}</span>
+              <span className="shrink-0 text-right text-muted-foreground">
+                {item.libName}
+                <span className="preview-kind block text-xs">
+                  {previewFor(item)
+                    ? vi
+                      ? "Ảnh tài liệu"
+                      : "Screenshot"
+                    : vi
+                      ? "Minh họa"
+                      : "Illustration"}
+                </span>
+              </span>
             </div>
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
               <DocsPreview item={item} vi={vi} />
               <details className="contents">
                 <summary className="text-muted-foreground hover:underline">
-                  {vi ? "Cài đặt" : "Install"}
+                  {vi ? "Chi tiết & cài đặt" : "Details & install"}
                 </summary>
                 <div className="w-full space-y-2 rounded-lg bg-muted p-3">
-                  <p className="font-medium">{vi ? 'Mô tả từ registry (EN)' : 'Registry description'}</p>
+                  {previewFor(item) && (
+                    <p>
+                      {vi ? "Ảnh chụp tài liệu" : "Docs screenshot"} ·{" "}
+                      {previewFor(item)?.original ? "Wave 6" : vi ? "bản dựng cục bộ" : "local build"}
+                    </p>
+                  )}
+                  <p className="font-medium">{vi ? "Mô tả từ registry (EN)" : "Registry description"}</p>
                   <blockquote lang="en">{item.description}</blockquote>
                   {[item.installCmd, item.cliCmd].map((cmd) => (
                     <div key={cmd} className="flex items-center justify-between gap-2">

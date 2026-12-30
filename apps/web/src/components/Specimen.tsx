@@ -7,8 +7,8 @@ export function CountNote({ catalog, vi }: { catalog: CatalogData; vi: boolean }
   return (
     <p className="mt-2 max-w-[90ch] text-[13px] leading-relaxed text-muted-foreground">
       {vi
-        ? `${catalog.items.length} mục registry gồm ${count("ui")} UI (cả provider), ${count("block")} khối (gồm mẫu trang) và ${count("foundation")} bộ style nền tảng. Danh mục không tính style sẽ ít hơn. ${catalog.stats.iconCount} biểu tượng được đếm riêng, không cộng từng hình vào tổng.`
-        : `${catalog.items.length} registry items: ${count("ui")} UI entries (including providers), ${count("block")} blocks (including templates) and ${count("foundation")} foundation styles. Catalogs omitting styles show fewer items. The ${catalog.stats.iconCount} individual icons are counted separately.`}
+        ? `${catalog.items.length} mục registry gồm ${count("ui")} UI (cả provider), ${count("block")} khối (gồm mẫu trang) và ${count("foundation")} bộ định kiểu nền tảng. ${catalog.stats.iconCount} biểu tượng được đếm riêng, không cộng từng hình vào tổng.`
+        : `${catalog.items.length} registry items: ${count("ui")} UI entries (including providers), ${count("block")} blocks (including templates) and ${count("foundation")} foundation styles. The ${catalog.stats.iconCount} individual icons are counted separately.`}
     </p>
   );
 }
@@ -52,12 +52,34 @@ const photoBackground: Record<string, string> = {
   "gov-ui": "white",
 };
 
+// Only files explicitly reviewed and promoted here enter the Vite asset graph.
+// no-inline keeps even tiny previews out of the JS bundle.
+const reviewed = import.meta.glob<string>("../previews/*/*.webp", {
+  import: "default",
+  query: "?url&no-inline",
+  eager: true,
+});
+
+export function previewFor(item: CatalogItem, photos = reviewed) {
+  const local = photos[`../previews/${item.id}.webp`];
+  if (local) return { src: local, original: false };
+  if (item.slug === "button" || item.slug === "input") {
+    return { src: `/previews/${item.id}.png`, original: true };
+  }
+}
+
 export function Snapshot({ item, vi }: { item: CatalogItem; vi: boolean }) {
   const [failed, setFailed] = useState(false);
+  const photo = previewFor(item);
+  if (!photo) return null;
+  const source = photo.original ? "Wave 6" : vi ? "bản dựng cục bộ" : "local build";
   return (
     <a
       className="snapshot grid min-h-[136px] place-items-center rounded-xl border border-border bg-muted p-4"
-      style={{ backgroundColor: failed ? undefined : photoBackground[item.lib] }}
+      style={{
+        backgroundColor: failed ? undefined : photo.original ? photoBackground[item.lib] : "white",
+      }}
+      title={`${vi ? "Ảnh tài liệu" : "Docs screenshot"} · ${item.id} · ${source}`}
       href={item.docsUrl}
     >
       {failed ? (
@@ -70,10 +92,10 @@ export function Snapshot({ item, vi }: { item: CatalogItem; vi: boolean }) {
         <img
           loading="lazy"
           onError={() => setFailed(true)}
-          src={`/previews/${item.lib}/${item.slug}.png`}
+          src={photo.src}
           alt={`${vi ? "Ảnh tài liệu" : "Docs screenshot"} · ${item.id}`}
-          className="max-w-full rounded-sm object-contain"
-          style={{ height: item.slug === "button" ? 60 : 68 }}
+          className="max-w-full rounded-sm object-scale-down"
+          style={{ height: !photo.original ? 124 : item.slug === "button" ? 60 : 68 }}
         />
       )}
     </a>
@@ -264,8 +286,8 @@ export function Sample({
           </div>
         );
       return (
-        <span className="text-center text-xs">
-          {vi ? "Chưa có minh họa · Xem tài liệu" : "No illustration · See docs"}
+        <span data-unavailable className="text-center text-xs">
+          {vi ? "Chưa có ảnh xem trước" : "No preview available"}
         </span>
       );
   }

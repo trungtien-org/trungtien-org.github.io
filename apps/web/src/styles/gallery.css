@@ -119,6 +119,11 @@
   --edge: 2px solid;
   --lift: 4px 4px var(--print);
 }
+/* Avoid splitting Vietnamese tone marks across monospace fallback fonts. */
+.nibble-ui .ticket, .nibble-ui .ticket select {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
 .nibble-ui svg {
   shape-rendering: crispEdges;
 }
@@ -183,6 +188,9 @@
   background: var(--sheet);
   max-width: 50%;
   border-bottom: 1px solid;
+}
+.gallery article:has([data-unavailable]) .preview-kind {
+  display: none;
 }
 .gallery article {
   min-width: 0;

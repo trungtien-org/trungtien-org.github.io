@@ -88,12 +88,14 @@ export function HomePage({ catalog, locale }: { catalog: CatalogData; locale: Lo
       <section className="grid items-center gap-6 lg:grid-cols-[4fr_5fr] lg:gap-14">
         <div>
           <h1 className="text-[28px] leading-tight font-semibold tracking-tight sm:text-4xl">
-            {vi ? "Một vé tàu, bảy phong cách" : "One ticket, seven styles"}
+            {vi
+              ? `${catalog.libraries.length} thư viện UI cho React`
+              : `${catalog.libraries.length} React UI libraries`}
           </h1>
           <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">
             {vi
-              ? "Thử đổi thư viện, điểm đến và số khách trên vé minh họa. Khám phá mã React và Tailwind CSS trong từng thư viện."
-              : "Switch libraries, destinations and passengers on the illustrated ticket. Find React and Tailwind CSS examples in each library."}
+              ? "So sánh các phong cách trên cùng một vé tàu minh họa. Chọn điểm đến, số khách rồi đổi thư viện để thấy sự khác biệt."
+              : "Compare styles on the same illustrated train ticket. Pick a destination and passenger count, then switch libraries."}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a className="control strong" href="/explore">
@@ -130,7 +132,14 @@ export function HomePage({ catalog, locale }: { catalog: CatalogData; locale: Lo
         <h2 className="text-xl font-semibold tracking-tight">
           {vi ? "Bộ sưu tập thư viện" : "Library gallery"}
         </h2>
-        <CountNote catalog={catalog} vi={vi} />
+        <details className="mt-2 text-muted-foreground">
+          <summary className="w-fit">
+            {vi
+              ? `Cách đếm ${catalog.items.length} mục registry`
+              : `How we count ${catalog.items.length} registry items`}
+          </summary>
+          <CountNote catalog={catalog} vi={vi} />
+        </details>
         <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.libraries.map((lib) => (
             <article key={lib.slug}>

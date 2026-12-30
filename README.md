@@ -102,6 +102,18 @@ For the next catalog sync, set `HUB_LIBRARY_ROOT` to the absolute parent contain
 
 For a coordinated local integration run, mount each child static build under its own `/<slug>/` base without SPA fallback. Set `HUB_STATIC_ORIGINS` to a JSON object mapping **all seven** slugs to loopback origins (e.g. `"dial-ui":"http://127.0.0.1:4771"`). `node scripts/check-library-pages.mjs` checks all distinct docs/theme links, unknown-route rejection and hydrated Button headings. It does not install, build or write into child repositories.
 
+### Capture candidate thumbnails from a child build
+
+`node scripts/capture-previews.mjs <library> <absolute-dist> <new-staging-directory> [slug ...]` reads only the committed Hub catalog and the selected local static build. Use the same Playwright environment as above. Example (no sync, no child build):
+
+```sh
+node scripts/capture-previews.mjs gov-ui "$GOV_DIST" "$REVIEW_DIR" button dialog card
+```
+
+Omit slugs to inventory the entire library. Pass a fresh staging directory outside `dist` and the repository for each run. Playwright maps the original `/<library>/docs/...` paths to files at a virtual loopback origin, denies external requests and never uses an SPA fallback. This is not an HTTP integration test. The Gov adapter targets only the sample area and checks the breadcrumb. Other sites need a unique `[data-hub-preview]` or an explicit `HUB_PREVIEW_SELECTOR` targeting the *demo body only*, not an article, tab bar, or whole docs shell. Verify its behavior per library before capture. Unsupported overlays, empty, ambiguous, oversized and missing previews are reported rather than substituted with a hero.
+
+Inspect `<library>/report.json` and `sheet-*.png` (`-subset` for selected slugs), then the individual WebPs. A candidate is not approval. Record the build SHA; copy only reviewed files to `apps/web/src/previews/<library>/<slug>.webp` and rebuild. Vite emits each as a separate lazy-loaded URL, without changing the public registry. The gallery prefers those assets, then the original Button/Input crops, then labeled Hub illustrations or an explicit missing state. Validate item provenance, legibility and sample data before promotion. `npm test -w apps/web` prints coverage by registry group.
+
 ## License
 
 MIT © [trungtien-org](https://github.com/trungtien-org)

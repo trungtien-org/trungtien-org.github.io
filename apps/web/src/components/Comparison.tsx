@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { CatalogData, LibraryEntry } from "../types/catalog";
-import { Sample, Snapshot, Stage } from "./Specimen";
+import { previewFor, Sample, Snapshot, Stage } from "./Specimen";
 
 const concepts = ["button", "input", "dialog", "card", "table"];
 function findItem(catalog: CatalogData, lib: LibraryEntry, slug: string) {
@@ -30,8 +30,8 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
       <p className="mt-2 text-muted-foreground">
         {photos
           ? vi
-            ? "Ảnh chụp từ tài liệu Wave 6. Chọn ảnh để mở ví dụ gốc hoặc thử đổi màu và trạng thái trên bản minh họa."
-            : "Screenshots from Wave 6 docs. Open a photo for the original, or try palettes and states on the illustrations."
+            ? "Chọn ảnh chụp để mở tài liệu gốc. Thử bản minh họa để đổi màu và trạng thái."
+            : "Select a screenshot to open the original docs. Try the illustrations to change palettes and states."
           : vi
             ? "Minh họa của Hub. Đổi bảng màu từng mẫu hoặc mở hai trang tài liệu để so sánh bản thật."
             : "Hub illustrations. Change each palette or open two documentation pages to compare original examples."}{" "}
@@ -158,6 +158,30 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
           );
         })}
       </div>
+      {photos && (
+        <details className="mt-6 text-muted-foreground">
+          <summary>{vi ? "Nguồn ảnh chụp" : "Screenshot sources"}</summary>
+          <ul className="mt-2 space-y-1">
+            {catalog.libraries.map((lib) => {
+              const item = findItem(catalog, lib, concept);
+              if (!item) return null;
+              const source = previewFor(item)?.original
+                ? "Wave 6"
+                : vi
+                  ? "Bản dựng cục bộ"
+                  : "Local build";
+              return (
+                <li key={item.id}>
+                  <a className="underline" href={item.docsUrl}>
+                    {item.id}
+                  </a>{" "}
+                  · {source}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
       <details className="mt-6">
         <summary className="font-medium">
           {vi ? "Tất cả nhóm tài liệu" : "All documentation groups"} ({catalog.comparisons.length})

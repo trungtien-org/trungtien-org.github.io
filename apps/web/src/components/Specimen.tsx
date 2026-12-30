@@ -1,4 +1,5 @@
-import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { copyToClipboard } from "../lib/clipboard";
 import { getThemeActionAccent, getThemeSwatches } from "../lib/theme-swatches";
 import type { CatalogData, CatalogItem, ThemeEntry } from "../types/catalog";
 import { isDarkMaterialTheme } from "./WorldSpecimens";
@@ -179,11 +180,20 @@ export function Sample({
   const [selectedRow, setSelectedRow] = useState<string | null>(null);
   const [selectVal, setSelectVal] = useState("opt1");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const copyTimerRef = useRef<number | null>(null);
+  const copySeqRef = useRef(0);
   const [dismissed, setDismissed] = useState(false);
   const [emptyCreated, setEmptyCreated] = useState(false);
   const [tipOpen, setTipOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    [],
+  );
 
   const save = vi ? "Áp dụng" : "Apply";
   const saved = vi ? "Đã áp dụng" : "Applied";
@@ -602,30 +612,48 @@ export function Sample({
     case "copy-field": {
       const cmd = "trungtien-ui add nibble-ui/button";
       const doCopy = async () => {
-        try {
-          await navigator.clipboard.writeText(cmd);
-          setCopyStatus("copied");
-        } catch {
-          setCopyStatus("error");
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current);
+          copyTimerRef.current = null;
         }
+        const seq = ++copySeqRef.current;
+        const ok = await copyToClipboard(cmd);
+        if (seq !== copySeqRef.current) return;
+        if (!ok) {
+          setCopyStatus("error");
+          return;
+        }
+        setCopyStatus("copied");
+        copyTimerRef.current = window.setTimeout(() => {
+          if (seq === copySeqRef.current) {
+            setCopyStatus("idle");
+            copyTimerRef.current = null;
+          }
+        }, 1600);
       };
       return (
-        <div className="grid w-full max-w-[265px] gap-1">
+        <div className="grid w-full max-w-[275px] gap-1" data-copy-field-state={copyStatus}>
           <div className="paper flex items-center justify-between gap-2 !py-1.5 font-mono text-xs">
-            <span className="truncate">{cmd}</span>
-            <button type="button" disabled={disabled} className="action !min-h-7 !px-2 text-[11px]" onClick={doCopy}>
-              {copyStatus === "copied" ? "✓" : vi ? "Chép" : "Copy"}
+            <code className="select-all truncate">{cmd}</code>
+            <button
+              type="button"
+              disabled={disabled}
+              data-copy-state={copyStatus}
+              className="action !min-h-7 !px-2 text-[11px]"
+              onClick={doCopy}
+            >
+              {copyStatus === "copied" ? "✓" : copyStatus === "error" ? (vi ? "Thử lại" : "Retry") : vi ? "Chép" : "Copy"}
             </button>
           </div>
           {copyStatus !== "idle" && (
-            <output className="text-center text-[11px] opacity-80">
+            <output role="status" className="text-center text-[11px] opacity-85">
               {copyStatus === "copied"
                 ? vi
                   ? "Đã chép vào clipboard"
                   : "Copied to clipboard"
                 : vi
-                  ? "Trình duyệt chặn clipboard"
-                  : "Clipboard unavailable"}
+                  ? "Không thể sao chép — chọn lệnh để chép tay hoặc thử lại"
+                  : "Copy blocked — select text manually or retry"}
             </output>
           )}
         </div>

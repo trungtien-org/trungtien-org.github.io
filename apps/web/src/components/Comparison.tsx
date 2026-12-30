@@ -236,6 +236,7 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
                   <iframe
                     className="mt-2.5 h-[62dvh] w-full rounded-xl border border-border bg-background"
                     loading="lazy"
+                    allow="clipboard-write"
                     title={item.id}
                     src={item.docsUrl}
                   />

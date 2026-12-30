@@ -103,6 +103,7 @@ function DocsPreview({
             loading="lazy"
             title={item.id}
             src={item.docsUrl}
+            allow="clipboard-write"
             className="h-[76dvh] w-full"
             onLoad={() => setLoading(false)}
           />

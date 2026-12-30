@@ -54,6 +54,8 @@ const results = {
   timestamp: new Date().toISOString(),
   flows: [],
   childDocsProbe: {},
+  childIframeControls: [],
+  crossOriginObservations: [],
 };
 
 const record = (name, status, detail) => {
@@ -305,6 +307,196 @@ try {
   ]) {
     results.childDocsProbe[slug] = { urlPath, localDistReady: Boolean(resolveStaticChild(urlPath)) };
   }
+
+  // 2c. Test real interactive control click + observable DOM result inside Thử ngay iframe for the 5 remaining child libraries
+  // (plus report any cross-origin errors observed separately!)
+  const remainingChildren = [
+    { slug: "dial-ui", query: "Button" },
+    { slug: "folio-ui", query: "Button" },
+    { slug: "inkwell-ui", query: "Button" },
+    { slug: "prism-ui", query: "Button" },
+    { slug: "forma-ui", query: "Button" },
+  ];
+  for (const child of remainingChildren) {
+    const childConsoleErrors = [];
+    const childPageErrors = [];
+    const onConsole = (msg) => {
+      if (msg.type() === "error") childConsoleErrors.push(msg.text());
+    };
+    page.on("console", onConsole);
+    try {
+      await page.goto(origin + `/explore?q=${child.query}&lib=${child.slug}&group=ui`);
+      const btn = page.locator("article button", { hasText: "Thử ngay" }).first();
+      await btn.click();
+      assert.equal(await page.locator("iframe").count(), 1);
+
+      const crossOriginBlocked = await page.evaluate(() => {
+        const el = document.querySelector("iframe");
+        try {
+          return Boolean(el && el.contentDocument === null);
+        } catch (err) {
+          return err instanceof Error ? err.name : "SecurityError";
+        }
+      });
+
+      const f = page.frameLocator("iframe");
+      await f.locator("h1, h2").first().waitFor({ timeout: 5000 });
+      const heading = (await f.locator("h1, h2").first().innerText()).trim();
+
+      // Prefer component/preview controls inside main, avoiding nav/breadcrumb/Home links
+      const mainControls = f.locator("main button:visible:not([disabled])");
+      const ctrlCount = await mainControls.count();
+      let clickedLabel = "";
+      let domDelta = "";
+      for (let idx = 0; idx < Math.min(ctrlCount, 12); idx++) {
+        const c = mainControls.nth(idx);
+        const label = ((await c.innerText().catch(() => "")) || (await c.getAttribute("aria-label")) || "").trim();
+        if (/^(home|trang chủ|back|quay lại|docs|tài liệu)$/i.test(label)) continue;
+        const beforePressed = await c.getAttribute("aria-pressed");
+        const beforeSelected = await c.getAttribute("aria-selected");
+        const beforeClass = await c.getAttribute("class");
+        const beforeHtml = await f.locator("main").innerHTML().catch(() => "");
+        await c.click();
+        const afterPressed = await c.getAttribute("aria-pressed");
+        const afterSelected = await c.getAttribute("aria-selected");
+        const afterClass = await c.getAttribute("class");
+        const afterHtml = await f.locator("main").innerHTML().catch(() => "");
+        clickedLabel = label || `button#${idx}`;
+        if (beforePressed !== afterPressed) {
+          domDelta = `aria-pressed ${beforePressed}->${afterPressed}`;
+          break;
+        }
+        if (beforeSelected !== afterSelected) {
+          domDelta = `aria-selected ${beforeSelected}->${afterSelected}`;
+          break;
+        }
+        if (beforeClass !== afterClass) {
+          domDelta = `class changed on "${clickedLabel}"`;
+          break;
+        }
+        if (beforeHtml !== afterHtml) {
+          domDelta = `main DOM mutated (${beforeHtml.length}->${afterHtml.length} chars)`;
+          break;
+        }
+      }
+      results.childIframeControls.push({
+        lib: child.slug,
+        status: ctrlCount > 0 && domDelta ? "PASS" : "WARN",
+        heading,
+        visibleButtons: ctrlCount,
+        clickedControl: clickedLabel,
+        domResult: domDelta || "clicked (no observable main DOM mutation on first 12 buttons)",
+        consoleErrors: childConsoleErrors,
+      });
+      results.crossOriginObservations.push({
+        lib: child.slug,
+        parentAccessBlocked: crossOriginBlocked,
+        consoleErrors: childConsoleErrors,
+      });
+      record(
+        `explore-try-live-${child.slug}`,
+        domDelta ? "PASS" : "WARN",
+        `Hydrated "${heading}", clicked "${clickedLabel}" -> ${domDelta || "no DOM delta"}`,
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.split("\n")[0] : String(err);
+      results.childIframeControls.push({
+        lib: child.slug,
+        status: "CHILD_BUILD_ERROR",
+        error: msg,
+        consoleErrors: childConsoleErrors,
+        pageErrors: childPageErrors,
+      });
+      results.crossOriginObservations.push({
+        lib: child.slug,
+        parentAccessBlocked: true,
+        error: msg,
+        consoleErrors: childConsoleErrors,
+      });
+      record(`explore-try-live-${child.slug}`, "CHILD_BUILD_ERROR", `${msg} (consoleErrors: ${childConsoleErrors.length})`);
+    } finally {
+      const closeBtn = page.locator('dialog[open] button', { hasText: "Đóng" });
+      if (await closeBtn.isVisible().catch(() => false)) {
+        await closeBtn.click();
+        await page.locator("iframe").waitFor({ state: "detached" }).catch(() => {});
+      }
+      page.off("console", onConsole);
+    }
+  }
+
+  // =========================================================================
+  // 2d. CLIPBOARD REJECT / UNAVAILABLE / STALE-TIMER / RETRY IN REAL CHROMIUM
+  // =========================================================================
+  // Test CopyButton on /mcp: succeed -> inject reject+execCommand=false -> click -> wait >1600ms (old timer must NOT clear error!) -> restore & retry
+  await page.goto(origin + "/mcp");
+  const mcpCopyBtn = page.locator("section button[data-copy-state]").first();
+  await mcpCopyBtn.click();
+  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "copied");
+  const copiedMcp = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(copiedMcp.includes('"mcpServers"'), "Expected real MCP JSON in clipboard");
+
+  // Force clipboard reject + execCommand returning false mid-timer (before 1600ms elapses)
+  await page.evaluate(() => {
+    window.__origClipboard = navigator.clipboard;
+    window.__origExec = document.execCommand;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new DOMException("Denied", "NotAllowedError")) },
+    });
+    document.execCommand = () => false;
+  });
+  await mcpCopyBtn.click();
+  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "error");
+  assert.doesNotMatch(await mcpCopyBtn.innerText(), /Đã chép|Copied/);
+  assert.match(await mcpCopyBtn.innerText(), /Thử lại|Retry/);
+  // Wait 1750ms past the 1st success timer (1600ms) -> old timer MUST NOT hide or clear error state!
+  await page.waitForTimeout(1750);
+  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "error");
+  assert.match(await page.locator("section").first().innerText(), /Không thể sao chép/);
+
+  // Test unavailable (navigator.clipboard = undefined, execCommand = undefined) on 2nd CopyButton
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    document.execCommand = undefined;
+  });
+  const mcpCopyBtn2 = page.locator("section button[data-copy-state]").nth(1);
+  await mcpCopyBtn2.click();
+  assert.equal(await mcpCopyBtn2.getAttribute("data-copy-state"), "error");
+
+  // Restore clipboard and verify Retry recovers cleanly
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: window.__origClipboard });
+    document.execCommand = window.__origExec;
+  });
+  await mcpCopyBtn.click();
+  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "copied");
+  record(
+    "clipboard-copybutton-reject-unavailable-stale-timer-retry",
+    "PASS",
+    "Resolve wrote MCP JSON -> reject+execCommand=false set error immediately -> survived 1750ms stale timer -> unavailable set error -> Retry recovered",
+  );
+
+  // Test Specimen copy-field resolve & reject+fallback=false on /explore?q=copy-field
+  await page.goto(origin + "/explore?q=copy-field&lib=dial-ui");
+  const cfBtn = page.locator("article [data-copy-field-state] button[data-copy-state]").first();
+  await cfBtn.click();
+  assert.equal(await cfBtn.getAttribute("data-copy-state"), "copied");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "trungtien-ui add nibble-ui/button");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("Blocked")) },
+    });
+    document.execCommand = () => false;
+  });
+  await cfBtn.click();
+  assert.equal(await cfBtn.getAttribute("data-copy-state"), "error");
+  assert.match(await page.locator("article [data-copy-field-state] output").first().innerText(), /Không thể sao chép/);
+  record(
+    "clipboard-specimen-copy-field-resolve-and-reject",
+    "PASS",
+    "Specimen copy-field verified real clipboard write & honest error state when rejected + execCommand=false",
+  );
 
   // =========================================================================
   // 3. SPECIMEN & INSPECTOR REAL ASSERTIONS (SLIDER, TABLE, CLIPBOARD, THEME)

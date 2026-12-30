@@ -23,14 +23,14 @@ interface ScenarioRow {
 const SCENARIOS: ScenarioRow[] = [
   {
     id: "saas",
-    domainVi: "SaaS Cao cấp & Ứng dụng Người dùng",
-    domainEn: "Flagship SaaS & Consumer Apps",
+    domainVi: "SaaS & Ứng dụng sáng tạo",
+    domainEn: "Flagship SaaS & Studio Apps",
     primarySlug: "prism-ui",
     secondarySlug: "forma-ui",
     reasonVi:
-      "Kính quang học, gốm sứ & nhôm phay CNC cùng Pointer Light Rig cho cảm giác sản phẩm tinh xảo; kết hợp Forma UI cho biểu đồ & bảng dữ liệu mật độ cao.",
+      "Bề mặt kính quang học, gốm mờ và nhôm phay kết hợp ánh sáng có kiểm soát; ghép Forma UI khi cần bảng dữ liệu mật độ cao.",
     reasonEn:
-      "Optical glass, glazed ceramic & anodized CNC materials with a Pointer Light Rig; pair with Forma UI for dense data grids.",
+      "Optical glass, matte ceramic, and anodized metal with restrained specular edges; pair with Forma UI for dense data grids.",
   },
   {
     id: "ai-devtools",
@@ -39,63 +39,63 @@ const SCENARIOS: ScenarioRow[] = [
     primarySlug: "dial-ui",
     secondarySlug: "forma-ui",
     reasonVi:
-      "Núm xoay xúc giác, bảng điều khiển phần cứng, đồng hồ đo VU & bảng điều phối AI Agent chuẩn công nghiệp Dieter Rams / Field / Avionics.",
+      "Núm xoay xúc giác, bảng đo phần cứng, VU meter và console điều phối theo ngôn ngữ Dieter Rams / Field / Avionics.",
     reasonEn:
-      "Tactile rotary knobs, hardware telemetry, VU meters and AI Agent consoles in Dieter Rams, Field and Avionics themes.",
+      "Tactile rotary dials, hardware telemetry, VU meters, and control consoles across Dieter Rams, Field, and Avionics themes.",
   },
   {
     id: "publishing",
-    domainVi: "Blog, Tạp chí & Nền tảng Xuất bản",
-    domainEn: "Blogs, Magazines & Editorial Publishing",
+    domainVi: "Blog, Tạp chí & Xuất bản",
+    domainEn: "Blogs, Magazines & Publishing",
     primarySlug: "folio-ui",
     secondarySlug: "inkwell-ui",
     reasonVi:
-      "Năm chất liệu giấy (Risograph, Broadsheet, Notebook, Blueprint, Zine) với typography tiếng Việt sắc nét.",
-    reasonEn: "Five palettes across Risograph, Broadsheet, Notebook, Blueprint and Zine paper craft.",
+      "Năm chất liệu giấy (Risograph, Broadsheet, Notebook, Blueprint, Zine) với nhịp typography tiếng Việt rõ ràng.",
+    reasonEn: "Five print stocks across Risograph, Broadsheet, Notebook, Blueprint, and Zine craft.",
   },
   {
     id: "edtech-vn",
-    domainVi: "EdTech, Học tập & Văn hóa Việt Nam",
-    domainEn: "EdTech, Storytelling & Vietnamese Heritage",
+    domainVi: "EdTech, Sổ tay & Văn hóa Việt",
+    domainEn: "EdTech, Sketchbooks & Heritage",
     primarySlug: "inkwell-ui",
     secondarySlug: "folio-ui",
     reasonVi:
-      "Đường nét vẽ tay SVG tất định, bảng phấn lớp học (Chalk), màu nước và chất liệu tranh khắc gỗ Đông Hồ Việt Nam độc bản.",
+      "Nét mực vẽ tay tất định, bảng phấn lớp học, màu nước và chất liệu tranh khắc gỗ Đông Hồ Việt Nam.",
     reasonEn:
-      "Deterministic sketchy SVG outlines, classroom chalkboards, watercolor washes and authentic Vietnamese Đông Hồ woodblock craft.",
+      "Deterministic hand-inked accents, classroom chalkboards, watercolor washes, and Vietnamese Đông Hồ woodblock craft.",
   },
   {
     id: "agency-ops",
-    domainVi: "Agency, Vận hành & Terminal TUI",
-    domainEn: "Agencies, Ops Consoles & High-Density TUI",
+    domainVi: "Vận hành, Triển lãm & Terminal TUI",
+    domainEn: "Ops Consoles, Exhibitions & TUI",
     primarySlug: "forma-ui",
     secondarySlug: "dial-ui",
     reasonVi:
-      "Lưới 12 cột Thụy Sĩ, Bauhaus, Neo-Brutal, chế độ TUI bàn phím mật độ cao cùng bảng lật SplitFlapBoard & đồng hồ SBB.",
+      "Lưới 12 cột Thụy Sĩ, Bauhaus, Neo-Brutal và chế độ TUI bàn phím mật độ cao cùng bảng lật SplitFlapBoard.",
     reasonEn:
-      "Swiss 12-column grid, Bauhaus, Neo-Brutalism and keyboard-first TUI mode with Solari SplitFlapBoard and SBB RailwayClock.",
+      "Swiss 12-column grid, Bauhaus, Neo-Brutalism, and keyboard-first TUI mode with Solari SplitFlapBoard.",
   },
   {
     id: "gov-uni",
-    domainVi: "Đại học, Viện nghiên cứu & Dịch vụ công Việt Nam",
-    domainEn: "Universities, Research & Public Services (VN)",
+    domainVi: "Đại học & Dịch vụ công Việt Nam",
+    domainEn: "Universities & Public Services (VN)",
     primarySlug: "gov-ui",
     secondarySlug: "folio-ui",
     reasonVi:
-      "Chỉ báo tiêu điểm màu vàng, cỡ chữ công dân A-/A/A+, VNeID SSO và trình xem/in văn bản A4 chuẩn Nghị định 30/2020/NĐ-CP.",
+      "Tiêu điểm rõ ràng màu vàng, cỡ chữ công dân A-/A/A+, đặt lịch minh họa và trình xem văn bản chuẩn hành chính.",
     reasonEn:
-      "Yellow focus indicators, A-/A/A+ citizen font scale, VNeID SSO and Decree 30/2020/ND-CP A4 document print.",
+      "High-visibility yellow focus rings, citizen font scaling, structured procedure steps, and official document views.",
   },
   {
     id: "game-retro",
-    domainVi: "Game Indie, Công cụ Retro & Interactive Play",
-    domainEn: "Indie Games, Retro Tools & Interactive Play",
+    domainVi: "Game Indie & Công cụ Retro",
+    domainEn: "Indie Games & Retro Tools",
     primarySlug: "nibble-ui",
     secondarySlug: "dial-ui",
     reasonVi:
-      "Hệ sinh thái pixel hoàn chỉnh qua 5 kỷ nguyên (8-Bit, Game Boy, RPG, Win98, Neo), 113 icon pixel 16×16, dither Bayer & âm thanh 8-bit.",
+      "Hệ sinh thái pixel hoàn chỉnh qua 5 kỷ nguyên (8-Bit, Game Boy, RPG, Win98, Neo) cùng 113 icon 16×16 và dither Bayer.",
     reasonEn:
-      "Complete pixel ecosystem across 5 eras (8-Bit, Game Boy, RPG, Win98, Neo), 113 16×16 pixel icons, Bayer dithering & 8-bit audio.",
+      "Complete pixel ecosystem across 5 eras (8-Bit, Game Boy, RPG, Win98, Neo) with 113 16×16 pixel icons and Bayer dithering.",
   },
 ];
 
@@ -104,21 +104,23 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
   const bySlug = new Map(catalog.libraries.map((l) => [l.slug, l]));
 
   return (
-    <div className="gallery mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="gallery mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-8">
       <Comparison catalog={catalog} vi={vi} />
-      <section aria-labelledby="matrix-heading" className="mt-8">
+
+      <section aria-labelledby="matrix-heading" className="mt-12">
         <h2
           id="matrix-heading"
-          className="text-[15px] font-semibold tracking-[-0.015em] text-foreground"
+          className="text-base font-semibold tracking-[-0.015em] text-foreground"
         >
-          {vi ? "Bảng So Sánh Kỹ Thuật (7 Thư Viện)" : "Technical Comparison Matrix (7 Libraries)"}
+          {vi ? "Bảng thông số kỹ thuật (7 thư viện)" : "Technical comparison matrix (7 libraries)"}
         </h2>
 
         <CountNote catalog={catalog} vi={vi} />
-        <div className="mt-3.5 overflow-x-auto rounded-2xl border border-border/80 bg-card">
+
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="tt-compare-table w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-border/70 bg-muted/35 text-muted-foreground">
+              <tr className="border-b border-border bg-muted/45 text-muted-foreground">
                 <th className="px-4 py-3 font-medium">{vi ? "Thư viện" : "Library"}</th>
                 <th className="px-3 py-3 font-medium">{vi ? "Phiên bản" : "Version"}</th>
                 <th className="px-3 py-3 text-right font-medium">Items</th>
@@ -130,7 +132,7 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                 <th className="px-4 py-3 text-right font-medium">License</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/60">
+            <tbody className="divide-y divide-border/70">
               {catalog.libraries.map((lib) => (
                 <tr
                   key={lib.slug}
@@ -172,9 +174,9 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-border/80 bg-muted/35 font-semibold text-foreground">
+              <tr className="border-t border-border bg-muted/45 font-semibold text-foreground">
                 <td className="px-4 py-3">
-                  {vi ? "Tổng hệ sinh thái (7 thư viện)" : "Ecosystem Total (7 libraries)"}
+                  {vi ? "Tổng hệ sinh thái (7 thư viện)" : "Ecosystem total (7 libraries)"}
                 </td>
                 <td className="px-3 py-3 font-mono">v{catalog.version}</td>
                 <td className="px-3 py-3 text-right font-mono tabular-nums">
@@ -204,16 +206,15 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
         </div>
       </section>
 
-      {/* Scenario Matcher — Clean Single Plane List */}
-      <section aria-labelledby="scenario-heading" className="mt-14">
+      <section aria-labelledby="scenario-heading" className="mt-12">
         <h2
           id="scenario-heading"
-          className="text-[15px] font-semibold tracking-[-0.015em] text-foreground"
+          className="text-base font-semibold tracking-[-0.015em] text-foreground"
         >
-          {vi ? "Gợi ý nhanh theo bài toán thực tế" : "Quick Match by Use Case"}
+          {vi ? "Gợi ý chọn hệ theo bài toán thực tế" : "Quick match by product domain"}
         </h2>
 
-        <div className="mt-3.5 overflow-hidden rounded-2xl border border-border/80 bg-card divide-y divide-border/60">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card divide-y divide-border/70">
           {SCENARIOS.map((sc) => {
             const primary = bySlug.get(sc.primarySlug);
             const secondary = bySlug.get(sc.secondarySlug);
@@ -221,13 +222,13 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
             return (
               <article
                 key={sc.id}
-                className="grid gap-3 px-5 py-4 transition-[background-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/25 lg:grid-cols-12 lg:items-center lg:gap-6"
+                className="grid gap-3 px-5 py-4 transition-[background-color] duration-(--kn-dur-fast) hover:bg-muted/25 lg:grid-cols-12 lg:items-center lg:gap-6"
               >
                 <div className="lg:col-span-4">
-                  <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">
+                  <h3 className="text-[14px] font-semibold text-foreground">
                     {vi ? sc.domainVi : sc.domainEn}
                   </h3>
-                  <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
                     {primary.name} + {secondary.name}
                   </p>
                 </div>
@@ -244,7 +245,7 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                       e.preventDefault();
                       onNavigate(buildExploreHref({ lib: primary.slug }));
                     }}
-                    className="text-xs font-medium text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
+                    className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
                   >
                     {vi ? `${primary.itemCount} mục` : `${primary.itemCount} items`}
                   </a>
@@ -252,7 +253,7 @@ export function ComparePage({ catalog, locale, onNavigate }: ComparePageProps) {
                     href={primary.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-border/80 bg-background px-2.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none"
+                    className="control !min-h-8 !px-2.5 text-xs"
                   >
                     <span>{primary.name}</span>
                     <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />

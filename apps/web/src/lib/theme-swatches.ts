@@ -239,3 +239,22 @@ export function getThemeSwatches(themeId: string): readonly [string, string, str
     ]
   );
 }
+
+/**
+ * Calibrated primary action accent for themes whose 4th swatch is a light highlight/yellow
+ * (avoiding muddy olive darkening when used as a button fill).
+ */
+const PRIMARY_ACTION_OVERRIDES: Record<string, string> = {
+  "folio-ui/risograph": "oklch(0.56 0.21 16)",
+  "folio-ui/zine": "oklch(0.56 0.22 352)",
+  "gov-ui/gov-portal": "oklch(0.47 0.19 25)",
+  "gov-ui/university": "oklch(0.38 0.11 258)",
+  "gov-ui/civic-aaa": "oklch(0.36 0.13 254)",
+  "forma-ui/bauhaus": "oklch(0.52 0.21 28)",
+  "inkwell-ui/woodblock": "oklch(0.49 0.18 27)",
+  "nibble-ui/win98": "oklch(0.35 0.13 262)",
+};
+
+export function getThemeActionAccent(themeId: string): string {
+  return PRIMARY_ACTION_OVERRIDES[themeId] ?? getThemeSwatches(themeId)[3];
+}

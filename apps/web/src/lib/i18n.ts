@@ -18,26 +18,26 @@ export function getPageTitle(
   switch (page) {
     case "explore":
       return vi
-        ? `Khám phá ${items} mục registry — trungtien-ui`
-        : `Explore ${items} registry items — trungtien-ui`;
+        ? `Khám phá ${items} mục registry — Motifa`
+        : `Explore ${items} registry items — Motifa`;
     case "themes":
       return vi
-        ? `${themes} Themes × Sáng/Tối — trungtien-ui`
-        : `${themes} Themes × Light/Dark — trungtien-ui`;
+        ? `${themes} chủ đề màu & chất liệu — Motifa`
+        : `${themes} Material & Color Themes — Motifa`;
     case "compare":
       return vi
-        ? `So sánh ${libs} Thư viện UI — trungtien-ui`
-        : `Compare ${libs} UI Libraries — trungtien-ui`;
+        ? `So sánh ${libs} hệ thiết kế UI — Motifa`
+        : `Compare ${libs} UI Design Systems — Motifa`;
     case "mcp":
       return vi
-        ? `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`
-        : `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`;
+        ? `CLI, máy chủ MCP & ${skills} AI Skills — Motifa`
+        : `CLI, MCP Server & ${skills} AI Skills — Motifa`;
     case "not-found":
-      return vi ? "Không tìm thấy trang — trungtien-ui" : "Page Not Found — trungtien-ui";
+      return vi ? "Không tìm thấy trang — Motifa" : "Page Not Found — Motifa";
     default:
       return vi
-        ? `trungtien-ui — ${libs} thư viện · ${themes} chủ đề · ${items} mục registry`
-        : `trungtien-ui — ${libs} libraries · ${themes} themes · ${items} registry items`;
+        ? `Motifa — Bàn chọn ${libs} hệ thiết kế UI cho React`
+        : `Motifa — Design selection table for ${libs} React UI systems`;
   }
 }
 
@@ -52,7 +52,7 @@ export const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
 };
 
 export const GROUP_LABELS: Record<string, { vi: string; en: string }> = {
-  all: { vi: "Tất cả", en: "All" },
+  all: { vi: "Tất cả nhóm", en: "All groups" },
   foundation: { vi: "Nền tảng", en: "Foundation" },
   ui: { vi: "Base UI", en: "Base UI" },
   block: { vi: "Blocks & Studios", en: "Blocks & Studios" },

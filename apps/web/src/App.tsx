@@ -150,7 +150,7 @@ export function App() {
 
       <main id="main-content" className="flex-1">
         {route.page === "home" ? (
-          <HomePage catalog={catalog} locale={locale} />
+          <HomePage catalog={catalog} locale={locale} onNavigate={navigate} />
         ) : route.page === "explore" ? (
           <ExplorePage
             catalog={catalog}
@@ -179,8 +179,8 @@ export function App() {
             </h1>
             <p className="mt-2 text-[13px] text-muted-foreground">
               {vi
-                ? `Đường dẫn "${route.pathname}" không tồn tại trên cổng trungtien-ui.`
-                : `The path "${route.pathname}" does not exist on the trungtien-ui portal.`}
+                ? `Đường dẫn "${route.pathname}" không tồn tại trên Motifa.`
+                : `The path "${route.pathname}" does not exist on Motifa.`}
             </p>
             <div className="mt-6 flex justify-center gap-2">
               <button

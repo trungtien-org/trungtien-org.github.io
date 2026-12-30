@@ -1,4 +1,5 @@
 import type { CatalogData, Locale } from "../types/catalog";
+import { MotifaMark } from "./MotifaMark";
 
 interface FooterProps {
   catalog: CatalogData;
@@ -10,26 +11,30 @@ export function Footer({ catalog, locale, onNavigate }: FooterProps) {
   const vi = locale === "vi";
 
   return (
-    <footer className="mt-20 border-t border-border/70 bg-background">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-12">
+    <footer className="mt-16 border-t border-border bg-card/50">
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="text-[14px] font-semibold tracking-[-0.015em] text-foreground">
-              trungtien-org
-            </p>
-            <p className="mt-2 max-w-[44ch] text-[13px] leading-relaxed text-muted-foreground">
+            <div className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.02em] text-foreground">
+              <MotifaMark className="size-5" />
+              <span>Motifa</span>
+              <span className="font-mono text-[11px] font-normal text-muted-foreground">
+                · trungtien-org
+              </span>
+            </div>
+            <p className="mt-2.5 max-w-[44ch] text-[13px] leading-relaxed text-muted-foreground">
               {vi
-                ? "7 thư viện UI độc lập chuẩn React 19 & Tailwind CSS v4, hợp nhất qua 1 cổng khám phá, 1 meta-registry shadcn, 1 CLI và 1 stdio MCP Server."
-                : "7 independent React 19 & Tailwind CSS v4 UI libraries unified through one discovery portal, one shadcn meta-registry, one CLI, and one stdio MCP Server."}
+                ? "Bàn chọn thiết kế cho 7 thư viện UI React 19 & Tailwind CSS v4 độc lập, kết nối chung một meta-registry shadcn, CLI trungtien-ui và máy chủ MCP."
+                : "A design selection table for 7 independent React 19 & Tailwind CSS v4 UI libraries connected through one shadcn meta-registry, the trungtien-ui CLI, and one MCP server."}
             </p>
             <p className="mt-4 font-mono text-[11px] tabular-nums text-muted-foreground">
-              MIT License · Portal v{catalog.version} · Catalog v{catalog.version}
+              MIT · @trungtien-org/ui-cli v{catalog.version} · Catalog v{catalog.version}
             </p>
           </div>
 
           <div className="md:col-span-4">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-              {vi ? "7 Thế giới Thư viện" : "7 Library Worlds"}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-muted-foreground">
+              {vi ? "7 hệ thiết kế" : "7 design systems"}
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
               {catalog.libraries.map((lib) => (
@@ -51,43 +56,21 @@ export function Footer({ catalog, locale, onNavigate }: FooterProps) {
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-              {vi ? "Chỉ mục Máy & AI" : "Machine & AI Endpoints"}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-muted-foreground">
+              {vi ? "Tài nguyên lập trình & AI" : "Developer & AI endpoints"}
             </p>
             <ul className="mt-3 space-y-2 text-[13px]">
-              <li>
-                <a
-                  href="/llms.txt"
-                  className="font-mono text-xs text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-                >
-                  /llms.txt
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/llms-full.txt"
-                  className="font-mono text-xs text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-                >
-                  /llms-full.txt
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/catalog.json"
-                  className="font-mono text-xs text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-                >
-                  /catalog.json
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/r/registry.json"
-                  className="font-mono text-xs text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-                >
-                  /r/registry.json
-                </a>
-              </li>
-              <li>
+              {["/llms.txt", "/llms-full.txt", "/catalog.json", "/r/registry.json"].map((ep) => (
+                <li key={ep}>
+                  <a
+                    href={ep}
+                    className="font-mono text-xs text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
+                  >
+                    {ep}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-1">
                 <a
                   href="/mcp"
                   onClick={(e) => {
@@ -95,9 +78,9 @@ export function Footer({ catalog, locale, onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate("/mcp");
                   }}
-                  className="text-foreground transition-[opacity] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-75"
+                  className="font-medium text-foreground transition-[opacity] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-75"
                 >
-                  {vi ? "Hướng dẫn CLI & MCP →" : "CLI & MCP Setup →"}
+                  {vi ? "Hướng dẫn CLI & MCP →" : "CLI & MCP setup →"}
                 </a>
               </li>
             </ul>

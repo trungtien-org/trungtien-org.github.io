@@ -75,8 +75,8 @@ export function CommandPalette({ open, onClose, catalog, locale, onNavigate }: C
         id: "page-themes",
         kind: "page",
         title: vi
-          ? `Ma trận ${themesLabel} Themes × Sáng/Tối`
-          : `${themesLabel} Themes × Light/Dark Matrix`,
+          ? `${themesLabel} chủ đề chất liệu & bảng màu`
+          : `${themesLabel} Material & Color Themes`,
         subtitle: "/themes",
         href: "/themes",
         badge: vi ? "Trang" : "Page",
@@ -84,7 +84,7 @@ export function CommandPalette({ open, onClose, catalog, locale, onNavigate }: C
       {
         id: "page-compare",
         kind: "page",
-        title: vi ? `So sánh ${libsLabel} Thư viện UI` : `Compare ${libsLabel} UI Libraries`,
+        title: vi ? `So sánh ${libsLabel} hệ thiết kế UI` : `Compare ${libsLabel} UI Design Systems`,
         subtitle: "/compare",
         href: "/compare",
         badge: vi ? "Trang" : "Page",
@@ -253,7 +253,7 @@ export function CommandPalette({ open, onClose, catalog, locale, onNavigate }: C
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={vi ? "Tìm trong Hub…" : "Search the Hub…"}
+            placeholder={vi ? "Tìm trên Motifa (Button, hộp thoại, chủ đề)…" : "Search Motifa (Button, dialog, theme)…"}
             role="combobox"
             aria-expanded={open}
             aria-controls="palette-results"

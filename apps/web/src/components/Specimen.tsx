@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { getThemeActionAccent, getThemeSwatches } from "../lib/theme-swatches";
 import type { CatalogData, CatalogItem, ThemeEntry } from "../types/catalog";
 import { isDarkMaterialTheme } from "./WorldSpecimens";
@@ -57,7 +57,6 @@ const photoBackground: Record<string, string> = {
 };
 
 // Only files explicitly reviewed and promoted here enter the Vite asset graph.
-// no-inline keeps even tiny previews out of the JS bundle.
 const reviewed = import.meta.glob<string>("../previews/*/*.webp", {
   import: "default",
   query: "?url&no-inline",
@@ -154,7 +153,7 @@ export function hasSampleIllustration(slug: string): boolean {
   return SAMPLE_SLUGS.has(slug) || slug.endsWith("-styles") || slug.endsWith("-provider");
 }
 
-// Independent, small Motifa illustrations. Never inject untrusted registry code into the portal.
+// Independent, small interactive Motifa illustrations. Never inject untrusted registry code into the portal.
 export function Sample({
   slug,
   vi,
@@ -164,10 +163,28 @@ export function Sample({
   vi: boolean;
   disabled?: boolean;
 }) {
+  const uid = useId();
   const [selected, setSelected] = useState(false);
   const [tabIdx, setTabIdx] = useState(0);
   const [stepVal, setStepVal] = useState(2);
+  const [sliderVal, setSliderVal] = useState(68);
+  const [progressVal, setProgressVal] = useState(64);
+  const [ratingVal, setRatingVal] = useState(4);
+  const [checked, setChecked] = useState(true);
+  const [radioVal, setRadioVal] = useState("a");
+  const [inputVal, setInputVal] = useState("");
+  const [inputSubmitted, setInputSubmitted] = useState<string | null>(null);
+  const [inputErr, setInputErr] = useState("");
+  const [tableQuery, setTableQuery] = useState("");
+  const [selectedRow, setSelectedRow] = useState<string | null>(null);
+  const [selectVal, setSelectVal] = useState("opt1");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const [dismissed, setDismissed] = useState(false);
+  const [emptyCreated, setEmptyCreated] = useState(false);
+  const [tipOpen, setTipOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
   const save = vi ? "Áp dụng" : "Apply";
   const saved = vi ? "Đã áp dụng" : "Applied";
   const title = vi ? "Bản mẫu giao diện" : "Design specimen";
@@ -189,57 +206,108 @@ export function Sample({
     case "button":
     case "action-button":
       return toggle;
+
     case "input":
-    case "textarea":
+    case "textarea": {
+      const submitInput = () => {
+        if (!inputVal.trim()) {
+          setInputErr(vi ? "Vui lòng nhập nội dung." : "Please enter a value.");
+          setInputSubmitted(null);
+          return;
+        }
+        setInputErr("");
+        setInputSubmitted(inputVal.trim());
+      };
       return (
-        <label className="grid w-full max-w-[260px] gap-1.5 text-xs">
-          <span className="opacity-80">{label}</span>
-          {slug === "input" ? (
-            <input
-              className="paper w-full !py-2 text-sm"
-              disabled={disabled}
-              placeholder={vi ? "Nhập nội dung…" : "Enter value…"}
-            />
-          ) : (
-            <textarea
-              className="paper w-full !py-2 text-sm"
-              rows={2}
-              disabled={disabled}
-              placeholder={vi ? "Ghi chú ngắn…" : "Short note…"}
-            />
+        <div className="grid w-full max-w-[270px] gap-1.5 text-xs">
+          <label className="grid gap-1">
+            <span className="opacity-80">{label}</span>
+            {slug === "input" ? (
+              <input
+                className="paper w-full !py-1.5 text-sm"
+                disabled={disabled}
+                value={inputVal}
+                aria-invalid={Boolean(inputErr)}
+                onChange={(e) => {
+                  setInputVal(e.target.value);
+                  setInputErr("");
+                }}
+                placeholder={vi ? "Nhập nội dung…" : "Enter value…"}
+              />
+            ) : (
+              <textarea
+                className="paper w-full !py-1.5 text-sm"
+                rows={2}
+                disabled={disabled}
+                value={inputVal}
+                aria-invalid={Boolean(inputErr)}
+                onChange={(e) => {
+                  setInputVal(e.target.value);
+                  setInputErr("");
+                }}
+                placeholder={vi ? "Ghi chú ngắn…" : "Short note…"}
+              />
+            )}
+          </label>
+          {inputErr && (
+            <span role="alert" className="font-medium" style={{ color: "var(--paint)" }}>
+              {inputErr}
+            </span>
           )}
-        </label>
+          <div className="flex items-center justify-between gap-2">
+            <output className="truncate opacity-80">
+              {inputSubmitted
+                ? `${vi ? "Đã nhận" : "Saved"}: ${inputSubmitted}`
+                : `${inputVal.length} ${vi ? "ký tự" : "chars"}`}
+            </output>
+            <button type="button" disabled={disabled} onClick={submitInput} className="action !min-h-7 !px-2.5 !py-0.5 text-[11px]">
+              {vi ? "Kiểm tra" : "Check"}
+            </button>
+          </div>
+        </div>
       );
+    }
+
     case "card":
       return (
         <div className="paper flex w-full max-w-[280px] items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="text-sm font-semibold">{title}</div>
-            <div className="text-xs opacity-75">{vi ? "Sẵn sàng kiểm thử" : "Ready to inspect"}</div>
+            <output className="block text-xs opacity-75">
+              {selected ? (vi ? "Đã kích hoạt mẫu" : "Specimen active") : vi ? "Sẵn sàng kiểm thử" : "Ready to inspect"}
+            </output>
           </div>
           {toggle}
         </div>
       );
+
     case "dialog":
     case "alert-dialog":
       return (
         <>
           <button
+            ref={triggerRef}
             type="button"
             className="action"
             disabled={disabled}
             onClick={() => dialog.current?.showModal()}
           >
-            {selected ? saved : vi ? "Mở hộp thoại…" : "Open dialog…"}
+            {selected ? `✓ ${saved}` : vi ? "Mở hộp thoại…" : "Open dialog…"}
           </button>
-          <dialog ref={dialog} className="paper m-auto max-w-sm">
+          <dialog
+            ref={dialog}
+            className="paper m-auto max-w-sm"
+            onClose={() => {
+              triggerRef.current?.focus();
+            }}
+          >
             <h3 className="mb-2 text-sm font-semibold">
               {vi ? "Xác nhận áp dụng?" : "Confirm changes?"}
             </h3>
             <p className="mb-4 text-xs opacity-80">
               {vi
-                ? "Mẫu hộp thoại minh họa trên Motifa. Nhấn Esc hoặc nút bên dưới để đóng."
-                : "Motifa dialog illustration. Press Esc or a button below to dismiss."}
+                ? "Mẫu hộp thoại minh họa trên Motifa. Nhấn Esc hoặc chọn nút để đóng và trả focus."
+                : "Motifa dialog illustration. Press Esc or choose an action to close and return focus."}
             </p>
             <form method="dialog" className="flex justify-end gap-2">
               <button type="submit" className="px-3 py-1.5 text-xs font-medium">
@@ -252,15 +320,38 @@ export function Sample({
           </dialog>
         </>
       );
+
     case "table":
-    case "data-table":
+    case "data-table": {
+      const baseRows = [
+        { name: "Button", code: "01" },
+        { name: "Input", code: "02" },
+        { name: "Dialog", code: "03" },
+      ];
+      const filtered = baseRows
+        .filter((r) => r.name.toLowerCase().includes(tableQuery.trim().toLowerCase()))
+        .sort((a, b) => (selected ? b.code.localeCompare(a.code) : a.code.localeCompare(b.code)));
       return (
-        <div className="paper w-full max-w-[280px] !p-2.5 text-xs">
+        <div className="paper w-full max-w-[290px] space-y-1.5 !p-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <input
+              type="search"
+              disabled={disabled}
+              value={tableQuery}
+              onChange={(e) => setTableQuery(e.target.value)}
+              aria-label={vi ? "Lọc bảng mẫu" : "Filter sample table"}
+              placeholder={vi ? "Lọc dòng…" : "Filter rows…"}
+              className="min-w-0 flex-1 border-b border-current/30 bg-transparent py-0.5 text-xs"
+            />
+            <output className="shrink-0 font-mono text-[11px] opacity-75">
+              {selectedRow ? selectedRow : `${filtered.length}/3`}
+            </output>
+          </div>
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-current/20">
-                <th className="pb-1.5">{vi ? "Thành phần" : "Entry"}</th>
-                <th className="pb-1.5 text-right">
+                <th className="pb-1">{vi ? "Thành phần" : "Entry"}</th>
+                <th className="pb-1 text-right">
                   <button type="button" disabled={disabled} onClick={() => setSelected(!selected)}>
                     {vi ? "Mã" : "Code"} {selected ? "↓" : "↑"}
                   </button>
@@ -268,53 +359,125 @@ export function Sample({
               </tr>
             </thead>
             <tbody>
-              {(selected ? ["Input", "Button"] : ["Button", "Input"]).map((name) => (
-                <tr key={name} className="border-b border-current/10 last:border-0">
-                  <td className="py-1.5 font-medium">{name}</td>
-                  <td className="py-1.5 text-right font-mono opacity-80">
-                    {name === "Button" ? "01" : "02"}
+              {filtered.map((row) => (
+                <tr
+                  key={row.name}
+                  className="border-b border-current/10 last:border-0"
+                  style={{ background: selectedRow === row.name ? "var(--rule)" : "transparent" }}
+                >
+                  <td className="py-1 font-medium">
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => setSelectedRow(selectedRow === row.name ? null : row.name)}
+                      className="text-left hover:underline"
+                    >
+                      {row.name}
+                    </button>
                   </td>
+                  <td className="py-1 text-right font-mono opacity-80">{row.code}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       );
+    }
+
     case "switch":
     case "checkbox":
-    case "radio-group":
       return (
         <label className="paper flex items-center gap-2.5 !py-2.5 text-xs">
           <input
             role={slug === "switch" ? "switch" : undefined}
-            type={slug === "radio-group" ? "radio" : "checkbox"}
+            type="checkbox"
             disabled={disabled}
-            defaultChecked
+            checked={checked}
+            onChange={(e) => setChecked(e.target.checked)}
           />
-          <span>{vi ? "Bật chế độ tương phản" : "Enable contrast mode"}</span>
+          <span>
+            {checked
+              ? vi
+                ? "Tương phản cao: Bật"
+                : "High contrast: On"
+              : vi
+                ? "Tương phản cao: Tắt"
+                : "High contrast: Off"}
+          </span>
         </label>
       );
-    case "slider":
+
+    case "radio-group":
       return (
-        <div className="paper w-full max-w-[240px] space-y-1.5 !py-2.5">
-          <div className="flex justify-between font-mono text-[11px] opacity-80">
-            <span>{vi ? "Mức sáng" : "Level"}</span>
-            <span>68%</span>
-          </div>
-          <input type="range" defaultValue={68} disabled={disabled} aria-label={vi ? "Mức sáng" : "Level"} className="w-full" />
+        <div className="paper flex items-center gap-3 !py-2 text-xs" role="radiogroup" aria-label={vi ? "Chọn mật độ" : "Density"}>
+          {[
+            { id: "a", label: vi ? "Gọn" : "Compact" },
+            { id: "b", label: vi ? "Rộng" : "Spacious" },
+          ].map((opt) => (
+            <label key={opt.id} className="inline-flex items-center gap-1.5">
+              <input
+                type="radio"
+                name={`rg-${uid}`}
+                disabled={disabled}
+                checked={radioVal === opt.id}
+                onChange={() => setRadioVal(opt.id)}
+              />
+              <span>{opt.label}</span>
+            </label>
+          ))}
         </div>
       );
+
+    case "slider":
+      return (
+        <div className="paper w-full max-w-[250px] space-y-1.5 !py-2.5">
+          <div className="flex items-center justify-between font-mono text-[11px] opacity-85">
+            <span>{vi ? "Mức sáng" : "Level"}</span>
+            <output>{sliderVal}%</output>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={sliderVal}
+            disabled={disabled}
+            onChange={(e) => setSliderVal(Number(e.target.value))}
+            aria-label={vi ? "Mức sáng" : "Level"}
+            className="w-full"
+          />
+        </div>
+      );
+
     case "progress":
     case "meter":
       return (
-        <div className="paper w-full max-w-[240px] space-y-1.5 !py-2.5">
-          <div className="flex justify-between font-mono text-[11px] opacity-80">
+        <div className="paper w-full max-w-[250px] space-y-2 !py-2.5">
+          <div className="flex items-center justify-between font-mono text-[11px] opacity-85">
             <span>{vi ? "Tiến độ" : "Progress"}</span>
-            <span>64%</span>
+            <output>{progressVal}%</output>
           </div>
-          <progress value={64} max={100} aria-label="64%" className="w-full" />
+          <progress value={progressVal} max={100} aria-label={`${progressVal}%`} className="w-full" />
+          <div className="flex justify-end gap-1.5 text-[11px]">
+            <button
+              type="button"
+              disabled={disabled || progressVal <= 0}
+              onClick={() => setProgressVal((v) => Math.max(0, v - 16))}
+              className="rounded border border-current/35 px-2 py-0.5 font-mono"
+            >
+              −16
+            </button>
+            <button
+              type="button"
+              disabled={disabled || progressVal >= 100}
+              onClick={() => setProgressVal((v) => Math.min(100, v + 16))}
+              className="rounded border border-current/35 px-2 py-0.5 font-mono"
+            >
+              +16
+            </button>
+          </div>
         </div>
       );
+
     case "sparkline":
       return (
         <div className="paper flex items-center gap-3 !py-2.5">
@@ -330,15 +493,27 @@ export function Sample({
           <span className="font-mono text-xs font-semibold">+14%</span>
         </div>
       );
+
     case "status-dot":
     case "badge":
     case "tag":
       return (
-        <span className="paper inline-flex items-center gap-2 !px-3 !py-1.5 text-xs">
-          <span className="size-2 rounded-full" style={{ background: "var(--paint)" }} aria-hidden="true" />
-          {vi ? "Đang hoạt động" : "Active"}
-        </span>
+        <button
+          type="button"
+          disabled={disabled}
+          aria-pressed={selected}
+          onClick={() => setSelected(!selected)}
+          className="paper inline-flex items-center gap-2 !px-3 !py-1.5 text-xs"
+        >
+          <span
+            className="size-2 rounded-full"
+            style={{ background: selected ? "var(--rule)" : "var(--paint)" }}
+            aria-hidden="true"
+          />
+          <span>{selected ? (vi ? "Tạm dừng" : "Paused") : vi ? "Đang hoạt động" : "Active"}</span>
+        </button>
       );
+
     case "avatar":
     case "avatar-group":
       return (
@@ -350,15 +525,32 @@ export function Sample({
           ))}
         </div>
       );
+
     case "alert":
     case "toast":
     case "callout":
     case "announcement-bar":
-      return (
-        <div className="paper w-full max-w-[270px] text-xs">
-          <strong className="font-semibold">✓ {saved}</strong> · {title}
+      return dismissed ? (
+        <button type="button" disabled={disabled} onClick={() => setDismissed(false)} className="action !min-h-8 text-xs">
+          {vi ? "Hiện lại thông báo" : "Restore notice"}
+        </button>
+      ) : (
+        <div className="paper flex w-full max-w-[275px] items-center justify-between gap-2 text-xs">
+          <span>
+            <strong className="font-semibold">✓ {saved}</strong> · {title}
+          </span>
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => setDismissed(true)}
+            aria-label={vi ? "Ẩn thông báo" : "Dismiss notice"}
+            className="rounded border border-current/30 px-1.5 py-0.5 text-[11px]"
+          >
+            ×
+          </button>
         </div>
       );
+
     case "accordion":
     case "collapsible":
       return (
@@ -367,65 +559,127 @@ export function Sample({
           <p className="mt-2 opacity-80">{vi ? "Tự động kế thừa token thư viện." : "Inherits library surface tokens."}</p>
         </details>
       );
+
     case "tabs":
     case "segmented-control": {
-      const items = vi ? ["Tổng quan", "Mã nguồn", "Token"] : ["Overview", "Code", "Tokens"];
+      const items = vi
+        ? [
+            { label: "Tổng quan", body: "Xem nhanh thành phần." },
+            { label: "Mã nguồn", body: "Sao chép file vào dự án." },
+            { label: "Token", body: "Kế thừa biến màu OKLCH." },
+          ]
+        : [
+            { label: "Overview", body: "Quick component view." },
+            { label: "Source", body: "Copy code into your repo." },
+            { label: "Tokens", body: "Inherits OKLCH variables." },
+          ];
       return (
-        <div className="paper flex gap-1 !p-1" role="group" aria-label="Tabs">
-          {items.map((lbl, i) => (
-            <button
-              key={lbl}
-              type="button"
-              disabled={disabled}
-              aria-pressed={tabIdx === i}
-              onClick={() => setTabIdx(i)}
-              className="rounded-sm px-2.5 py-1 text-xs font-medium"
-              style={{
-                background: tabIdx === i ? "var(--paint)" : "transparent",
-                color: tabIdx === i ? "var(--sheet)" : "var(--print)",
-              }}
-            >
-              {lbl}
-            </button>
-          ))}
+        <div className="grid w-full max-w-[270px] gap-1.5">
+          <div className="paper flex gap-1 !p-1" role="tablist" aria-label="Tabs">
+            {items.map((it, i) => (
+              <button
+                key={it.label}
+                type="button"
+                role="tab"
+                disabled={disabled}
+                aria-selected={tabIdx === i}
+                onClick={() => setTabIdx(i)}
+                className="flex-1 rounded-sm px-2 py-1 text-xs font-medium"
+                style={{
+                  background: tabIdx === i ? "var(--paint)" : "transparent",
+                  color: tabIdx === i ? "var(--sheet)" : "var(--print)",
+                }}
+              >
+                {it.label}
+              </button>
+            ))}
+          </div>
+          <output className="text-center text-xs opacity-80">{items[tabIdx].body}</output>
         </div>
       );
     }
-    case "copy-field":
+
+    case "copy-field": {
+      const cmd = "trungtien-ui add nibble-ui/button";
+      const doCopy = async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          setCopyStatus("copied");
+        } catch {
+          setCopyStatus("error");
+        }
+      };
       return (
-        <div className="paper flex w-full max-w-[260px] items-center justify-between gap-2 !py-2 font-mono text-xs">
-          <span className="truncate">trungtien-ui add button</span>
-          <button type="button" className="action !min-h-7 !px-2 text-[11px]" onClick={() => setSelected(!selected)}>
-            {selected ? "✓" : vi ? "Chép" : "Copy"}
-          </button>
+        <div className="grid w-full max-w-[265px] gap-1">
+          <div className="paper flex items-center justify-between gap-2 !py-1.5 font-mono text-xs">
+            <span className="truncate">{cmd}</span>
+            <button type="button" disabled={disabled} className="action !min-h-7 !px-2 text-[11px]" onClick={doCopy}>
+              {copyStatus === "copied" ? "✓" : vi ? "Chép" : "Copy"}
+            </button>
+          </div>
+          {copyStatus !== "idle" && (
+            <output className="text-center text-[11px] opacity-80">
+              {copyStatus === "copied"
+                ? vi
+                  ? "Đã chép vào clipboard"
+                  : "Copied to clipboard"
+                : vi
+                  ? "Trình duyệt chặn clipboard"
+                  : "Clipboard unavailable"}
+            </output>
+          )}
         </div>
       );
+    }
+
     case "empty-state":
       return (
-        <div className="paper w-full max-w-[250px] text-center text-xs">
-          <div className="font-semibold">{vi ? "Chưa có dữ liệu" : "Nothing here yet"}</div>
-          <div className="mt-1 opacity-75">{vi ? "Tạo mục đầu tiên để bắt đầu." : "Create a first item to begin."}</div>
+        <div className="paper w-full max-w-[255px] space-y-2 text-center text-xs">
+          {emptyCreated ? (
+            <>
+              <div className="font-semibold">{vi ? "Đã thêm 1 mục mẫu" : "1 sample item created"}</div>
+              <button type="button" disabled={disabled} onClick={() => setEmptyCreated(false)} className="underline">
+                {vi ? "Đặt lại trống" : "Reset empty"}
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="font-semibold">{vi ? "Chưa có dữ liệu" : "Nothing here yet"}</div>
+              <button type="button" disabled={disabled} onClick={() => setEmptyCreated(true)} className="action !min-h-7 !py-1 text-[11px]">
+                {vi ? "Tạo mục mẫu" : "Create sample"}
+              </button>
+            </>
+          )}
         </div>
       );
+
     case "pagination":
       return (
-        <div className="paper flex items-center gap-1 !p-1.5 font-mono text-xs">
-          {[1, 2, 3].map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => setTabIdx(n - 1)}
-              className="size-7 font-semibold"
-              style={{
-                background: tabIdx === n - 1 ? "var(--paint)" : "transparent",
-                color: tabIdx === n - 1 ? "var(--sheet)" : "var(--print)",
-              }}
-            >
-              {n}
-            </button>
-          ))}
+        <div className="grid justify-items-center gap-1.5">
+          <div className="paper flex items-center gap-1 !p-1 font-mono text-xs">
+            {[1, 2, 3].map((n) => (
+              <button
+                key={n}
+                type="button"
+                disabled={disabled}
+                aria-current={tabIdx === n - 1 ? "page" : undefined}
+                onClick={() => setTabIdx(n - 1)}
+                className="size-7 font-semibold"
+                style={{
+                  background: tabIdx === n - 1 ? "var(--paint)" : "transparent",
+                  color: tabIdx === n - 1 ? "var(--sheet)" : "var(--print)",
+                }}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+          <output className="font-mono text-[11px] opacity-80">
+            {vi ? `Trang ${tabIdx + 1}/3` : `Page ${tabIdx + 1}/3`}
+          </output>
         </div>
       );
+
     case "separator":
       return (
         <div className="paper w-full max-w-[240px] space-y-2 text-xs">
@@ -434,6 +688,7 @@ export function Sample({
           <div className="opacity-75">{vi ? "Phần dưới" : "Section B"}</div>
         </div>
       );
+
     case "skeleton":
       return (
         <div className="paper w-full max-w-[240px] space-y-2" aria-label="Loading skeleton">
@@ -442,21 +697,63 @@ export function Sample({
           <div className="h-2.5 w-4/5 rounded-xs bg-current/12" />
         </div>
       );
+
     case "tooltip":
       return (
         <div className="flex flex-col items-center gap-1.5 text-xs">
-          <span className="rounded-sm bg-current px-2 py-0.5 text-[11px]" style={{ color: "var(--sheet)" }}>
+          <span
+            id={`tip-${uid}`}
+            role="tooltip"
+            className="rounded-sm bg-current px-2 py-0.5 text-[11px]"
+            style={{ color: "var(--sheet)", visibility: tipOpen ? "visible" : "hidden" }}
+          >
             {vi ? "Phím tắt ⌘K" : "Shortcut ⌘K"}
           </span>
-          <span className="paper !px-3 !py-1.5">{vi ? "Di chuột vào nút" : "Hover trigger"}</span>
+          <button
+            type="button"
+            disabled={disabled}
+            aria-describedby={`tip-${uid}`}
+            onMouseEnter={() => setTipOpen(true)}
+            onMouseLeave={() => setTipOpen(false)}
+            onFocus={() => setTipOpen(true)}
+            onBlur={() => setTipOpen(false)}
+            onClick={() => setTipOpen((v) => !v)}
+            className="paper !px-3 !py-1.5"
+          >
+            {vi ? "Chạm / Focus để xem gợi ý" : "Hover or focus trigger"}
+          </button>
         </div>
       );
+
     case "kbd":
       return <kbd className="paper font-mono text-xs">Ctrl + K</kbd>;
+
     case "rating":
-      return <span className="paper !px-3 !py-1.5 text-base tracking-widest">★★★★☆</span>;
+      return (
+        <div className="paper flex items-center gap-2 !px-3 !py-1.5">
+          <div className="flex gap-0.5" role="group" aria-label={vi ? "Đánh giá sao" : "Star rating"}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                disabled={disabled}
+                aria-label={`${star}/5`}
+                aria-pressed={star <= ratingVal}
+                onClick={() => setRatingVal(star)}
+                className="px-0.5 text-base leading-none"
+                style={{ color: star <= ratingVal ? "var(--paint)" : "var(--rule)" }}
+              >
+                ★
+              </button>
+            ))}
+          </div>
+          <output className="font-mono text-xs">{ratingVal}/5</output>
+        </div>
+      );
+
     case "breadcrumb":
       return <span className="paper !px-3 !py-2 text-xs">{vi ? "Motifa / Khám phá / Nút bấm" : "Motifa / Explore / Button"}</span>;
+
     case "number-stepper":
       return (
         <div className="paper flex items-center gap-3 !px-2.5 !py-1.5">
@@ -481,14 +778,27 @@ export function Sample({
           </button>
         </div>
       );
+
     case "select":
     case "combobox":
       return (
-        <select aria-label={label} disabled={disabled} className="paper !py-2 text-xs">
-          <option>{vi ? "Tùy chọn 1" : "Option 1"}</option>
-          <option>{vi ? "Tùy chọn 2" : "Option 2"}</option>
-        </select>
+        <div className="grid gap-1 text-center text-xs">
+          <select
+            aria-label={label}
+            disabled={disabled}
+            value={selectVal}
+            onChange={(e) => setSelectVal(e.target.value)}
+            className="paper !py-1.5 text-xs"
+          >
+            <option value="opt1">{vi ? "Tùy chọn 1 · Chuẩn" : "Option 1 · Standard"}</option>
+            <option value="opt2">{vi ? "Tùy chọn 2 · Thu gọn" : "Option 2 · Compact"}</option>
+          </select>
+          <output className="opacity-75">
+            {selectVal === "opt1" ? (vi ? "Đang chọn: Chuẩn" : "Selected: Standard") : vi ? "Đang chọn: Thu gọn" : "Selected: Compact"}
+          </output>
+        </div>
       );
+
     default:
       if (slug.endsWith("-styles") || slug.endsWith("-provider"))
         return (

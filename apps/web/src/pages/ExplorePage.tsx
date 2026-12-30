@@ -51,38 +51,51 @@ function DocsPreview({
   buttonClass?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         className={buttonClass}
+        aria-label={vi ? `Thử ngay ${item.id} trong tài liệu gốc` : `Try ${item.id} in live docs`}
         onClick={() => {
           setLoading(true);
           setOpen(true);
           dialog.current?.showModal();
         }}
       >
-        {vi ? "Thử trong tài liệu" : "Try in docs"}
+        {vi ? "Thử ngay" : "Try live"}
       </button>
       <dialog
         ref={dialog}
         aria-label={item.id}
         className="m-auto w-[94vw] max-w-6xl rounded-xl border border-border bg-card text-foreground backdrop:bg-black/45"
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          triggerRef.current?.focus();
+        }}
       >
         <div className="flex items-center justify-between gap-3 border-b border-border p-3">
-          <a className="text-sm font-medium underline underline-offset-4" href={item.docsUrl} target="_blank" rel="noreferrer">
-            {item.id} · {vi ? "Mở riêng" : "Open separately"} ↗
-          </a>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className="tt-pill-success rounded px-2 py-0.5 font-mono text-[11px] font-medium">
+              {vi ? "Tài liệu gốc" : "Live docs"}
+            </span>
+            <a className="truncate text-sm font-medium underline underline-offset-4" href={item.docsUrl} target="_blank" rel="noreferrer">
+              {item.id} · {vi ? "Mở riêng" : "Open separately"} ↗
+            </a>
+          </div>
           <button type="button" className="control !min-h-8" onClick={() => dialog.current?.close()}>
             {vi ? "Đóng" : "Close"}
           </button>
         </div>
         {loading && (
           <p role="status" className="px-4 py-2 text-xs text-muted-foreground">
-            {vi ? "Đang tải tài liệu…" : "Loading documentation…"}
+            {vi
+              ? "Đang tải trang tài liệu gốc… Nếu đang ngoại tuyến, dùng liên kết Mở riêng phía trên."
+              : "Loading live docs… If offline, use Open separately above."}
           </p>
         )}
         {open && (
@@ -105,14 +118,14 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
   const q = params.get("q") ?? "";
   const lib = params.get("lib") || "all";
   const group = params.get("group") || "all";
-  const [onlyVisual, setOnlyVisual] = useState(false);
+  const onlyVisual = params.get("preview") === "1";
   const [limit, setLimit] = useState(pageSize);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [inspectorThemeIdx, setInspectorThemeIdx] = useState(0);
 
   useEffect(() => {
     setLimit(pageSize);
-  }, [search, onlyVisual]);
+  }, [search]);
 
   const libMap = useMemo(
     () => new Map(catalog.libraries.map((l) => [l.slug, l])),
@@ -182,13 +195,13 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
           value={q}
           aria-label={vi ? "Tìm kiếm" : "Search"}
           placeholder={vi ? "Tìm Button, hộp thoại, bảng dữ liệu…" : "Search Button, dialog, data table…"}
-          onChange={(e) => onFilter(buildExploreHref({ q: e.target.value, lib, group }), true)}
+          onChange={(e) => onFilter(buildExploreHref({ q: e.target.value, lib, group, preview: onlyVisual }), true)}
         />
         <select
           className="control"
           value={lib}
           aria-label={vi ? "Thư viện" : "Library"}
-          onChange={(e) => onFilter(buildExploreHref({ q, lib: e.target.value, group }), false)}
+          onChange={(e) => onFilter(buildExploreHref({ q, lib: e.target.value, group, preview: onlyVisual }), false)}
         >
           <option value="all">{vi ? "Mọi thư viện" : "All libraries"}</option>
           {catalog.libraries.map((l) => (
@@ -201,7 +214,7 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
           className="control"
           value={group}
           aria-label={vi ? "Loại" : "Type"}
-          onChange={(e) => onFilter(buildExploreHref({ q, lib, group: e.target.value }), false)}
+          onChange={(e) => onFilter(buildExploreHref({ q, lib, group: e.target.value, preview: onlyVisual }), false)}
         >
           {Object.entries(GROUP_LABELS).map(([id, label]) => (
             <option key={id} value={id}>
@@ -213,7 +226,9 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
           <input
             type="checkbox"
             checked={onlyVisual}
-            onChange={(e) => setOnlyVisual(e.target.checked)}
+            onChange={(e) =>
+              onFilter(buildExploreHref({ q, lib, group, preview: e.target.checked }), false)
+            }
           />
           <span>{vi ? "Có xem trước" : "Previewed only"}</span>
         </label>
@@ -221,10 +236,7 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
           type="button"
           className="control"
           disabled={!q && lib === "all" && group === "all" && !onlyVisual}
-          onClick={() => {
-            setOnlyVisual(false);
-            onFilter("/explore", false);
-          }}
+          onClick={() => onFilter("/explore", false)}
         >
           {vi ? "Đặt lại" : "Reset"}
         </button>
@@ -483,9 +495,10 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                       </Stage>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <span className="text-[11px] text-muted-foreground">
-                          {vi ? "Thử 5 chủ đề:" : "Try 5 themes:"} {inspectedTheme.name}
+                          {vi ? "Thử 5 chủ đề:" : "Try 5 themes:"}{" "}
+                          <strong className="font-medium text-foreground">{inspectedTheme.name}</strong>
                         </span>
-                        <div className="flex gap-1">
+                        <div className="flex items-center gap-1">
                           {inspectedLib.themes.map((t, idx) => {
                             const sw = getThemeSwatches(t.id);
                             return (
@@ -505,6 +518,15 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                               </button>
                             );
                           })}
+                          {inspectorThemeIdx !== 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setInspectorThemeIdx(0)}
+                              className="ml-1 text-[11px] text-muted-foreground underline hover:text-foreground"
+                            >
+                              {vi ? "Mặc định" : "Reset"}
+                            </button>
+                          )}
                         </div>
                       </div>
                     </>
@@ -577,6 +599,9 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                   {[
                     { label: "shadcn CLI", cmd: inspected.installCmd },
                     { label: "trungtien-ui", cmd: inspected.cliCmd },
+                    ...(!inspectedPhoto && hasSampleIllustration(inspected.slug)
+                      ? [{ label: vi ? "Chủ đề đang xem" : "Selected theme link", cmd: inspectedTheme.deepLinkUrl }]
+                      : []),
                   ].map((row) => (
                     <div key={row.cmd} className="space-y-1">
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">

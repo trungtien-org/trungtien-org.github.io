@@ -30,11 +30,17 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
 
   const togglePin = (idx: number) => {
     setPinned((prev) => {
-      if (prev.includes(idx)) return prev.filter((n) => n !== idx);
-      if (prev.length >= 2) return [prev[1], idx];
-      return [...prev, idx];
+      let next: number[];
+      if (prev.includes(idx)) next = prev.filter((n) => n !== idx);
+      else if (prev.length >= 2) next = [prev[1], idx];
+      else next = [...prev, idx];
+      if (next.length === 2) setPair(next);
+      return next;
     });
   };
+
+  const hasCustomIllustrationState =
+    !photos && (mode !== "auto" || disabled || Object.values(themes).some((v) => v !== 0));
 
   return (
     <section>
@@ -96,6 +102,19 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
                 />
                 <span>{vi ? "Vô hiệu hóa" : "Disabled"}</span>
               </label>
+              {hasCustomIllustrationState && (
+                <button
+                  type="button"
+                  className="control"
+                  onClick={() => {
+                    setMode("auto");
+                    setDisabled(false);
+                    setThemes({});
+                  }}
+                >
+                  {vi ? "Đặt lại mẫu" : "Reset samples"}
+                </button>
+              )}
             </>
           )}
           <button
@@ -113,14 +132,36 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
       {/* Pinned 2-System Spotlight */}
       {pinned.length === 2 && (
         <div className="mt-5 rounded-2xl border border-(--motifa-accent)/55 bg-card p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-foreground">
-              {vi ? "Đang đối chiếu 2 hệ ghim:" : "Pinned comparison:"}{" "}
-              {catalog.libraries[pinned[0]].name} vs {catalog.libraries[pinned[1]].name}
-            </span>
-            <button type="button" className="control !min-h-8 text-xs" onClick={() => setPinned([])}>
-              {vi ? "Bỏ ghim" : "Clear"}
-            </button>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="tt-pill-accent rounded-full px-2.5 py-0.5 text-xs font-medium">
+                {photos
+                  ? vi
+                    ? "Ảnh tài liệu tĩnh"
+                    : "Static docs crops"
+                  : vi
+                    ? "Minh họa Motifa"
+                    : "Motifa illustrations"}
+              </span>
+              <span className="text-sm font-semibold text-foreground">
+                {catalog.libraries[pinned[0]].name} vs {catalog.libraries[pinned[1]].name}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="control strong !min-h-8 text-xs"
+                onClick={() => {
+                  setPair([pinned[0], pinned[1]]);
+                  setDocs(true);
+                }}
+              >
+                {vi ? "Mở bản thật song song" : "Open live docs pair"}
+              </button>
+              <button type="button" className="control !min-h-8 text-xs" onClick={() => setPinned([])}>
+                {vi ? "Bỏ ghim" : "Clear"}
+              </button>
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {pinned.map((libIdx) => {

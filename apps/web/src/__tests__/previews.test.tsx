@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import catalog from "../generated-catalog";
-import { previewFor, Sample, Snapshot } from "../components/Specimen";
+import { hasSampleIllustration, previewFor, Sample, Snapshot } from "../components/Specimen";
 
 describe("Gallery preview inventory", () => {
   it("prefers the exact reviewed library and slug, never a library hero or a different item", () => {
@@ -15,6 +15,16 @@ describe("Gallery preview inventory", () => {
     const html = renderToStaticMarkup(<Snapshot item={button} vi />);
     expect(html).toContain('loading="lazy"');
     expect(html).toContain("Ảnh tài liệu");
+    // Snapshot link must never wrap interactive controls inside <a>
+    expect(html).not.toContain("<button");
+    expect(html).not.toContain("<input");
+  });
+
+  it("keeps hasSampleIllustration in sync with Sample output", () => {
+    for (const item of catalog.items) {
+      const html = renderToStaticMarkup(<Sample slug={item.slug} vi />);
+      expect(hasSampleIllustration(item.slug)).toBe(!html.includes("data-unavailable"));
+    }
   });
 
   it("reports coverage by group from the rendered fallback, without counting missing images", () => {

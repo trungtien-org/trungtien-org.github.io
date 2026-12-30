@@ -125,7 +125,16 @@ export function ThemesPage({ catalog, locale }: { catalog: CatalogData; locale: 
             </option>
           ))}
         </select>
-        <button type="button" className="control" disabled={!lib && !category && !query} onClick={() => filter()}>
+        <button
+          type="button"
+          className="control"
+          disabled={!lib && !category && !query && previewKind === "card" && stageMode === "auto"}
+          onClick={() => {
+            setPreviewKind("card");
+            setStageMode("auto");
+            filter();
+          }}
+        >
           {vi ? "Đặt lại" : "Reset"}
         </button>
       </div>

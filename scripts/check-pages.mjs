@@ -153,7 +153,7 @@ try {
         assert.ok(hrefs.every((h) => h.endsWith("/button")));
 
         // Single lazy iframe modal open/close
-        await page.locator("article button", { hasText: /Thử trong tài liệu|Try in docs/ }).first().click();
+        await page.locator("article button", { hasText: /Thử ngay|Try live/ }).first().click();
         assert.equal(await page.locator("iframe").count(), 1);
         await page.locator("dialog[open] button").first().click();
         await page.locator("iframe").waitFor({ state: "detached" });
@@ -167,7 +167,7 @@ try {
         );
 
         // Empty search + Reset
-        await page.locator("main input[type=search]").fill("zzz_no_match");
+        await page.locator("main input[type=search]").first().fill("zzz_no_match");
         await checkOverflow("explore-empty");
         await page.getByRole("button", { name: /Đặt lại|Reset/ }).click();
         await page.locator("article").first().waitFor();
@@ -221,7 +221,7 @@ try {
     // Navigation, history Back/Forward, and Ctrl+K command palette
     await page.goto(origin);
     await page.locator('main a[href="/explore"]').first().click();
-    await page.locator("main input[type=search]").fill("Button");
+    await page.locator("main input[type=search]").first().fill("Button");
     await page.locator("main select").first().selectOption("dial-ui");
     await page.goBack();
     await page.waitForFunction(() => document.querySelector("main select")?.value === "all");

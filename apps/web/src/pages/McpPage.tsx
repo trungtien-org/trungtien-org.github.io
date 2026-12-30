@@ -353,6 +353,23 @@ export function McpPage({ catalog, locale }: McpPageProps) {
           </div>
         </div>
 
+        {filteredSkills.length === 0 ? (
+          <div className="mt-5 rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+            <p className="text-sm font-medium text-foreground">
+              {vi ? "Không có kỹ năng AI nào khớp bộ lọc." : "No AI skills match your filter."}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSkillQuery("");
+                setSkillLib("all");
+              }}
+              className="mt-3 inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-muted"
+            >
+              {vi ? "Đặt lại bộ lọc" : "Reset filters"}
+            </button>
+          </div>
+        ) : (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((sk) => (
             <article
@@ -401,6 +418,7 @@ export function McpPage({ catalog, locale }: McpPageProps) {
             </article>
           ))}
         </div>
+        )}
       </section>
     </div>
   );

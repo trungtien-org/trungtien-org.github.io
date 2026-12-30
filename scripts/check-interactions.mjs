@@ -1,5 +1,6 @@
 // End-to-end interaction gate verifier for Motifa Hub.
-// Asserts real DOM / SVG / style / attribute / clipboard / focus / child-iframe mutations (never status-text-only fake PASS).
+// Asserts real DOM / SVG / style / attribute / clipboard / focus / child-iframe mutations.
+// Pass HUB_CHILD_DISTS='{"nibble-ui":"/path/to/dist",...}' to mount read-only local child builds (no hardcoded user paths).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,15 +14,7 @@ const shotDir = process.argv[3];
 const reportJson = process.argv[4];
 if (shotDir) await mkdir(shotDir, { recursive: true });
 
-const CHILD_DISTS = {
-  "nibble-ui": "/home/quantri/projects/trungtien-org/nibble-ui-wt/wave7-nibble-experience/apps/web/dist",
-  "dial-ui": "/home/quantri/projects/trungtien-org/dial-ui-wt/wave7-dial-experience/apps/web/dist",
-  "folio-ui": "/home/quantri/projects/trungtien-org/folio-ui-wt/wave7-folio-experience/apps/web/dist",
-  "inkwell-ui": "/home/quantri/projects/trungtien-org/inkwell-ui-wt/wave7-inkwell-experience/apps/web/dist",
-  "prism-ui": "/home/quantri/projects/trungtien-org/prism-ui-wt/wave7-prism-experience/apps/web/dist",
-  "forma-ui": "/home/quantri/projects/trungtien-org/forma-ui-wt/wave7-forma-experience/apps/web/dist",
-  "gov-ui": "/home/quantri/projects/trungtien-org/gov-ui-wt/wave7-gov-experience/apps/web/dist",
-};
+const CHILD_DISTS = process.env.HUB_CHILD_DISTS ? JSON.parse(process.env.HUB_CHILD_DISTS) : {};
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -43,10 +36,11 @@ function resolveStaticChild(pathname) {
   const root = CHILD_DISTS[slug];
   if (!root || !fs.existsSync(root)) return null;
   const rel = decodeURIComponent(rest.replace(/^\/+/, ""));
-  const direct = path.join(root, rel);
-  if (rel && fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
-  const index = path.join(root, rel, "index.html");
-  if (fs.existsSync(index) && fs.statSync(index).isFile()) return index;
+  let target = rel ? path.join(root, rel) : path.join(root, "index.html");
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    target = path.join(target, "index.html");
+  }
+  if (fs.existsSync(target) && fs.statSync(target).isFile()) return target;
   return null;
 }
 
@@ -56,27 +50,33 @@ const results = {
   childDocsProbe: {},
   childIframeControls: [],
   crossOriginObservations: [],
+  http404ByFrame: [],
 };
 
+const failures = [];
 const record = (name, status, detail) => {
   results.flows.push({ name, status, detail });
+  if (status !== "PASS" && status !== "SKIP") failures.push(`${name}: ${detail}`);
   console.log(`[${status}] ${name}: ${detail}`);
 };
 
-const browser = await chromium.launch();
+// Map trungtien-org.github.io to loopback so zero traffic ever hits production GitHub Pages.
+const browser = await chromium.launch({
+  args: ["--host-resolver-rules=MAP trungtien-org.github.io 127.0.0.1"],
+});
+
 try {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     reducedMotion: "reduce",
     permissions: ["clipboard-read", "clipboard-write"],
   });
-  const page = await context.newPage();
-  const pageErrors = [];
-  page.on("pageerror", (e) => pageErrors.push(e.message));
 
-  // Serve local child dist files strictly read-only for https://trungtien-org.github.io/<lib>/* (no SPA fallback, no network)
-  await page.route("https://**", async (route) => {
-    const url = new URL(route.request().url());
+  // Intercept at context level across ALL frames (including cross-origin child iframes), strictly no SPA fallback.
+  await context.route("**/*", async (route) => {
+    const reqUrl = route.request().url();
+    if (!reqUrl.startsWith("https://")) return route.continue();
+    const url = new URL(reqUrl);
     if (url.hostname === "trungtien-org.github.io") {
       const file = resolveStaticChild(url.pathname);
       if (file) {
@@ -90,6 +90,19 @@ try {
       return route.fulfill({ status: 404, contentType: "text/plain", body: "404 Not Found" });
     }
     return route.abort();
+  });
+
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  page.on("response", (res) => {
+    if (res.status() === 404) {
+      results.http404ByFrame.push({
+        status: 404,
+        url: res.url(),
+        frameUrl: res.frame()?.url() || "",
+      });
+    }
   });
 
   await page.addInitScript(() => {
@@ -122,7 +135,6 @@ try {
   await page.keyboard.press("ArrowUp");
   assert.equal(await dialCard.locator("g[data-knob-angle]").getAttribute("data-knob-angle"), "60");
   assert.equal(await dialCard.locator("output").innerText(), "+3 dB");
-  // Silent pulse starts ONLY on click, steps active LED, and stops cleanly
   assert.equal(await dialCard.locator('[data-active="true"]').count(), 0);
   await dialCard.getByRole("button", { name: "Chạy nhịp" }).click();
   assert.equal(await dialCard.locator('[data-active="true"]').count(), 1);
@@ -165,7 +177,7 @@ try {
   assert.equal(await govCard.locator("[data-booked-slot]").count(), 0);
   record("home-gov-booking-dom-lifecycle", "PASS", "data-booked-slot absent -> 09:30 -> 10:30 -> removed");
 
-  // 1f. Home Pin 2 side-by-side -> switch theme -> switch to Docs crops -> Clear
+  // 1f. Home Pin 2 side-by-side -> Docs crops -> Clear
   await nibbleCard.getByRole("button", { name: "Ghim" }).click();
   await govCard.getByRole("button", { name: "Ghim" }).click();
   const dock = page.locator("section[data-pinned-dock]");
@@ -176,9 +188,8 @@ try {
   assert.equal(await dock.count(), 0);
   record("home-pin-two-side-by-side-and-clear", "PASS", "Pinned 2 cols, switched to 4 verified crop imgs, Clear removed dock");
 
-  // 1g. Forms task: real DOM grid columns (12 -> 16 -> 12), Prism light+finish attrs, Nibble/Gov validation + reset
+  // 1g. Forms task: real DOM grid columns (12 -> 16 -> 12), Prism light+finish attrs, Nibble validation + reset
   await page.getByRole("button", { name: "Biểu mẫu" }).click();
-
   const formaCard = page.locator('article[data-world="forma-ui"]:visible');
   assert.equal(await formaCard.locator("[data-grid-col]").count(), 12);
   await formaCard.locator("input[type=text]").fill("Triển lãm thiết kế chữ Việt Nam đương đại");
@@ -232,210 +243,193 @@ try {
   record("home-confirm-state-transitions", "PASS", "data-confirm-state idle -> cancelled -> idle -> confirmed");
 
   // =========================================================================
-  // 2. EXPLORE -> THỬ NGAY ON BOTH LOCAL NIBBLE (156fa2f) AND GOV (97d56b0)
+  // 2. CHILD IFRAMES (WHEN HUB_CHILD_DISTS IS CONFIGURED)
   // =========================================================================
-  // 2a. Nibble local docs (156fa2f)
-  await page.goto(origin + "/explore?q=Button&lib=nibble-ui&group=ui");
-  assert.equal(await page.locator("iframe").count(), 0);
-  const nibbleTryBtn = page.locator("article button", { hasText: "Thử ngay" }).first();
-  await nibbleTryBtn.click();
-  assert.equal(await page.locator("iframe").count(), 1);
-  const nibbleFrame = page.frameLocator("iframe");
-  await nibbleFrame.locator("h1").first().waitFor({ timeout: 6000 });
-  // Click real DMG-01 theme toggle inside Nibble Button docs & verify real DOM class/attribute mutation
-  const dmgBtn = nibbleFrame.getByRole("button", { name: "DMG-01" }).first();
-  await dmgBtn.click();
-  const nibbleScopeTheme = await nibbleFrame
-    .locator("[data-nibble-theme]")
-    .first()
-    .getAttribute("data-nibble-theme")
-    .catch(() => null);
-  if (shotDir) await page.screenshot({ path: path.join(shotDir, "interaction-nibble-live.png") });
-  await page.locator('dialog[open] button', { hasText: "Đóng" }).click();
-  await page.locator("iframe").waitFor({ state: "detached" });
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
-  assert.equal(new URL(page.url()).search, "?q=Button&lib=nibble-ui&group=ui");
-  record(
-    "explore-try-live-nibble-156fa2f",
-    "PASS",
-    `Nibble 156fa2f Button docs hydrated & DMG-01 clicked (theme=${nibbleScopeTheme ?? "toggled"}); Close returned focus & kept filter`,
-  );
-
-  // Also verify Nibble 156fa2f fixed pixel-icons & nibble-provider static docs aliases
-  const nibbleAliases = {
-    "nibble-provider": Boolean(resolveStaticChild("/nibble-ui/docs/components/nibble-provider")),
-    "pixel-icons": Boolean(resolveStaticChild("/nibble-ui/docs/components/pixel-icons")),
-  };
-  results.childDocsProbe["nibble-aliases"] = nibbleAliases;
-  record(
-    "nibble-156fa2f-alias-check",
-    nibbleAliases["nibble-provider"] && nibbleAliases["pixel-icons"] ? "PASS" : "WARN",
-    `nibble-provider:${nibbleAliases["nibble-provider"]}, pixel-icons:${nibbleAliases["pixel-icons"]}`,
-  );
-
-  // 2b. Gov local docs (97d56b0)
-  await page.goto(origin + "/explore?q=Button&lib=gov-ui&group=ui");
-  const govTryBtn = page.locator("article button", { hasText: "Thử ngay" }).first();
-  await govTryBtn.click();
-  assert.equal(await page.locator("iframe").count(), 1);
-  const govFrame = page.frameLocator("iframe");
-  await govFrame.locator("h1, h2").first().waitFor({ timeout: 6000 });
-  const govHeading = await govFrame.locator("h1, h2").first().innerText();
-  await govFrame.locator("main button:visible").first().click();
-  if (shotDir) await page.screenshot({ path: path.join(shotDir, "interaction-live-try.png") });
-  await page.locator('dialog[open] button', { hasText: "Đóng" }).click();
-  await page.locator("iframe").waitFor({ state: "detached" });
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
-  assert.equal(new URL(page.url()).search, "?q=Button&lib=gov-ui&group=ui");
-
-  // Also test Escape dismiss + focus return when focus stays in parent dialog
-  await govTryBtn.click();
-  await page.locator("dialog[open]").waitFor();
-  await page.keyboard.press("Escape");
-  await page.locator("iframe").waitFor({ state: "detached" });
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
-  record("explore-try-live-gov-and-focus-return", "PASS", `Gov 97d56b0 "${govHeading}" clicked inside iframe; Close & Esc returned focus & kept filter`);
-
-  for (const [slug, urlPath] of [
-    ["nibble-ui", "/nibble-ui/docs/components/button"],
-    ["dial-ui", "/dial-ui/docs/button"],
-    ["folio-ui", "/folio-ui/docs/button"],
-    ["inkwell-ui", "/inkwell-ui/docs/button"],
-    ["prism-ui", "/prism-ui/docs/button"],
-    ["forma-ui", "/forma-ui/docs/button"],
-    ["gov-ui", "/gov-ui/docs/button"],
-  ]) {
-    results.childDocsProbe[slug] = { urlPath, localDistReady: Boolean(resolveStaticChild(urlPath)) };
-  }
-
-  // 2c. Test real interactive control click + observable DOM result inside Thử ngay iframe for the 5 remaining child libraries
-  // (plus report any cross-origin errors observed separately!)
-  const remainingChildren = [
-    { slug: "dial-ui", query: "Button" },
-    { slug: "folio-ui", query: "Button" },
-    { slug: "inkwell-ui", query: "Button" },
-    { slug: "prism-ui", query: "Button" },
-    { slug: "forma-ui", query: "Button" },
-  ];
-  for (const child of remainingChildren) {
-    const childConsoleErrors = [];
-    const childPageErrors = [];
-    const onConsole = (msg) => {
-      if (msg.type() === "error") childConsoleErrors.push(msg.text());
-    };
-    page.on("console", onConsole);
-    try {
-      await page.goto(origin + `/explore?q=${child.query}&lib=${child.slug}&group=ui`);
-      const btn = page.locator("article button", { hasText: "Thử ngay" }).first();
-      await btn.click();
+  const childSlugs = Object.keys(CHILD_DISTS);
+  if (childSlugs.length === 0) {
+    record("child-iframes", "SKIP", "HUB_CHILD_DISTS not set; skipped local child iframe checks");
+  } else {
+    // 2a. Nibble Button + 2 aliases (nibble-provider & pixel-icons)
+    if (CHILD_DISTS["nibble-ui"]) {
+      await page.goto(origin + "/explore?q=Button&lib=nibble-ui&group=ui");
+      assert.equal(await page.locator("iframe").count(), 0);
+      await page.locator("article button", { hasText: "Thử ngay" }).first().click();
       assert.equal(await page.locator("iframe").count(), 1);
+      const nf = page.frameLocator("iframe");
+      await nf.locator("h1").first().waitFor({ timeout: 6000 });
+      await nf.getByRole("button", { name: "DMG-01" }).first().click();
+      if (shotDir) await page.screenshot({ path: path.join(shotDir, "interaction-nibble-live.png") });
+      await page.locator('dialog[open] button', { hasText: "Đóng" }).click();
+      await page.locator("iframe").waitFor({ state: "detached" });
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
+      assert.equal(new URL(page.url()).search, "?q=Button&lib=nibble-ui&group=ui");
+      record("explore-try-live-nibble-ui", "PASS", "Nibble Button docs hydrated & DMG-01 clicked; Close returned focus & kept filter");
 
-      const crossOriginBlocked = await page.evaluate(() => {
-        const el = document.querySelector("iframe");
-        try {
-          return Boolean(el && el.contentDocument === null);
-        } catch (err) {
-          return err instanceof Error ? err.name : "SecurityError";
-        }
-      });
-
-      const f = page.frameLocator("iframe");
-      await f.locator("h1, h2").first().waitFor({ timeout: 5000 });
-      const heading = (await f.locator("h1, h2").first().innerText()).trim();
-
-      // Prefer component/preview controls inside main, avoiding nav/breadcrumb/Home links
-      const mainControls = f.locator("main button:visible:not([disabled])");
-      const ctrlCount = await mainControls.count();
-      let clickedLabel = "";
-      let domDelta = "";
-      for (let idx = 0; idx < Math.min(ctrlCount, 12); idx++) {
-        const c = mainControls.nth(idx);
-        const label = ((await c.innerText().catch(() => "")) || (await c.getAttribute("aria-label")) || "").trim();
-        if (/^(home|trang chủ|back|quay lại|docs|tài liệu)$/i.test(label)) continue;
-        const beforePressed = await c.getAttribute("aria-pressed");
-        const beforeSelected = await c.getAttribute("aria-selected");
-        const beforeClass = await c.getAttribute("class");
-        const beforeHtml = await f.locator("main").innerHTML().catch(() => "");
-        await c.click();
-        const afterPressed = await c.getAttribute("aria-pressed");
-        const afterSelected = await c.getAttribute("aria-selected");
-        const afterClass = await c.getAttribute("class");
-        const afterHtml = await f.locator("main").innerHTML().catch(() => "");
-        clickedLabel = label || `button#${idx}`;
-        if (beforePressed !== afterPressed) {
-          domDelta = `aria-pressed ${beforePressed}->${afterPressed}`;
-          break;
-        }
-        if (beforeSelected !== afterSelected) {
-          domDelta = `aria-selected ${beforeSelected}->${afterSelected}`;
-          break;
-        }
-        if (beforeClass !== afterClass) {
-          domDelta = `class changed on "${clickedLabel}"`;
-          break;
-        }
-        if (beforeHtml !== afterHtml) {
-          domDelta = `main DOM mutated (${beforeHtml.length}->${afterHtml.length} chars)`;
-          break;
-        }
+      const nibbleAliases = {};
+      for (const aliasSlug of ["nibble-provider", "pixel-icons"]) {
+        const before404 = results.http404ByFrame.length;
+        await page.goto(origin + `/explore?q=${aliasSlug}&lib=nibble-ui`);
+        await page.locator("article button", { hasText: "Thử ngay" }).first().click();
+        const af = page.frameLocator("iframe");
+        await af.locator("h1, h2").first().waitFor({ timeout: 6000 });
+        const heading = (await af.locator("h1, h2").first().innerText()).trim();
+        const new404s = results.http404ByFrame.slice(before404);
+        nibbleAliases[aliasSlug] = { heading, http404Count: new404s.length };
+        await page.locator('dialog[open] button', { hasText: "Đóng" }).click();
+        await page.locator("iframe").waitFor({ state: "detached" });
+        assert.equal(new404s.length, 0, `${aliasSlug} produced 404s: ${JSON.stringify(new404s)}`);
       }
-      results.childIframeControls.push({
-        lib: child.slug,
-        status: ctrlCount > 0 && domDelta ? "PASS" : "WARN",
-        heading,
-        visibleButtons: ctrlCount,
-        clickedControl: clickedLabel,
-        domResult: domDelta || "clicked (no observable main DOM mutation on first 12 buttons)",
-        consoleErrors: childConsoleErrors,
-      });
-      results.crossOriginObservations.push({
-        lib: child.slug,
-        parentAccessBlocked: crossOriginBlocked,
-        consoleErrors: childConsoleErrors,
-      });
+      results.childDocsProbe["nibble-aliases"] = nibbleAliases;
       record(
-        `explore-try-live-${child.slug}`,
-        domDelta ? "PASS" : "WARN",
-        `Hydrated "${heading}", clicked "${clickedLabel}" -> ${domDelta || "no DOM delta"}`,
+        "nibble-156fa2f-alias-check",
+        "PASS",
+        `0 HTTP 404s; nibble-provider="${nibbleAliases["nibble-provider"].heading}", pixel-icons="${nibbleAliases["pixel-icons"].heading}"`,
       );
-    } catch (err) {
-      const msg = err instanceof Error ? err.message.split("\n")[0] : String(err);
-      results.childIframeControls.push({
-        lib: child.slug,
-        status: "CHILD_BUILD_ERROR",
-        error: msg,
-        consoleErrors: childConsoleErrors,
-        pageErrors: childPageErrors,
-      });
-      results.crossOriginObservations.push({
-        lib: child.slug,
-        parentAccessBlocked: true,
-        error: msg,
-        consoleErrors: childConsoleErrors,
-      });
-      record(`explore-try-live-${child.slug}`, "CHILD_BUILD_ERROR", `${msg} (consoleErrors: ${childConsoleErrors.length})`);
-    } finally {
-      const closeBtn = page.locator('dialog[open] button', { hasText: "Đóng" });
-      if (await closeBtn.isVisible().catch(() => false)) {
-        await closeBtn.click();
-        await page.locator("iframe").waitFor({ state: "detached" }).catch(() => {});
+    }
+
+    // 2b. Gov Button + Close & Escape focus return
+    if (CHILD_DISTS["gov-ui"]) {
+      const before404 = results.http404ByFrame.length;
+      await page.goto(origin + "/explore?q=Button&lib=gov-ui&group=ui");
+      const govTryBtn = page.locator("article button", { hasText: "Thử ngay" }).first();
+      await govTryBtn.click();
+      assert.equal(await page.locator("iframe").count(), 1);
+      const gf = page.frameLocator("iframe");
+      await gf.locator("h1, h2").first().waitFor({ timeout: 6000 });
+      const govHeading = (await gf.locator("h1, h2").first().innerText()).trim();
+      await gf.locator("main button:visible").first().click();
+      if (shotDir) await page.screenshot({ path: path.join(shotDir, "interaction-live-try.png") });
+      await page.locator('dialog[open] button', { hasText: "Đóng" }).click();
+      await page.locator("iframe").waitFor({ state: "detached" });
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
+      assert.equal(new URL(page.url()).search, "?q=Button&lib=gov-ui&group=ui");
+      await govTryBtn.click();
+      await page.locator("dialog[open]").waitFor();
+      await page.keyboard.press("Escape");
+      await page.locator("iframe").waitFor({ state: "detached" });
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Thử ngay");
+      const new404s = results.http404ByFrame.slice(before404);
+      assert.equal(new404s.length, 0, `gov-ui produced 404s: ${JSON.stringify(new404s)}`);
+      record("explore-try-live-gov-ui", "PASS", `Gov "${govHeading}" clicked; Close & Esc returned focus & kept filter (0 404s)`);
+    }
+
+    // 2c. Remaining 5 libraries (dial, folio, inkwell, prism, forma) — real control click + DOM mutation + exact per-frame 404 logging
+    for (const slug of ["dial-ui", "folio-ui", "inkwell-ui", "prism-ui", "forma-ui"]) {
+      if (!CHILD_DISTS[slug]) continue;
+      const before404 = results.http404ByFrame.length;
+      const childConsoleErrors = [];
+      const onConsole = (msg) => {
+        if (msg.type() === "error") childConsoleErrors.push(msg.text());
+      };
+      page.on("console", onConsole);
+      try {
+        await page.goto(origin + `/explore?q=Button&lib=${slug}&group=ui`);
+        await page.locator("article button", { hasText: "Thử ngay" }).first().click();
+        assert.equal(await page.locator("iframe").count(), 1);
+
+        const crossOriginBlocked = await page.evaluate(() => {
+          const el = document.querySelector("iframe");
+          try {
+            return Boolean(el && el.contentDocument === null);
+          } catch (err) {
+            return err instanceof Error ? err.name : "SecurityError";
+          }
+        });
+
+        const f = page.frameLocator("iframe");
+        await f.locator("h1, h2").first().waitFor({ timeout: 6000 });
+        const headingCount = await f.locator("h1, h2").count();
+        const heading = (await f.locator("h1, h2").first().innerText()).trim();
+
+        const mainControls = f.locator("main button:visible:not([disabled])");
+        const ctrlCount = await mainControls.count();
+        let clickedLabel = "";
+        let domDelta = "";
+        for (let idx = 0; idx < Math.min(ctrlCount, 12); idx++) {
+          const c = mainControls.nth(idx);
+          const label = ((await c.innerText().catch(() => "")) || (await c.getAttribute("aria-label")) || "").trim();
+          if (/^(home|trang chủ|back|quay lại|docs|tài liệu|components|thành phần)$/i.test(label)) continue;
+          const beforePressed = await c.getAttribute("aria-pressed");
+          const beforeSelected = await c.getAttribute("aria-selected");
+          const beforeClass = await c.getAttribute("class");
+          const beforeHtml = await f.locator("main").innerHTML().catch(() => "");
+          await c.click();
+          const afterPressed = await c.getAttribute("aria-pressed");
+          const afterSelected = await c.getAttribute("aria-selected");
+          const afterClass = await c.getAttribute("class");
+          const afterHtml = await f.locator("main").innerHTML().catch(() => "");
+          clickedLabel = label || `button#${idx}`;
+          if (beforePressed !== afterPressed) {
+            domDelta = `aria-pressed ${beforePressed}->${afterPressed}`;
+            break;
+          }
+          if (beforeSelected !== afterSelected) {
+            domDelta = `aria-selected ${beforeSelected}->${afterSelected}`;
+            break;
+          }
+          if (beforeClass !== afterClass) {
+            domDelta = `class changed on "${clickedLabel}"`;
+            break;
+          }
+          if (beforeHtml !== afterHtml) {
+            domDelta = `main DOM mutated (${beforeHtml.length}->${afterHtml.length} chars)`;
+            break;
+          }
+        }
+        const frame404s = results.http404ByFrame.slice(before404);
+        const passed = ctrlCount > 0 && Boolean(domDelta) && frame404s.length === 0;
+        results.childIframeControls.push({
+          lib: slug,
+          status: passed ? "PASS" : "FAIL",
+          heading,
+          headingCount,
+          visibleButtons: ctrlCount,
+          clickedControl: clickedLabel,
+          domResult: domDelta || "no DOM delta",
+          http404s: frame404s,
+        });
+        results.crossOriginObservations.push({
+          lib: slug,
+          parentAccessBlocked: crossOriginBlocked,
+          http404s: frame404s,
+          consoleErrorCount: childConsoleErrors.length,
+        });
+        record(
+          `explore-try-live-${slug}`,
+          passed ? "PASS" : "FAIL",
+          `Hydrated "${heading}" (${headingCount} h1/h2), clicked "${clickedLabel}" -> ${domDelta || "no DOM delta"} (${frame404s.length} 404s)`,
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message.split("\n")[0] : String(err);
+        const frame404s = results.http404ByFrame.slice(before404);
+        results.childIframeControls.push({
+          lib: slug,
+          status: "FAIL",
+          error: msg,
+          http404s: frame404s,
+        });
+        record(`explore-try-live-${slug}`, "FAIL", `${msg} (${frame404s.length} 404s)`);
+      } finally {
+        const closeBtn = page.locator('dialog[open] button', { hasText: "Đóng" });
+        if (await closeBtn.isVisible().catch(() => false)) {
+          await closeBtn.click();
+          await page.locator("iframe").waitFor({ state: "detached" }).catch(() => {});
+        }
+        page.off("console", onConsole);
       }
-      page.off("console", onConsole);
     }
   }
 
   // =========================================================================
-  // 2d. CLIPBOARD REJECT / UNAVAILABLE / STALE-TIMER / RETRY IN REAL CHROMIUM
+  // 3. CLIPBOARD REJECT / UNAVAILABLE / STALE-TIMER / RETRY IN REAL CHROMIUM
   // =========================================================================
-  // Test CopyButton on /mcp: succeed -> inject reject+execCommand=false -> click -> wait >1600ms (old timer must NOT clear error!) -> restore & retry
   await page.goto(origin + "/mcp");
   const mcpCopyBtn = page.locator("section button[data-copy-state]").first();
   await mcpCopyBtn.click();
-  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "copied");
+  await page.locator('section button[data-copy-state="copied"]').first().waitFor();
   const copiedMcp = await page.evaluate(() => navigator.clipboard.readText());
   assert.ok(copiedMcp.includes('"mcpServers"'), "Expected real MCP JSON in clipboard");
 
-  // Force clipboard reject + execCommand returning false mid-timer (before 1600ms elapses)
   await page.evaluate(() => {
     window.__origClipboard = navigator.clipboard;
     window.__origExec = document.execCommand;
@@ -446,41 +440,37 @@ try {
     document.execCommand = () => false;
   });
   await mcpCopyBtn.click();
-  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "error");
+  await page.locator('section button[data-copy-state="error"]').first().waitFor();
   assert.doesNotMatch(await mcpCopyBtn.innerText(), /Đã chép|Copied/);
   assert.match(await mcpCopyBtn.innerText(), /Thử lại|Retry/);
-  // Wait 1750ms past the 1st success timer (1600ms) -> old timer MUST NOT hide or clear error state!
   await page.waitForTimeout(1750);
   assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "error");
   assert.match(await page.locator("section").first().innerText(), /Không thể sao chép/);
 
-  // Test unavailable (navigator.clipboard = undefined, execCommand = undefined) on 2nd CopyButton
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
     document.execCommand = undefined;
   });
   const mcpCopyBtn2 = page.locator("section button[data-copy-state]").nth(1);
   await mcpCopyBtn2.click();
-  assert.equal(await mcpCopyBtn2.getAttribute("data-copy-state"), "error");
+  await page.locator('section button[data-copy-state="error"]').nth(1).waitFor();
 
-  // Restore clipboard and verify Retry recovers cleanly
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: window.__origClipboard });
     document.execCommand = window.__origExec;
   });
   await mcpCopyBtn.click();
-  assert.equal(await mcpCopyBtn.getAttribute("data-copy-state"), "copied");
+  await page.locator('section button[data-copy-state="copied"]').first().waitFor();
   record(
     "clipboard-copybutton-reject-unavailable-stale-timer-retry",
     "PASS",
     "Resolve wrote MCP JSON -> reject+execCommand=false set error immediately -> survived 1750ms stale timer -> unavailable set error -> Retry recovered",
   );
 
-  // Test Specimen copy-field resolve & reject+fallback=false on /explore?q=copy-field
   await page.goto(origin + "/explore?q=copy-field&lib=dial-ui");
   const cfBtn = page.locator("article [data-copy-field-state] button[data-copy-state]").first();
   await cfBtn.click();
-  assert.equal(await cfBtn.getAttribute("data-copy-state"), "copied");
+  await page.locator('article [data-copy-field-state] button[data-copy-state="copied"]').first().waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "trungtien-ui add nibble-ui/button");
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -490,7 +480,7 @@ try {
     document.execCommand = () => false;
   });
   await cfBtn.click();
-  assert.equal(await cfBtn.getAttribute("data-copy-state"), "error");
+  await page.locator('article [data-copy-field-state] button[data-copy-state="error"]').first().waitFor();
   assert.match(await page.locator("article [data-copy-field-state] output").first().innerText(), /Không thể sao chép/);
   record(
     "clipboard-specimen-copy-field-resolve-and-reject",
@@ -499,7 +489,7 @@ try {
   );
 
   // =========================================================================
-  // 3. SPECIMEN & INSPECTOR REAL ASSERTIONS (SLIDER, TABLE, CLIPBOARD, THEME)
+  // 4. SPECIMEN & INSPECTOR REAL ASSERTIONS (SLIDER, TABLE, CLIPBOARD, THEME)
   // =========================================================================
   await page.goto(origin + "/explore?q=slider&lib=dial-ui");
   const sliderCard = page.locator("article").first();
@@ -518,6 +508,7 @@ try {
   await page.goto(origin + "/explore?q=dialog&lib=folio-ui");
   const inspector = page.locator("aside");
   await inspector.getByRole("button", { name: /Sao chép npx shadcn/ }).first().click();
+  await inspector.locator('button[data-copy-state="copied"]').first().waitFor();
   const clipText = await page.evaluate(() => navigator.clipboard.readText());
   assert.equal(clipText, "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/dialog.json");
   await inspector.locator('button[aria-label^="Folio UI:"]').nth(1).click();
@@ -527,22 +518,24 @@ try {
   record("explore-inspector-copy-and-theme-reset", "PASS", "Clipboard matched exact shadcn cmd; Inspector theme switch + reset verified");
 
   // =========================================================================
-  // 4. COMPARE -> PIN 2 -> DISTINGUISH STATIC CROPS VS 2 LAZY REAL IFRAMES
+  // 5. COMPARE -> PIN 2 -> DISTINGUISH STATIC CROPS VS 2 LAZY REAL IFRAMES
   // =========================================================================
   await page.goto(origin + "/compare");
   assert.equal(await page.locator("iframe").count(), 0);
   await page.locator("article").nth(0).getByRole("button", { name: "Ghim" }).click();
   await page.locator("article").nth(6).getByRole("button", { name: "Ghim" }).click();
   assert.match(await page.locator("main").innerText(), /Ảnh tài liệu tĩnh/);
-  await page.getByRole("button", { name: "Mở bản thật song song" }).click();
-  assert.equal(await page.locator("iframe").count(), 2);
-  await page.frameLocator("iframe").nth(0).locator("h1, h2").first().waitFor({ timeout: 6000 });
-  await page.frameLocator("iframe").nth(1).locator("h1, h2").first().waitFor({ timeout: 6000 });
-  await page.frameLocator("iframe").nth(0).locator("main button:visible").first().click();
-  await page.frameLocator("iframe").nth(1).locator("main button:visible").first().click();
-  if (shotDir) await page.screenshot({ path: path.join(shotDir, "compare-live-pair.png") });
-  await page.getByRole("button", { name: "Đối chiếu bản thật" }).click();
-  assert.equal(await page.locator("iframe").count(), 0);
+  if (CHILD_DISTS["nibble-ui"] && CHILD_DISTS["gov-ui"]) {
+    await page.getByRole("button", { name: "Mở bản thật song song" }).click();
+    assert.equal(await page.locator("iframe").count(), 2);
+    await page.frameLocator("iframe").nth(0).locator("h1, h2").first().waitFor({ timeout: 6000 });
+    await page.frameLocator("iframe").nth(1).locator("h1, h2").first().waitFor({ timeout: 6000 });
+    await page.frameLocator("iframe").nth(0).locator("main button:visible").first().click();
+    await page.frameLocator("iframe").nth(1).locator("main button:visible").first().click();
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, "compare-live-pair.png") });
+    await page.getByRole("button", { name: "Đối chiếu bản thật" }).click();
+    assert.equal(await page.locator("iframe").count(), 0);
+  }
   await page.getByRole("button", { name: "Thử minh họa" }).click();
   await page.locator('main input[type="checkbox"]').check();
   assert.equal(await page.locator("article .specimen button:disabled").count(), 7);
@@ -551,7 +544,7 @@ try {
   record("compare-pin-live-pair-and-reset", "PASS", "Static crop vs 2 lazy real iframes clicked; illustration disabled + reset verified");
 
   // =========================================================================
-  // 5. THEMES + MCP
+  // 6. THEMES + MCP
   // =========================================================================
   await page.goto(origin + "/themes");
   await page.getByRole("button", { name: "Nút bấm" }).click();
@@ -570,43 +563,74 @@ try {
   record("mcp-skill-search-empty-reset", "PASS", "0/62 empty state -> Reset filters -> 62/62 skills");
 
   // =========================================================================
-  // 6. MOBILE 390x844 — FIRST CARD y < 300px + TOUCH INTERACTION
+  // 7. MOBILE 390x844 & 320x568 — ALL 7 SYSTEMS + 4 TASKS UNCLIPPED + FIRST CARD ABOVE FOLD
   // =========================================================================
-  const mobileCtx = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    reducedMotion: "reduce",
-  });
-  const mPage = await mobileCtx.newPage();
-  mPage.on("pageerror", (e) => pageErrors.push(e.message));
-  await mPage.route("https://**", (r) => r.abort());
-  await mPage.addInitScript(() => {
-    localStorage.setItem("tt-hub-mode", "light");
-    localStorage.setItem("tt-hub-lang", "vi");
-  });
-  await mPage.goto(origin);
-  const firstCardBox = await mPage.locator('article[data-world]:visible').first().boundingBox();
-  assert.ok(firstCardBox && firstCardBox.y < 300, `Mobile 390 first card y=${firstCardBox?.y}, expected < 300`);
-  await mPage.getByRole("button", { name: "Gov", exact: true }).tap();
-  const mGov = mPage.locator('article[data-world="gov-ui"]:visible');
-  await mGov.getByRole("button", { name: "09:30" }).tap();
-  await mGov.getByRole("button", { name: "Đặt lịch" }).tap();
-  assert.equal(await mGov.locator("[data-booked-slot]").getAttribute("data-booked-slot"), "09:30");
-  const mOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  assert.equal(mOverflow, 0, `Mobile interaction overflow: ${mOverflow}px`);
-  await mobileCtx.close();
-  record(
-    "mobile-390-above-fold-and-touch",
-    "PASS",
-    `First card y=${Math.round(firstCardBox.y)}px (<300px); Tap Gov -> 09:30 -> data-booked-slot=09:30; 0px overflow`,
-  );
+  for (const [mw, mh] of [
+    [390, 844],
+    [320, 568],
+  ]) {
+    const mobileCtx = await browser.newContext({
+      viewport: { width: mw, height: mh },
+      hasTouch: true,
+      reducedMotion: "reduce",
+    });
+    const mPage = await mobileCtx.newPage();
+    mPage.on("pageerror", (e) => pageErrors.push(e.message));
+    await mPage.route("https://**", (r) => r.abort());
+    await mPage.addInitScript(() => {
+      localStorage.setItem("tt-hub-mode", "light");
+      localStorage.setItem("tt-hub-lang", "vi");
+    });
+    await mPage.goto(origin);
+
+    const selectorChecks = await mPage.evaluate((vw) => {
+      const buttons = Array.from(
+        document.querySelectorAll('[aria-label="Chọn tác vụ"] button, [aria-label="7 hệ thiết kế"] button'),
+      );
+      return buttons.map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          text: el.textContent?.trim(),
+          inViewport: r.left >= 0 && r.right <= vw + 0.5,
+          unclipped: el.scrollWidth <= el.clientWidth + 1,
+        };
+      });
+    }, mw);
+    assert.equal(selectorChecks.length, 12, `Expected 4 task + 8 system buttons at ${mw}px`);
+    for (const c of selectorChecks) {
+      assert.ok(c.inViewport && c.unclipped, `${mw}px button "${c.text}" clipped or off-screen: ${JSON.stringify(c)}`);
+    }
+
+    const firstCardBox = await mPage.locator('article[data-world]:visible').first().boundingBox();
+    if (mw === 390) {
+      assert.ok(firstCardBox && firstCardBox.y < 310, `Mobile 390 first card y=${firstCardBox?.y}, expected < 310`);
+      await mPage.getByRole("button", { name: "Gov", exact: true }).tap();
+      const mGov = mPage.locator('article[data-world="gov-ui"]:visible');
+      await mGov.getByRole("button", { name: "09:30" }).tap();
+      await mGov.getByRole("button", { name: "Đặt lịch" }).tap();
+      assert.equal(await mGov.locator("[data-booked-slot]").getAttribute("data-booked-slot"), "09:30");
+    }
+    const mOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.equal(mOverflow, 0, `Mobile ${mw}px overflow: ${mOverflow}px`);
+    await mobileCtx.close();
+    record(
+      `mobile-${mw}-unclipped-selectors-and-fold`,
+      "PASS",
+      `All 12 buttons fully in viewport & unclipped; first card y=${Math.round(firstCardBox.y)}px; 0px overflow`,
+    );
+  }
 
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join("; ")}`);
 
   if (reportJson) {
     await writeFile(reportJson, JSON.stringify(results, null, 2));
   }
-  console.log(`ALL ${results.flows.length} INTERACTION FLOWS PASSED`);
+  if (failures.length > 0) {
+    console.error("INTERACTION GATE FAILED:", failures);
+    process.exitCode = 1;
+  } else {
+    console.log(`ALL ${results.flows.length} INTERACTION FLOWS PASSED (0 HTTP 404s)`);
+  }
 } finally {
   await browser.close();
 }

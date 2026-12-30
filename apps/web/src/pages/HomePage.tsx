@@ -168,7 +168,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1
             id="motifa-table-heading"
-            className="text-[20px] leading-snug font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]"
+            className="text-[19px] leading-snug font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]"
           >
             {vi ? "Chọn phong cách cho giao diện React" : "Choose a style for React UI"}
           </h1>
@@ -188,10 +188,10 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Single-Row Task Switcher (Horizontal scroll on small screens, zero 2-row bloat) */}
-        <div className="mt-2.5 flex items-center justify-between gap-3">
+        {/* Task Switcher: 2x2 on 320px, 4-col on >=360px, inline on desktop — zero clipping */}
+        <div className="mt-2 flex items-center justify-between gap-3">
           <div
-            className="tt-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-border bg-card p-0.5"
+            className="grid w-full grid-cols-2 gap-1 rounded-lg border border-border bg-card p-0.5 min-[360px]:grid-cols-4 sm:flex sm:w-auto sm:items-center"
             role="group"
             aria-label={vi ? "Chọn tác vụ" : "Select task"}
           >
@@ -199,7 +199,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
               <button
                 key={item.id}
                 type="button"
-                className="choice shrink-0 whitespace-nowrap !min-h-9 !px-3 sm:!min-h-8"
+                className="choice whitespace-nowrap !min-h-9 !px-2 text-xs sm:!min-h-8 sm:!px-3 sm:text-[13px]"
                 aria-pressed={task === item.id}
                 onClick={() => setTask(item.id)}
               >
@@ -332,37 +332,35 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
         </section>
       )}
 
-      {/* Mobile Compact Single-Row Switcher (Zero auto-carousel; puts first card immediately above the fold!) */}
-      <section aria-label={vi ? "Chọn hệ trên màn hình nhỏ" : "Mobile system switcher"} className="mt-3 md:hidden">
-        <div className="flex items-center gap-1.5">
-          <div
-            className="tt-no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5"
-            role="group"
-            aria-label={vi ? "7 hệ thiết kế" : "7 design systems"}
-          >
-            {catalog.libraries.map((lib) => {
-              const active = !mobileShowAll && lib.slug === selectedMobileLib.slug;
-              return (
-                <button
-                  key={lib.slug}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setMobileShowAll(false);
-                    setMobileLib(lib.slug);
-                  }}
-                  className={`control shrink-0 whitespace-nowrap !min-h-9 !px-2.5 text-xs ${active ? "strong" : ""}`}
-                >
-                  {lib.name.replace(" UI", "")}
-                </button>
-              );
-            })}
-          </div>
+      {/* Mobile 2×4 Grid Switcher: all 7 systems + All 7 fully visible at 320px and 390px, zero clipping */}
+      <section aria-label={vi ? "Chọn hệ trên màn hình nhỏ" : "Mobile system switcher"} className="mt-2.5 md:hidden">
+        <div
+          className="grid grid-cols-4 gap-1.5"
+          role="group"
+          aria-label={vi ? "7 hệ thiết kế" : "7 design systems"}
+        >
+          {catalog.libraries.map((lib) => {
+            const active = !mobileShowAll && lib.slug === selectedMobileLib.slug;
+            return (
+              <button
+                key={lib.slug}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setMobileShowAll(false);
+                  setMobileLib(lib.slug);
+                }}
+                className={`control whitespace-nowrap !min-h-9 !px-1.5 text-xs ${active ? "strong" : ""}`}
+              >
+                {lib.name.replace(" UI", "")}
+              </button>
+            );
+          })}
           <button
             type="button"
             aria-pressed={mobileShowAll}
             onClick={() => setMobileShowAll((v) => !v)}
-            className={`control shrink-0 whitespace-nowrap !min-h-9 !px-2.5 text-xs ${mobileShowAll ? "strong" : ""}`}
+            className={`control whitespace-nowrap !min-h-9 !px-1.5 text-xs ${mobileShowAll ? "strong" : ""}`}
           >
             {vi ? "Cả 7" : "All 7"}
           </button>

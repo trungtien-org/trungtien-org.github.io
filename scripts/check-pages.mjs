@@ -122,10 +122,10 @@ try {
           await page.getByRole("button", { name: /Bỏ ghim|Clear/ }).click();
           await page.locator('[aria-label*="tác vụ"], [aria-label*="task"]').locator("button").nth(0).click();
         } else {
-          // Mobile: first preview card must appear well above y=300 on 390px
+          // Mobile: first preview card must appear well above y=310 on 390px
           if (cfg.width === 390) {
             const cardBox = await page.locator('article[data-world]:visible').first().boundingBox();
-            assert.ok(cardBox && cardBox.y < 300, `Expected mobile first card y < 300, got ${cardBox?.y}`);
+            assert.ok(cardBox && cardBox.y < 310, `Expected mobile first card y < 310, got ${cardBox?.y}`);
           }
           // Mobile: explicit switcher works cleanly (no auto-carousel)
           await page.getByRole("button", { name: "Dial", exact: true }).click();

@@ -148,14 +148,11 @@ export function ThemesPage({ catalog, locale }: { catalog: CatalogData; locale: 
           {vi ? "Không tìm thấy chủ đề phù hợp." : "No matching themes found."}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((t) => {
             const swatches = getThemeSwatches(t.id);
             return (
-              <article
-                key={t.id}
-                className="flex flex-col rounded-2xl border border-border bg-card p-3.5"
-              >
+              <article key={t.id} className="flex flex-col">
                 <Stage theme={t} mode={stageMode}>
                   <Sample slug={previewKind} vi={vi} />
                 </Stage>

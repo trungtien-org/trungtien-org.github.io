@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Columns2, Pin, PinOff, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pin, PinOff, X } from "lucide-react";
 import type { CatalogData, LibraryEntry, Locale } from "../types/catalog";
 import { buildExploreHref } from "../lib/router";
 import { getThemeSwatches } from "../lib/theme-swatches";
@@ -33,7 +33,6 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
   const [pinPreviewMode, setPinPreviewMode] = useState<"specimen" | "crops">("specimen");
   const [cropKind, setCropKind] = useState<"button" | "input">("button");
 
-  const activeTaskMeta = WORKBENCH_TASKS.find((t) => t.id === task) ?? WORKBENCH_TASKS[0];
   const bySlug = new Map(catalog.libraries.map((l) => [l.slug, l]));
 
   const togglePin = (slug: string) => {
@@ -50,6 +49,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
     onNavigate(href);
   };
 
+  /** Clean borderless specimen tray (reduces nested borders — only accents when pinned). */
   const renderWorldCard = (lib: LibraryEntry, layoutClass = "") => {
     const themeIndex = themeIndices[lib.slug] ?? 0;
     const activeTheme = lib.themes[themeIndex] ?? lib.themes[0];
@@ -60,29 +60,24 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
       <article
         key={lib.slug}
         data-world={lib.slug}
-        className={`flex flex-col rounded-2xl border bg-card p-3.5 transition-[border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) sm:p-4 ${
-          isPinned ? "border-(--motifa-accent)" : "border-border"
+        className={`flex flex-col rounded-2xl p-1 transition-[box-shadow,background-color] duration-(--kn-dur-fast) ${
+          isPinned ? "bg-card ring-1 ring-(--motifa-accent) p-2.5" : ""
         } ${layoutClass}`}
       >
-        <div className="mb-3 flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <h2 className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.015em] text-foreground">
-                <a
-                  href={lib.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:underline underline-offset-4"
-                >
-                  <span>{lib.name}</span>
-                  <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                </a>
-              </h2>
-              <span className="truncate text-xs text-muted-foreground">
-                {meta ? (vi ? meta.materialVi : meta.materialEn) : ""}
-              </span>
-            </div>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+        <div className="mb-2 flex items-center justify-between gap-2 px-0.5">
+          <div className="min-w-0">
+            <h2 className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+              <a
+                href={lib.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+              >
+                <span>{lib.name}</span>
+                <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              </a>
+            </h2>
+            <p className="text-xs text-muted-foreground">
               {activeTheme.name} · {meta ? (vi ? meta.fitVi : meta.fitEn) : ""}
             </p>
           </div>
@@ -98,13 +93,13 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
             ) : (
               <Pin className="size-3.5" aria-hidden="true" />
             )}
-            <span>{isPinned ? (vi ? "Đã ghim" : "Pinned") : vi ? "Ghim so" : "Pin"}</span>
+            <span>{isPinned ? (vi ? "Đã ghim" : "Pinned") : vi ? "Ghim" : "Pin"}</span>
           </button>
         </div>
 
         <WorldSpecimen theme={activeTheme} task={task} vi={vi} />
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
           <div
             className="flex items-center gap-1.5"
             role="group"
@@ -147,19 +142,12 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
               {lib.itemCount} {vi ? "mục" : "items"}
             </a>
             <a
-              href={`/themes?lib=${lib.slug}`}
-              onClick={(e) => navLink(e, `/themes?lib=${lib.slug}`)}
-              className="hover:text-foreground hover:underline underline-offset-4"
-            >
-              {vi ? "Chủ đề" : "Themes"}
-            </a>
-            <a
               href={lib.liveUrl}
               target="_blank"
               rel="noreferrer"
               className="font-medium text-foreground hover:underline underline-offset-4"
             >
-              {vi ? "Ví dụ gốc ↗" : "Live docs ↗"}
+              {vi ? "Demo thật ↗" : "Live docs ↗"}
             </a>
           </div>
         </div>
@@ -174,58 +162,44 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
   const selectedMobileLib = bySlug.get(mobileLib) ?? catalog.libraries[0];
 
   return (
-    <div className="gallery mx-auto max-w-[1360px] px-4 py-5 sm:px-6 sm:py-8">
-      {/* Compact Editorial Masthead + Task Selector Bar (Gallery starts immediately above the fold) */}
-      <section aria-labelledby="motifa-table-heading" className="border-b border-border pb-5">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <h1
-              id="motifa-table-heading"
-              className="text-[24px] leading-[1.15] font-semibold tracking-[-0.025em] text-foreground sm:text-[30px]"
-            >
-              {vi
-                ? "Bàn chọn 7 hệ thiết kế UI cho React"
-                : "Design table for 7 React UI systems"}
-            </h1>
-            <p className="mt-1.5 text-[14px] text-muted-foreground">
-              {vi
-                ? "Thử cùng một tác vụ trên cả 7 chất liệu giao diện, đổi 5 chủ đề ngay tại chỗ hoặc ghim hai hệ để đối chiếu."
-                : "Test the same UI task across all 7 visual systems, switch 5 themes in place, or pin any two side by side."}
-            </p>
-          </div>
+    <div className="gallery mx-auto max-w-[1360px] px-4 py-3 sm:px-6 sm:py-6">
+      {/* Compact Masthead + Single-Row Task Bar (Brings first preview card to y < 250px on 390px mobile!) */}
+      <section aria-labelledby="motifa-table-heading" className="border-b border-border pb-3 sm:pb-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1
+            id="motifa-table-heading"
+            className="text-[20px] leading-snug font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]"
+          >
+            {vi ? "Chọn phong cách cho giao diện React" : "Choose a style for React UI"}
+          </h1>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hidden items-center gap-4 text-xs md:flex">
+            <span className="text-muted-foreground">
+              {vi ? "Minh họa Motifa · Mở Demo thật để xem thư viện gốc" : "Motifa illustrations · Open Live docs for originals"}
+            </span>
             <a
               href="/explore"
               onClick={(e) => navLink(e, "/explore")}
-              className="control strong"
+              className="inline-flex items-center gap-1 font-medium text-foreground hover:underline underline-offset-4"
             >
-              <span>{vi ? "Khám phá registry" : "Explore registry"}</span>
+              <span>{vi ? "Xem thành phần" : "Components"}</span>
               <ArrowRight className="size-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href="/compare"
-              onClick={(e) => navLink(e, "/compare")}
-              className="control"
-            >
-              <Columns2 className="size-3.5" aria-hidden="true" />
-              <span>{vi ? "So sánh đầy đủ" : "Full compare"}</span>
             </a>
           </div>
         </div>
 
-        {/* Task Switcher Strip */}
-        <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        {/* Single-Row Task Switcher (Horizontal scroll on small screens, zero 2-row bloat) */}
+        <div className="mt-2.5 flex items-center justify-between gap-3">
           <div
-            className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-card p-1"
+            className="tt-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-border bg-card p-0.5"
             role="group"
-            aria-label={vi ? "Chọn tác vụ trưng bày" : "Select exhibition task"}
+            aria-label={vi ? "Chọn tác vụ" : "Select task"}
           >
             {WORKBENCH_TASKS.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className="choice !min-h-8"
+                className="choice shrink-0 whitespace-nowrap !min-h-9 !px-3 sm:!min-h-8"
                 aria-pressed={task === item.id}
                 onClick={() => setTask(item.id)}
               >
@@ -234,37 +208,28 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
             ))}
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            {vi ? activeTaskMeta.hintVi : activeTaskMeta.hintEn}{" "}
-            <span className="font-medium text-foreground">
-              ({vi ? "Mẫu minh họa Motifa" : "Motifa specimens"})
-            </span>
-          </p>
+          <span className="hidden text-xs text-muted-foreground lg:inline">
+            {vi ? "Thử đổi 5 chủ đề hoặc ghim 2 hệ cạnh nhau" : "Switch 5 themes in place or pin any 2 side by side"}
+          </span>
         </div>
       </section>
 
       {/* Pinned Side-by-Side Comparison Dock */}
       {pinnedLibs.length > 0 && (
         <section
+          data-pinned-dock
           aria-label={vi ? "So sánh hai hệ đã ghim" : "Pinned side-by-side comparison"}
-          className="mt-5 rounded-2xl border border-(--motifa-accent)/55 bg-card p-4"
+          className="mt-4 rounded-2xl border border-(--motifa-accent)/60 bg-card p-3.5 sm:p-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="tt-pill-accent inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium">
                 <Pin className="size-3" aria-hidden="true" />
-                {vi ? `Đang ghim ${pinnedLibs.length}/2` : `Pinned ${pinnedLibs.length}/2`}
+                {vi ? `Ghim ${pinnedLibs.length}/2` : `Pinned ${pinnedLibs.length}/2`}
               </span>
               <span className="text-sm font-semibold text-foreground">
                 {pinnedLibs.map((l) => l.name).join("  vs  ")}
               </span>
-              {pinnedLibs.length === 1 && (
-                <span className="text-xs text-muted-foreground">
-                  {vi
-                    ? "— Chọn thêm 1 hệ bên dưới để đối chiếu song song:"
-                    : "— Pick 1 more system below to compare side by side:"}
-                </span>
-              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -278,17 +243,17 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                     type="button"
                     aria-pressed={pinPreviewMode === "specimen"}
                     onClick={() => setPinPreviewMode("specimen")}
-                    className="choice !min-h-7 !px-2.5 text-xs"
+                    className="choice !min-h-8 !px-2.5 text-xs"
                   >
-                    {vi ? "Tác vụ đang chọn" : "Active task"}
+                    {vi ? "Minh họa" : "Illustrations"}
                   </button>
                   <button
                     type="button"
                     aria-pressed={pinPreviewMode === "crops"}
                     onClick={() => setPinPreviewMode("crops")}
-                    className="choice !min-h-7 !px-2.5 text-xs"
+                    className="choice !min-h-8 !px-2.5 text-xs"
                   >
-                    {vi ? "Ảnh component gốc" : "Real docs crops"}
+                    {vi ? "Ảnh tài liệu" : "Docs crops"}
                   </button>
                 </div>
               )}
@@ -304,7 +269,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
           </div>
 
           {pinnedLibs.length === 1 ? (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               {catalog.libraries
                 .filter((l) => l.slug !== pinnedLibs[0].slug)
                 .map((l) => (
@@ -319,15 +284,15 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                 ))}
             </div>
           ) : (
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
               {pinnedLibs.map((lib) => {
                 const tIdx = themeIndices[lib.slug] ?? 0;
                 const activeTheme = lib.themes[tIdx] ?? lib.themes[0];
                 const btnItem = findRealCrop(catalog, lib.slug, "button");
                 const inputItem = findRealCrop(catalog, lib.slug, "input");
                 return (
-                  <div key={lib.slug} className="rounded-xl border border-border bg-background/70 p-3">
-                    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div key={lib.slug} data-pinned-col={lib.slug} className="min-w-0">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={lib.liveUrl}
                         target="_blank"
@@ -342,7 +307,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                         onChange={(e) =>
                           setThemeIndices((prev) => ({ ...prev, [lib.slug]: Number(e.target.value) }))
                         }
-                        className="control !min-h-7 !px-2 !py-0.5 text-xs"
+                        className="control !min-h-8 !px-2 !py-0.5 text-xs"
                       >
                         {lib.themes.map((t, i) => (
                           <option key={t.id} value={i}>
@@ -367,61 +332,51 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
         </section>
       )}
 
-      {/* Mobile Focused Selector (Zero auto-carousel; clear explicit choice) */}
-      <section aria-label={vi ? "Chọn hệ trên màn hình nhỏ" : "Mobile system switcher"} className="mt-5 md:hidden">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-muted-foreground">
-            {vi ? "Chọn hệ thiết kế" : "Choose a system"}
-          </p>
+      {/* Mobile Compact Single-Row Switcher (Zero auto-carousel; puts first card immediately above the fold!) */}
+      <section aria-label={vi ? "Chọn hệ trên màn hình nhỏ" : "Mobile system switcher"} className="mt-3 md:hidden">
+        <div className="flex items-center gap-1.5">
+          <div
+            className="tt-no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5"
+            role="group"
+            aria-label={vi ? "7 hệ thiết kế" : "7 design systems"}
+          >
+            {catalog.libraries.map((lib) => {
+              const active = !mobileShowAll && lib.slug === selectedMobileLib.slug;
+              return (
+                <button
+                  key={lib.slug}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setMobileShowAll(false);
+                    setMobileLib(lib.slug);
+                  }}
+                  className={`control shrink-0 whitespace-nowrap !min-h-9 !px-2.5 text-xs ${active ? "strong" : ""}`}
+                >
+                  {lib.name.replace(" UI", "")}
+                </button>
+              );
+            })}
+          </div>
           <button
             type="button"
+            aria-pressed={mobileShowAll}
             onClick={() => setMobileShowAll((v) => !v)}
-            className="text-xs font-medium text-foreground underline underline-offset-4"
+            className={`control shrink-0 whitespace-nowrap !min-h-9 !px-2.5 text-xs ${mobileShowAll ? "strong" : ""}`}
           >
-            {mobileShowAll
-              ? vi
-                ? "Xem gọn từng hệ"
-                : "Focus one at a time"
-              : vi
-                ? "Hiện cả 7 hệ"
-                : "Show all 7"}
+            {vi ? "Cả 7" : "All 7"}
           </button>
         </div>
 
-        {!mobileShowAll && (
-          <>
-            <div
-              className="mt-2.5 flex flex-wrap gap-1.5"
-              role="group"
-              aria-label={vi ? "7 hệ thiết kế" : "7 design systems"}
-            >
-              {catalog.libraries.map((lib) => {
-                const active = lib.slug === selectedMobileLib.slug;
-                return (
-                  <button
-                    key={lib.slug}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setMobileLib(lib.slug)}
-                    className={`control !min-h-9 !px-2.5 text-xs ${active ? "strong" : ""}`}
-                  >
-                    {lib.name.replace(" UI", "")}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-3">{renderWorldCard(selectedMobileLib)}</div>
-          </>
-        )}
+        {!mobileShowAll && <div className="mt-2.5">{renderWorldCard(selectedMobileLib)}</div>}
       </section>
 
-      {/* Main Simultaneous 7-World Exhibition Grid (Desktop 3 + 2 + 2 asymmetric drafting layout; Tablet 2-col) */}
+      {/* Main Simultaneous 7-World Exhibition Grid (Desktop 3 + 2 + 2; Tablet 2-col) */}
       <section
         aria-label={vi ? "Dải trưng bày 7 hệ thiết kế" : "7 design systems exhibition"}
-        className={`${mobileShowAll ? "mt-4 grid" : "mt-6 hidden md:grid"} gap-4 md:grid-cols-2 lg:grid-cols-12`}
+        className={`${mobileShowAll ? "mt-3 grid" : "mt-5 hidden md:grid"} gap-x-5 gap-y-6 md:grid-cols-2 lg:grid-cols-12`}
       >
         {catalog.libraries.map((lib, idx) => {
-          // Row 1: 3 systems (4+4+4) visible immediately above the fold; Row 2 & 3: 2+2 wide trays (6+6) — zero orphan!
           const span =
             idx < 3
               ? "lg:col-span-4"
@@ -432,24 +387,24 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
         })}
       </section>
 
-      {/* Real Component Crops Strip (Verified Wave 6 Docs Crops — NOT shrunken full-page screenshots) */}
-      <section aria-labelledby="real-crops-heading" className="mt-12 border-t border-border pt-8">
+      {/* Verified Docs Component Crops Strip */}
+      <section aria-labelledby="real-crops-heading" className="mt-12 border-t border-border pt-7">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <h2
               id="real-crops-heading"
               className="text-lg font-semibold tracking-[-0.02em] text-foreground"
             >
-              {vi ? "Ảnh chụp component gốc từ tài liệu" : "Verified component crops from docs"}
+              {vi ? "Ảnh chụp thành phần thật từ tài liệu" : "Verified component crops from docs"}
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
               {vi
-                ? "Ảnh cắt trực tiếp ở tỷ lệ đọc được từ trang tài liệu gốc của từng thư viện. Nhấn ảnh để mở ví dụ thật."
-                : "Cropped directly at readable scale from each library’s live documentation. Select any crop to open its docs."}
+                ? "Ảnh cắt ở tỷ lệ đọc được từ tài liệu từng thư viện (tĩnh). Nhấn ảnh để mở demo gốc."
+                : "Static crops at readable scale from each library’s docs. Select any crop to open its live demo."}
             </p>
           </div>
           <div
-            className="inline-flex rounded-lg border border-border bg-card p-0.5 self-start sm:self-auto"
+            className="inline-flex self-start rounded-lg border border-border bg-card p-0.5 sm:self-auto"
             role="group"
             aria-label={vi ? "Loại component chụp gốc" : "Real crop component"}
           >
@@ -467,7 +422,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {catalog.libraries.map((lib) => {
             const item = findRealCrop(catalog, lib.slug, cropKind);
             if (!item) return null;
@@ -483,24 +438,21 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                   >
                     {lib.name} · {item.title} ↗
                   </a>
-                  <span className="text-muted-foreground">
-                    {vi ? "Ảnh tài liệu" : "Docs crop"}
-                  </span>
+                  <span className="text-muted-foreground">{vi ? "Ảnh tài liệu" : "Docs crop"}</span>
                 </div>
               </div>
             );
           })}
 
-          {/* 8th cell balances the 4-col grid with direct Compare CTA */}
           <div className="flex flex-col justify-between rounded-xl border border-dashed border-border bg-card/60 p-4">
             <div>
               <p className="text-sm font-semibold text-foreground">
-                {vi ? "Đối chiếu sâu hơn?" : "Need deeper comparison?"}
+                {vi ? "So sánh chi tiết 7 thư viện" : "Compare all 7 libraries"}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 {vi
-                  ? `Mở bảng đối chiếu 20 nhóm component, 35 chủ đề và 2 trang tài liệu gốc cạnh nhau.`
-                  : `Inspect 20 cross-world concepts, 35 themes, and live side-by-side docs pages.`}
+                  ? "Mở bảng đối chiếu 20 nhóm thành phần, 35 chủ đề và 2 trang tài liệu gốc cạnh nhau."
+                  : "Inspect 20 cross-world concepts, 35 themes, and two live docs pages side by side."}
               </p>
             </div>
             <a
@@ -515,25 +467,22 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Quiet Developer & Registry Metadata Band (Counts, CLI, Disclosure below the visual showcase) */}
-      <section
-        aria-labelledby="dev-band-heading"
-        className="mt-12 rounded-2xl border border-border bg-card p-5"
-      >
+      {/* Quiet Developer & Registry Metadata Band */}
+      <section aria-labelledby="dev-band-heading" className="mt-12 border-t border-border pt-7">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-7">
             <h2
               id="dev-band-heading"
               className="text-base font-semibold tracking-[-0.015em] text-foreground"
             >
-              {vi ? "Dành cho lập trình viên & trợ lý AI" : "For developers & AI assistants"}
+              {vi ? "Cài đặt qua shadcn CLI & máy chủ MCP" : "Install via shadcn CLI & MCP server"}
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               {vi
-                ? "Cài bất kỳ mục nào qua shadcn CLI hoặc gắn một máy chủ MCP duy nhất (@trungtien-org/ui-cli) để tra cứu đủ 7 hệ."
-                : "Install any item via the shadcn CLI or attach one stdio MCP server (@trungtien-org/ui-cli) covering all 7 systems."}
+                ? "Thêm từng thành phần vào dự án React 19 hoặc kết nối 1 máy chủ MCP duy nhất (@trungtien-org/ui-cli)."
+                : "Add individual components into React 19 or connect one stdio MCP server (@trungtien-org/ui-cli)."}
             </p>
-            <details className="mt-3 text-xs text-muted-foreground">
+            <details className="mt-2.5 text-xs text-muted-foreground">
               <summary className="w-fit font-medium text-foreground hover:underline underline-offset-4">
                 {vi
                   ? `Cách đếm ${catalog.items.length} mục registry`
@@ -544,7 +493,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
           </div>
 
           <div className="min-w-0 space-y-2.5 lg:col-span-5">
-            <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2">
+            <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2">
               <code className="min-w-0 truncate font-mono text-xs text-foreground">
                 npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/button.json
               </code>
@@ -554,20 +503,20 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                 ariaLabel={vi ? "Sao chép lệnh cài mẫu" : "Copy sample install command"}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <a
-                href="/mcp"
-                onClick={(e) => navLink(e, "/mcp")}
-                className="font-medium text-foreground hover:underline underline-offset-4"
-              >
-                {vi ? "Cấu hình CLI & MCP →" : "CLI & MCP setup →"}
-              </a>
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               <a
                 href="/explore"
                 onClick={(e) => navLink(e, "/explore")}
+                className="font-medium text-foreground hover:underline underline-offset-4"
+              >
+                {vi ? "Xem thành phần →" : "Browse components →"}
+              </a>
+              <a
+                href="/mcp"
+                onClick={(e) => navLink(e, "/mcp")}
                 className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
               >
-                {vi ? "Tra cứu toàn bộ registry →" : "Browse full registry →"}
+                {vi ? "Cấu hình CLI & MCP →" : "CLI & MCP setup →"}
               </a>
             </div>
           </div>

@@ -38,8 +38,8 @@ export function Topbar({
 
   const navItems = React.useMemo<Array<{ id: RoutePage; href: string; vi: string; en: string }>>(
     () => [
-      { id: "home", href: "/", vi: "Bàn chọn", en: "Design Table" },
-      { id: "explore", href: "/explore", vi: "Khám phá", en: "Explore" },
+      { id: "home", href: "/", vi: "Mẫu giao diện", en: "Gallery" },
+      { id: "explore", href: "/explore", vi: "Xem thành phần", en: "Components" },
       { id: "themes", href: "/themes", vi: `${formattedThemes} chủ đề`, en: `${formattedThemes} Themes` },
       { id: "compare", href: "/compare", vi: "So sánh", en: "Compare" },
       { id: "mcp", href: "/mcp", vi: "CLI & MCP", en: "CLI & MCP" },

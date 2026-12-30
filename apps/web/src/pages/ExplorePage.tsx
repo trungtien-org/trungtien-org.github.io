@@ -169,7 +169,7 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-end">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]">
-            {vi ? "Khám phá registry" : "Explore the registry"}
+            {vi ? "Xem thành phần" : "Browse components"}
           </h1>
           <details className="mt-1.5 text-xs text-muted-foreground">
             <summary className="w-fit font-medium hover:text-foreground">
@@ -281,7 +281,7 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                         </Stage>
                       )}
 
-                      <div className="mt-3 flex items-start justify-between gap-2">
+                      <div className="mt-2.5 flex items-start justify-between gap-2 px-0.5">
                         <div className="min-w-0">
                           <h2 className="text-[15px] font-semibold text-foreground">
                             <a
@@ -293,8 +293,8 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                               {item.title} ↗
                             </a>
                           </h2>
-                          <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground" lang="en">
-                            {item.description}
+                          <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                            {item.id}
                           </p>
                         </div>
                         <span className="shrink-0 text-right text-xs text-muted-foreground">
@@ -305,8 +305,8 @@ export function ExplorePage({ catalog, locale, search, onFilter }: ExplorePagePr
                                 ? "Ảnh tài liệu"
                                 : "Screenshot"
                               : vi
-                                ? "Minh họa"
-                                : "Illustration"}
+                                ? "Minh họa Motifa"
+                                : "Motifa sample"}
                           </span>
                         </span>
                       </div>

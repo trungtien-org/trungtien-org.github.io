@@ -261,8 +261,8 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
           return (
             <article
               key={lib.slug}
-              className={`flex flex-col rounded-2xl border bg-card p-3.5 sm:p-4 ${
-                isPinned ? "border-(--motifa-accent)" : "border-border"
+              className={`flex flex-col rounded-2xl p-1 ${
+                isPinned ? "bg-card p-2.5 ring-1 ring-(--motifa-accent)" : ""
               } ${span}`}
             >
               {photos && item ? (
@@ -293,8 +293,8 @@ export function Comparison({ catalog, vi }: { catalog: CatalogData; vi: boolean 
                     <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
                   </a>
                   {WORLD_CRAFT_META[lib.slug] && (
-                    <p className="truncate text-xs text-muted-foreground">
-                      {vi ? WORLD_CRAFT_META[lib.slug].materialVi : WORLD_CRAFT_META[lib.slug].materialEn}
+                    <p className="text-xs text-muted-foreground">
+                      {vi ? WORLD_CRAFT_META[lib.slug].fitVi : WORLD_CRAFT_META[lib.slug].fitEn}
                     </p>
                   )}
                 </div>

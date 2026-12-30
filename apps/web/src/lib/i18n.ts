@@ -18,16 +18,16 @@ export function getPageTitle(
   switch (page) {
     case "explore":
       return vi
-        ? `Khám phá ${items} mục registry — Motifa`
-        : `Explore ${items} registry items — Motifa`;
+        ? `Xem ${items} thành phần UI — Motifa`
+        : `Browse ${items} UI components — Motifa`;
     case "themes":
       return vi
-        ? `${themes} chủ đề màu & chất liệu — Motifa`
+        ? `${themes} chủ đề chất liệu & bảng màu — Motifa`
         : `${themes} Material & Color Themes — Motifa`;
     case "compare":
       return vi
-        ? `So sánh ${libs} hệ thiết kế UI — Motifa`
-        : `Compare ${libs} UI Design Systems — Motifa`;
+        ? `So sánh ${libs} phong cách UI — Motifa`
+        : `Compare ${libs} UI styles — Motifa`;
     case "mcp":
       return vi
         ? `CLI, máy chủ MCP & ${skills} AI Skills — Motifa`
@@ -36,8 +36,8 @@ export function getPageTitle(
       return vi ? "Không tìm thấy trang — Motifa" : "Page Not Found — Motifa";
     default:
       return vi
-        ? `Motifa — Bàn chọn ${libs} hệ thiết kế UI cho React`
-        : `Motifa — Design selection table for ${libs} React UI systems`;
+        ? `Motifa — Chọn phong cách cho giao diện React`
+        : `Motifa — Choose a style for React UI`;
   }
 }
 

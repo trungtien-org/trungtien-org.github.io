@@ -11,7 +11,7 @@ if (out) await mkdir(out, { recursive: true });
 
 const routes = {
   "/": /React/i,
-  "/explore": /registry/i,
+  "/explore": /thành phần|components/i,
   "/compare": /so sánh|compare/i,
   "/themes": /35/,
   "/mcp": /MCP/,
@@ -122,6 +122,11 @@ try {
           await page.getByRole("button", { name: /Bỏ ghim|Clear/ }).click();
           await page.locator('[aria-label*="tác vụ"], [aria-label*="task"]').locator("button").nth(0).click();
         } else {
+          // Mobile: first preview card must appear well above y=300 on 390px
+          if (cfg.width === 390) {
+            const cardBox = await page.locator('article[data-world]:visible').first().boundingBox();
+            assert.ok(cardBox && cardBox.y < 300, `Expected mobile first card y < 300, got ${cardBox?.y}`);
+          }
           // Mobile: explicit switcher works cleanly (no auto-carousel)
           await page.getByRole("button", { name: "Dial", exact: true }).click();
           assert.equal(await page.locator('article[data-world="dial-ui"]:visible').count(), 1);
@@ -220,7 +225,7 @@ try {
 
     // Navigation, history Back/Forward, and Ctrl+K command palette
     await page.goto(origin);
-    await page.locator('main a[href="/explore"]').first().click();
+    await page.locator('main a[href="/explore"]:visible').first().click();
     await page.locator("main input[type=search]").first().fill("Button");
     await page.locator("main select").first().selectOption("dial-ui");
     await page.goBack();

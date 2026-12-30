@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { getThemeActionAccent, getThemeSwatches } from "../lib/theme-swatches";
 import type { ThemeEntry } from "../types/catalog";
 
@@ -8,37 +8,11 @@ export const WORKBENCH_TASKS: Array<{
   id: WorkbenchTask;
   vi: string;
   en: string;
-  hintVi: string;
-  hintEn: string;
 }> = [
-  {
-    id: "actions",
-    vi: "Lệnh & Trạng thái",
-    en: "Actions & Status",
-    hintVi: "Thử nút bấm, núm xoay, thanh trạng thái và đặt lại (state cục bộ).",
-    hintEn: "Test primary actions, rotary dial, live readouts, and reset (local state).",
-  },
-  {
-    id: "form",
-    vi: "Biểu mẫu & Chọn",
-    en: "Form & Input",
-    hintVi: "Nhập dữ liệu mẫu, thử bỏ trống để xem báo lỗi, sửa, lưu và đặt lại.",
-    hintEn: "Type sample data, test validation errors, fix, confirm, and reset.",
-  },
-  {
-    id: "data",
-    vi: "Dữ liệu & Lịch",
-    en: "Data & Index",
-    hintVi: "Lọc, chọn dòng, đổi chế độ hiển thị số liệu và xem kết quả đổi trực tiếp.",
-    hintEn: "Filter, select rows, switch readout modes, and see live output changes.",
-  },
-  {
-    id: "confirm",
-    vi: "Hộp thoại & Cảnh báo",
-    en: "Dialog & Feedback",
-    hintVi: "Thử xác nhận, hủy bỏ và khôi phục trạng thái mẫu.",
-    hintEn: "Test confirm, cancel, and reset local feedback states.",
-  },
+  { id: "actions", vi: "Điều khiển", en: "Controls" },
+  { id: "form", vi: "Biểu mẫu", en: "Forms" },
+  { id: "data", vi: "Dữ liệu", en: "Data" },
+  { id: "confirm", vi: "Xác nhận", en: "Confirm" },
 ];
 
 const DARK_MATERIAL_THEMES = new Set([
@@ -54,52 +28,15 @@ export function isDarkMaterialTheme(themeId: string): boolean {
   return DARK_MATERIAL_THEMES.has(themeId);
 }
 
-export const WORLD_CRAFT_META: Record<
-  string,
-  { materialVi: string; materialEn: string; fitVi: string; fitEn: string }
-> = {
-  "nibble-ui": {
-    materialVi: "Pixel · 5 kỷ nguyên",
-    materialEn: "Pixel · 5 eras",
-    fitVi: "Game, công cụ tương tác, bảng điểm",
-    fitEn: "Games, playful tools, scoreboards",
-  },
-  "dial-ui": {
-    materialVi: "Phần cứng · Rams & Field",
-    materialEn: "Hardware · Rams & Field",
-    fitVi: "Âm thanh, AI console, đo lường IoT",
-    fitEn: "Audio, AI consoles, IoT telemetry",
-  },
-  "folio-ui": {
-    materialVi: "Giấy in · Risograph",
-    materialEn: "Print · Risograph & Ink",
-    fitVi: "Tạp chí, bài đọc dài, xuất bản",
-    fitEn: "Magazines, essays, publishing",
-  },
-  "inkwell-ui": {
-    materialVi: "Mực tay · Tranh Đông Hồ",
-    materialEn: "Hand Ink · Đông Hồ",
-    fitVi: "Giáo dục, sổ tay, kể chuyện di sản",
-    fitEn: "EdTech, field notes, storytelling",
-  },
-  "prism-ui": {
-    materialVi: "Quang học · Kính & Gốm",
-    materialEn: "Optical · Glass & Ceramic",
-    fitVi: "Sản phẩm SaaS, studio ảnh & sáng tạo",
-    fitEn: "Flagship SaaS, photo & studio apps",
-  },
-  "forma-ui": {
-    materialVi: "Lưới Thụy Sĩ · Bauhaus",
-    materialEn: "Swiss Grid · Bauhaus",
-    fitVi: "Vận hành mật độ cao, triển lãm, TUI",
-    fitEn: "Dense ops, posters, keyboard TUI",
-  },
-  "gov-ui": {
-    materialVi: "Hành chính · Đại học",
-    materialEn: "Civic · University",
-    fitVi: "Dịch vụ công, học vụ, quy trình rõ ràng",
-    fitEn: "Public services, campus portals",
-  },
+/** Concise labels engineered never to clip or truncate with ellipsis. */
+export const WORLD_CRAFT_META: Record<string, { fitVi: string; fitEn: string }> = {
+  "nibble-ui": { fitVi: "Game & pixel", fitEn: "Games & pixel" },
+  "dial-ui": { fitVi: "Âm thanh & phần cứng", fitEn: "Audio & hardware" },
+  "folio-ui": { fitVi: "Tạp chí & in ấn", fitEn: "Editorial & print" },
+  "inkwell-ui": { fitVi: "Ký họa & Đông Hồ", fitEn: "Sketch & Đông Hồ" },
+  "prism-ui": { fitVi: "Kính & vật liệu", fitEn: "Optical materials" },
+  "forma-ui": { fitVi: "Lưới Thụy Sĩ & TUI", fitEn: "Swiss grid & TUI" },
+  "gov-ui": { fitVi: "Dịch vụ công & đại học", fitEn: "Civic & campus" },
 };
 
 function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
@@ -108,7 +45,7 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   const [difficulty, setDifficulty] = useState(1);
   const [heroName, setHeroName] = useState("Minh");
   const [formErr, setFormErr] = useState("");
-  const [savedProfile, setSavedProfile] = useState<string | null>(null);
+  const [savedProfile, setSavedProfile] = useState<{ name: string; mode: string } | null>(null);
   const [flasks, setFlasks] = useState(4);
   const [selectedItem, setSelectedItem] = useState(0);
   const [confirmState, setConfirmState] = useState<"idle" | "confirmed" | "cancelled">("idle");
@@ -123,7 +60,7 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         return;
       }
       setFormErr("");
-      setSavedProfile(`${trimmed} · ${modes[difficulty]}`);
+      setSavedProfile({ name: trimmed, mode: modes[difficulty] });
     };
     const handleReset = () => {
       setHeroName("Minh");
@@ -135,7 +72,9 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
       <div className="paper flex h-full flex-col justify-between gap-2.5">
         <div className="flex items-center justify-between border-b-2 border-current pb-1.5 text-xs font-semibold">
           <span>{vi ? "HỒ SƠ MẪU" : "SAMPLE PROFILE"}</span>
-          <span className="mono-num">LV.08</span>
+          <span className="mono-num" data-saved-hero={savedProfile ? `${savedProfile.name} · ${savedProfile.mode}` : ""}>
+            {savedProfile ? `${savedProfile.name} · ${savedProfile.mode}` : "LV.08"}
+          </span>
         </div>
         <div className="grid gap-2">
           <label className="grid gap-1 text-xs font-semibold">
@@ -182,8 +121,8 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
           <output className="text-xs opacity-85">
             {savedProfile
               ? vi
-                ? `Đã lưu mẫu: ${savedProfile}`
-                : `Saved locally: ${savedProfile}`
+                ? `Đã lưu: ${savedProfile.name} · ${savedProfile.mode}`
+                : `Saved: ${savedProfile.name} · ${savedProfile.mode}`
               : modes[difficulty]}
           </output>
           <div className="flex items-center gap-1.5">
@@ -234,7 +173,7 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
               }}
             >
               <span className="font-semibold">{it.name}</span>
-              <span className="mono-num opacity-85">
+              <span className="mono-num opacity-85" data-item-qty={it.qty}>
                 {it.stat} · ×{it.qty}
               </span>
             </button>
@@ -268,16 +207,18 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-confirm-state={confirmState}>
         <div className="flex items-center justify-between border-b-2 border-current pb-1.5 text-xs font-semibold">
           <span>{vi ? "XÁC NHẬN LƯU MÀN" : "CHECKPOINT"}</span>
-          <span className="mono-num">SLOT 02</span>
+          <span className="mono-num">
+            {confirmState === "confirmed" ? "SAVED" : confirmState === "cancelled" ? "KEPT" : "SLOT 02"}
+          </span>
         </div>
         <output className="block text-xs leading-relaxed">
           {confirmState === "confirmed"
             ? vi
-              ? "Đã ghi đè tiến trình mẫu tại Thành Cổ (cục bộ)."
-              : "Local sample progress overwritten at Old Citadel."
+              ? "Đã ghi đè tiến trình mẫu tại Thành Cổ."
+              : "Sample progress overwritten at Old Citadel."
             : confirmState === "cancelled"
               ? vi
                 ? "Đã hủy thao tác — bản lưu cũ tại Thành Cổ giữ nguyên."
@@ -310,6 +251,7 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
     );
   }
 
+  const filledBlocks = Math.round(hp / 10);
   return (
     <div className="paper flex h-full flex-col justify-between gap-3">
       <div className="flex items-center justify-between gap-2 border-b-2 border-current pb-2">
@@ -326,15 +268,19 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
       </div>
       <div className="space-y-2">
         <div className="grid grid-cols-10 gap-0.5 border-2 border-current p-0.5" aria-label={`HP ${hp}%`}>
-          {Array.from({ length: 10 }, (_, idx) => (
-            <span
-              key={idx}
-              className="h-3"
-              style={{
-                background: idx < Math.round(hp / 10) ? "var(--paint)" : "var(--rule)",
-              }}
-            />
-          ))}
+          {Array.from({ length: 10 }, (_, idx) => {
+            const filled = idx < filledBlocks;
+            return (
+              <span
+                key={idx}
+                data-hp-block={filled ? "filled" : "empty"}
+                className="h-3"
+                style={{
+                  background: filled ? "var(--paint)" : "var(--rule)",
+                }}
+              />
+            );
+          })}
         </div>
         <div className="flex items-center justify-between text-xs opacity-80">
           <span>{vi ? "Nhiệm vụ: Cổng Phía Bắc" : "Quest: North Gate"}</span>
@@ -342,30 +288,40 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         </div>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            setHp((v) => Math.max(20, v - 16));
-            setMp((m) => Math.min(60, m + 6));
-          }}
-          className="border-2 border-current px-2.5 py-1.5 text-xs font-semibold"
-        >
-          {vi ? "Đỡ đòn" : "Guard"}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setHp((v) => Math.max(20, v - 16));
+              setMp((m) => Math.min(60, m + 6));
+            }}
+            className="border-2 border-current px-2.5 py-1.5 text-xs font-semibold"
+          >
+            {vi ? "Đỡ đòn" : "Guard"}
+          </button>
+          {(hp !== 72 || mp !== 48) && (
+            <button
+              type="button"
+              onClick={() => {
+                setHp(72);
+                setMp(48);
+              }}
+              className="border-2 border-current px-2 py-1.5 text-xs font-semibold"
+            >
+              {vi ? "Đặt lại" : "Reset"}
+            </button>
+          )}
+        </div>
         <button
           type="button"
           className="action"
+          disabled={hp >= 100}
           onClick={() => {
-            if (hp >= 100) {
-              setHp(72);
-              setMp(48);
-            } else {
-              setHp((v) => Math.min(100, v + 14));
-              setMp((m) => Math.max(0, m - 8));
-            }
+            setHp((v) => Math.min(100, v + 14));
+            setMp((m) => Math.max(0, m - 8));
           }}
         >
-          {hp >= 100 ? (vi ? "Đầy máu · Reset" : "Full · Reset") : vi ? "Hồi +14 HP" : "Heal +14"}
+          {vi ? "Hồi +14 HP" : "Heal +14"}
         </button>
       </div>
     </div>
@@ -374,13 +330,23 @@ function NibbleWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
 function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   const [step, setStep] = useState(2);
-  const [muted, setMuted] = useState(false);
+  const [running, setRunning] = useState(false);
+  const [beat, setBeat] = useState(0);
   const [bus, setBus] = useState("CH-01");
   const [filterType, setFilterType] = useState<"lp" | "hp">("lp");
   const [busErr, setBusErr] = useState("");
   const [synced, setSynced] = useState<string | null>(null);
   const [eqMode, setEqMode] = useState<"flat" | "lowcut" | "boost">("flat");
   const [calState, setCalState] = useState<"idle" | "done" | "cancelled">("idle");
+
+  // Silent visual pulse clock — strictly starts only after user click, stops cleanly on stop/unmount.
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = window.setInterval(() => {
+      setBeat((b) => (b + 1) % 4);
+    }, 450);
+    return () => window.clearInterval(id);
+  }, [running]);
 
   const gains = ["-12 dB", "-6 dB", "0 dB", "+3 dB", "+6 dB"];
   const angle = -120 + step * 60;
@@ -415,7 +381,7 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
       <div className="paper flex h-full flex-col justify-between gap-2.5">
         <div className="flex items-center justify-between text-[11px] tracking-[0.08em] uppercase opacity-75">
           <span>MOD · INPUT ROUTING</span>
-          <span className="font-mono">48 kHz</span>
+          <span className="font-mono normal-case">{filterType === "lp" ? "LP 24 dB" : "HP 12 dB"}</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <label className="grid gap-1 text-xs">
@@ -497,6 +463,7 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
           {active.bars.map((h, i) => (
             <div
               key={i}
+              data-bar-height={h}
               className="flex-1 rounded-t-xs"
               style={{
                 height: `${h}%`,
@@ -528,7 +495,7 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-cal-state={calState}>
         <div className="flex items-center gap-2 text-xs font-semibold">
           <span
             className="size-2.5 rounded-full"
@@ -539,11 +506,11 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         <output className="block text-xs leading-relaxed opacity-85">
           {calState === "done"
             ? vi
-              ? "Đã chuẩn hóa 0 dB cho 4 kênh mẫu (cục bộ)."
-              : "Zeroed 4 sample analog channels to 0 dB locally."
+              ? "Đã đưa 4 kênh mẫu về 0 dB."
+              : "Zeroed 4 sample channels to 0 dB."
             : calState === "cancelled"
               ? vi
-                ? "Đã hủy hiệu chỉnh — giữ nguyên mức gain cũ."
+                ? "Đã hủy — giữ nguyên mức gain cũ."
                 : "Cancelled — previous gain settings kept."
               : vi
                 ? "Đưa toàn bộ núm gain mẫu về 0 dB và xóa đường gửi?"
@@ -575,15 +542,21 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   return (
     <div className="paper flex h-full flex-col justify-between gap-3">
-      <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.06em] uppercase opacity-75">
+      <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.06em] uppercase opacity-80">
         <span className="inline-flex items-center gap-1.5">
           <span
             className="size-2 rounded-full"
-            style={{ background: muted ? "var(--rule)" : "var(--paint)" }}
+            style={{ background: running ? "var(--paint)" : "var(--rule)" }}
           />
-          {muted ? (vi ? "NGẮT TIẾNG" : "MUTED") : "MONITOR · DEMO"}
+          {running
+            ? vi
+              ? `NHỊP ${beat + 1}/4 · IM LẶNG`
+              : `PULSE ${beat + 1}/4 · SILENT`
+            : vi
+              ? "ĐANG DỪNG · MÔ PHỎNG"
+              : "STOPPED · SIMULATED"}
         </span>
-        <output className="font-mono normal-case">{muted ? "-∞ dB" : gains[step]}</output>
+        <output className="font-mono normal-case">{gains[step]}</output>
       </div>
       <div className="flex items-center justify-between gap-4">
         <button
@@ -604,43 +577,72 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         >
           <svg viewBox="0 0 64 64" className="size-16" aria-hidden="true">
             <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="3 5" />
-            <g transform={`rotate(${angle} 32 32)`}>
+            <g data-knob-angle={angle} transform={`rotate(${angle} 32 32)`}>
               <line x1="32" y1="32" x2="32" y2="11" stroke="var(--paint)" strokeWidth="3" strokeLinecap="round" />
             </g>
             <circle cx="32" cy="32" r="3" fill="currentColor" />
           </svg>
         </button>
         <div className="min-w-0 flex-1 space-y-2">
-          <div className="grid grid-cols-8 gap-1" aria-hidden="true">
-            {Array.from({ length: 8 }, (_, idx) => (
-              <span
-                key={idx}
-                className="h-4 rounded-[2px]"
-                style={{
-                  background:
-                    !muted && idx <= step + 2
-                      ? idx >= 6
-                        ? "var(--paint)"
-                        : "color-mix(in oklch, var(--print) 75%, transparent)"
-                      : "var(--rule)",
-                }}
-              />
-            ))}
+          {/* 4-step local visual pulse strip + gain level bar */}
+          <div className="grid grid-cols-4 gap-1.5" aria-label={vi ? "4 bước nhịp mô phỏng" : "4-step pulse"}>
+            {[0, 1, 2, 3].map((idx) => {
+              const active = running && idx === beat;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setBeat(idx)}
+                  data-pulse-step={idx + 1}
+                  data-active={active ? "true" : "false"}
+                  aria-label={`${vi ? "Bước" : "Step"} ${idx + 1}`}
+                  className="h-4 rounded-[3px] border border-current/25"
+                  style={{
+                    background: active
+                      ? "var(--paint)"
+                      : idx === beat
+                        ? "color-mix(in oklch, var(--print) 45%, transparent)"
+                        : "var(--rule)",
+                  }}
+                />
+              );
+            })}
           </div>
           <p className="font-mono text-[11px] opacity-75">
-            {vi ? "Nhấn hoặc ↑↓ để chỉnh gain" : "Click or ↑↓ keys to turn"}
+            {vi ? "Nhấn hoặc ↑↓ chỉnh gain · nhịp không âm thanh" : "Click or ↑↓ gain · silent pulse"}
           </p>
         </div>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs opacity-75">CH 01 · 48kHz</span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setBeat((b) => (b + 1) % 4)}
+            className="rounded-full border border-current/35 px-2.5 py-1 font-mono text-[11px]"
+          >
+            {vi ? "Bước +1" : "Step +1"}
+          </button>
+          {(step !== 2 || beat !== 0 || running) && (
+            <button
+              type="button"
+              onClick={() => {
+                setRunning(false);
+                setStep(2);
+                setBeat(0);
+              }}
+              className="rounded-full border border-current/35 px-2.5 py-1 font-mono text-[11px]"
+            >
+              {vi ? "Đặt lại" : "Reset"}
+            </button>
+          )}
+        </div>
         <button
           type="button"
           className="action"
-          aria-pressed={muted}
-          onClick={() => setMuted(!muted)}
+          aria-pressed={running}
+          onClick={() => setRunning((r) => !r)}
         >
-          {muted ? (vi ? "Bật tín hiệu" : "Unmute") : vi ? "Ngắt tiếng" : "Mute"}
+          {running ? (vi ? "Dừng nhịp" : "Stop pulse") : vi ? "Chạy nhịp" : "Run pulse"}
         </button>
       </div>
     </div>
@@ -649,6 +651,7 @@ function DialWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
 function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   const [saved, setSaved] = useState(false);
+  const [largeType, setLargeType] = useState(false);
   const [paper, setPaper] = useState<"riso" | "news">("riso");
   const [note, setNote] = useState(vi ? "Chuyên đề giấy dó" : "Uncoated monograph");
   const [noteErr, setNoteErr] = useState("");
@@ -667,10 +670,10 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
       setQueued(`${note.trim()} · ${paper === "riso" ? "170 gsm" : "90 gsm"}`);
     };
     return (
-      <div className="paper flex h-full flex-col justify-between gap-2.5">
+      <div className="paper flex h-full flex-col justify-between gap-2.5" data-paper={paper}>
         <div className="folio-sans flex items-center justify-between border-b border-current/25 pb-1.5 text-[11px] tracking-[0.1em] uppercase opacity-75">
           <span>{vi ? "IN THỬ MẪU" : "SAMPLE PROOF"}</span>
-          <span>No. 14</span>
+          <span>{paper === "riso" ? "170 GSM" : "90 GSM"}</span>
         </div>
         <div className="grid gap-2">
           <label className="folio-sans grid gap-1 text-xs">
@@ -719,11 +722,11 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
           </div>
         </div>
         <div className="folio-sans flex flex-wrap items-center justify-between gap-2">
-          <output className="text-xs opacity-80">
-            {queued ? `${vi ? "Bản mẫu" : "Queued"}: ${queued}` : paper === "riso" ? "170 gsm" : "90 gsm"}
+          <output className="text-xs opacity-85">
+            {queued ? `${vi ? "Bản mẫu" : "Proof"}: ${queued}` : paper === "riso" ? "170 gsm" : "90 gsm"}
           </output>
           <div className="flex items-center gap-1.5">
-            {queued && (
+            {(queued || paper !== "riso") && (
               <button
                 type="button"
                 onClick={() => {
@@ -794,19 +797,19 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-press-state={pressState}>
         <p className="folio-sans text-[11px] tracking-[0.1em] uppercase opacity-75">
           {vi ? "BIÊN TẬP XUẤT BẢN" : "EDITORIAL APPROVAL"}
         </p>
         <output className="block text-[15px] leading-snug">
           {pressState === "locked"
             ? vi
-              ? "Bài viết đã khóa khuôn mẫu cho Số 14 (cục bộ)."
-              : "Article locked for Issue 14 local proof."
+              ? "Bài viết đã khóa khuôn mẫu cho Số 14."
+              : "Article locked for Issue 14 proof."
             : pressState === "cancelled"
               ? vi
-                ? "Đã trả về trạng thái biên tập — có thể sửa chú thích."
-                : "Returned to draft — footnotes remain editable."
+                ? "Đã trả về bản thảo — chú thích vẫn sửa được."
+                : "Returned to draft — footnotes stay editable."
               : vi
                 ? "Chốt bản thảo và khóa chú thích chân trang trước khi bình trang?"
                 : "Lock manuscript and footnotes before print imposition?"}
@@ -836,14 +839,25 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   }
 
   return (
-    <div className="paper flex h-full flex-col justify-between gap-3">
+    <div className="paper flex h-full flex-col justify-between gap-3" data-bookmarked={saved ? "true" : "false"}>
       <div className="folio-sans flex items-center justify-between border-b border-current/25 pb-1.5 text-[11px] tracking-[0.1em] uppercase opacity-75">
         <span>{vi ? "SỐ 14 · CHUYÊN ĐỀ IN" : "ISSUE 14 · MONOGRAPH"}</span>
-        <span>{vi ? "RISO · 2 MÀU" : "RISO · DUOTONE"}</span>
+        <button
+          type="button"
+          aria-pressed={largeType}
+          onClick={() => setLargeType((v) => !v)}
+          className="border border-current/40 px-1.5 py-0.5 text-[10px] font-semibold"
+        >
+          {largeType ? "A− 20px" : "A+ 17px"}
+        </button>
       </div>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[19px] leading-tight font-semibold">
+          <p
+            data-headline-size={largeType ? "20" : "17"}
+            style={{ fontSize: largeType ? "20px" : "17px" }}
+            className="leading-tight font-semibold"
+          >
             {vi ? "Chữ trên giấy không tráng phủ" : "Type on uncoated paper"}
           </p>
           <p className="folio-sans mt-1.5 text-xs opacity-75">
@@ -853,7 +867,7 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         <svg viewBox="0 0 44 44" className="size-11 shrink-0" aria-hidden="true">
           <circle cx="19" cy="22" r="13" fill="var(--paint)" fillOpacity="0.82" />
           <circle cx="27" cy="22" r="11" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
-          <rect x="20" y="15" width="9" height="14" fill="currentColor" fillOpacity="0.2" />
+          {saved && <path d="M31 4 H40 V20 L35.5 16 L31 20 Z" fill="var(--paint)" data-ribbon="true" />}
         </svg>
       </div>
       <div className="folio-sans flex items-center justify-between border-t border-current/20 pt-2.5">
@@ -866,7 +880,7 @@ function FolioWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
           aria-pressed={saved}
           onClick={() => setSaved(!saved)}
         >
-          {saved ? (vi ? "Đã lưu bài" : "Saved") : vi ? "Lưu bài đọc" : "Save essay"}
+          {saved ? (vi ? "Bỏ đánh dấu" : "Remove mark") : vi ? "Đánh dấu bài" : "Bookmark"}
         </button>
       </div>
     </div>
@@ -892,10 +906,16 @@ function InkwellWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
       setStamped(true);
     };
     return (
-      <div className="paper flex h-full flex-col justify-between gap-2.5">
+      <div className="paper flex h-full flex-col justify-between gap-2.5" data-seal={stamped ? "stamped" : "none"}>
         <div className="flex items-center justify-between text-xs font-semibold">
           <span>{vi ? "Tờ ký họa #07" : "Field sheet #07"}</span>
-          <span className="opacity-70">{vi ? "Giấy dó" : "Dó paper"}</span>
+          {stamped ? (
+            <span className="rounded px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: "var(--paint)", color: "var(--sheet)" }}>
+              {vi ? "TRIỆN MỘC" : "SEALED"}
+            </span>
+          ) : (
+            <span className="opacity-70">{vi ? "Giấy dó" : "Dó paper"}</span>
+          )}
         </div>
         <label className="grid gap-1 text-xs">
           <span className="opacity-75">{vi ? "Tiêu đề ghi chú" : "Sketch note"}</span>
@@ -999,7 +1019,7 @@ function InkwellWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-archive-state={archiveState}>
         <span className="text-xs font-semibold">{vi ? "Lưu bản khắc gỗ (mẫu)" : "Archive woodblock (demo)"}</span>
         <output className="block text-xs leading-relaxed opacity-85">
           {archiveState === "archived"
@@ -1054,13 +1074,14 @@ function InkwellWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
             d="M23 38 C23 27 20 20 14 14 M23 38 C23 25 27 18 33 13"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth={checks[0] ? "1.9" : "1.1"}
             strokeLinecap="round"
           />
           <path
+            data-lotus-fill={checks[1] ? "0.95" : "0.35"}
             d="M23 24 C17 19 17 11 23 7 C29 11 29 19 23 24 Z"
             fill="var(--paint)"
-            fillOpacity={checks[1] ? "0.95" : "0.45"}
+            fillOpacity={checks[1] ? "0.95" : "0.35"}
             stroke="currentColor"
             strokeWidth="1.2"
           />
@@ -1120,6 +1141,8 @@ function PrismWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   if (task === "form") {
     return (
       <div
+        data-finish={finish}
+        data-light={light}
         className="paper flex h-full flex-col justify-between gap-2.5"
         style={{
           background: `color-mix(in oklch, var(--sheet) ${surfaceOpacity}, transparent)`,
@@ -1195,7 +1218,7 @@ function PrismWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "data") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-2">
+      <div className="paper flex h-full flex-col justify-between gap-2" data-finish={finish}>
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold">{vi ? "Thông số vật liệu" : "Material inspector"}</span>
           <div className="flex gap-1">
@@ -1236,13 +1259,13 @@ function PrismWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-reduced-state={reducedState}>
         <span className="text-xs font-semibold">{vi ? "Giảm độ trong suốt" : "Reduce transparency"}</span>
         <output className="block text-xs leading-relaxed opacity-85">
           {reducedState === "opaque"
             ? vi
-              ? "Đã chuyển sang bề mặt gốm đục cho phần văn bản (mẫu cục bộ)."
-              : "Switched body surfaces to opaque ceramic locally."
+              ? "Đã chuyển sang bề mặt gốm đục cho phần văn bản."
+              : "Switched body surfaces to opaque ceramic."
             : reducedState === "cancelled"
               ? vi
                 ? "Giữ nguyên kính quang học với độ mờ 16px."
@@ -1279,14 +1302,14 @@ function PrismWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
     <div className="relative flex h-full flex-col justify-between gap-3">
       <svg
         viewBox="0 0 240 120"
-        className="pointer-events-none absolute -top-2 -right-2 h-28 w-44 opacity-25"
+        className="pointer-events-none absolute -top-2 -right-2 h-28 w-44 opacity-30"
         aria-hidden="true"
       >
         <polygon points="150,8 228,110 72,110" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        <polygon points="150,24 206,102 94,102" fill="var(--paint)" fillOpacity={finish === "ceramic" ? "0.08" : "0.24"} />
-        <line x1="18" y1="62" x2="150" y2="62" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        <polygon points="150,24 206,102 94,102" fill="var(--paint)" fillOpacity={finish === "ceramic" ? "0.1" : finish === "anodized" ? "0.2" : "0.3"} />
       </svg>
       <div
+        data-finish={finish}
         className="paper relative z-10 flex h-full flex-col justify-between gap-3"
         style={{
           background: `color-mix(in oklch, var(--sheet) ${surfaceOpacity}, transparent)`,
@@ -1329,8 +1352,14 @@ function PrismWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
                   ? "Nhôm phay xước mảnh"
                   : "Fine brushed alloy"}
           </span>
-          <button type="button" className="action" aria-pressed={applied} onClick={() => setApplied(!applied)}>
-            {applied ? (vi ? "Đã chọn" : "Active") : vi ? "Áp dụng" : "Apply"}
+          <button
+            type="button"
+            className="action"
+            onClick={() => {
+              setFinish(finish === "glass" ? "ceramic" : finish === "ceramic" ? "anodized" : "glass");
+            }}
+          >
+            {vi ? "Đổi lớp" : "Cycle"}
           </button>
         </div>
       </div>
@@ -1343,27 +1372,33 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   const [density, setDensity] = useState<"swiss" | "tui">("swiss");
   const [headline, setHeadline] = useState(vi ? "Lưới chữ chính xác" : "Typographic precision");
   const [headErr, setHeadErr] = useState("");
-  const [published, setPublished] = useState(false);
   const [filterState, setFilterState] = useState<"all" | "boarding">("all");
   const [lockState, setLockState] = useState<"idle" | "locked" | "cancelled">("idle");
 
   if (task === "form") {
-    const handleApply = () => {
-      if (!headline.trim()) {
-        setHeadErr(vi ? "Nhập tiêu đề áp phích." : "Enter poster headline.");
-        setPublished(false);
-        return;
-      }
-      setHeadErr("");
-      setPublished(true);
-    };
+    const isModified =
+      cols !== 12 ||
+      density !== "swiss" ||
+      headline !== (vi ? "Lưới chữ chính xác" : "Typographic precision");
     return (
-      <div className="paper flex h-full flex-col justify-between gap-2.5 overflow-hidden p-0">
+      <div
+        data-cols={cols}
+        data-mode={density}
+        className="paper flex h-full flex-col justify-between gap-2 overflow-hidden p-0"
+      >
         <div className="grid grid-cols-[1fr_auto] border-b border-current">
-          <span className="px-3 py-1.5 font-mono text-xs font-semibold">GRID SPEC · 01</span>
-          <output className="border-l border-current px-3 py-1.5 font-mono text-xs">
+          <span className="truncate px-3 py-1.5 font-mono text-xs font-semibold" data-live-poster-title>
+            {headline.trim() || "—"}
+          </span>
+          <output className="border-l border-current px-2.5 py-1.5 font-mono text-xs">
             {cols} COL · {density.toUpperCase()}
           </output>
+        </div>
+        {/* Live visual column guide bar reflecting chosen column count */}
+        <div className="grid gap-0.5 px-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-hidden="true">
+          {Array.from({ length: cols }, (_, i) => (
+            <span key={i} data-grid-col className="h-1.5" style={{ background: i % 4 === 0 ? "var(--paint)" : "var(--rule)" }} />
+          ))}
         </div>
         <div className="grid gap-2 px-3">
           <label className="grid gap-1 text-xs">
@@ -1374,8 +1409,7 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
               aria-invalid={Boolean(headErr)}
               onChange={(e) => {
                 setHeadline(e.target.value);
-                setHeadErr("");
-                setPublished(false);
+                setHeadErr(e.target.value.trim() ? "" : vi ? "Tiêu đề không được trống." : "Headline required.");
               }}
               className="border border-current bg-transparent px-2 py-1 text-xs font-semibold"
             />
@@ -1385,14 +1419,13 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
               {headErr}
             </p>
           )}
-          <div className="grid grid-cols-2 gap-2">
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-current px-3 py-1.5">
+          <div className="flex items-center gap-1.5">
             <select
               aria-label={vi ? "Số cột" : "Columns"}
               value={cols}
-              onChange={(e) => {
-                setCols(Number(e.target.value));
-                setPublished(false);
-              }}
+              onChange={(e) => setCols(Number(e.target.value))}
               className="border border-current bg-transparent px-2 py-1 font-mono text-xs"
             >
               <option value={8}>08 COL</option>
@@ -1401,37 +1434,26 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
             </select>
             <button
               type="button"
-              onClick={() => {
-                setDensity(density === "swiss" ? "tui" : "swiss");
-                setPublished(false);
-              }}
+              onClick={() => setDensity(density === "swiss" ? "tui" : "swiss")}
               className="border border-current px-2 py-1 font-mono text-xs uppercase"
             >
               {density}
             </button>
           </div>
-        </div>
-        <div className="flex items-center justify-between border-t border-current px-3 py-1.5">
-          <span className="truncate font-mono text-xs">{published ? `LIVE · ${headline.slice(0, 16)}` : "DRAFT"}</span>
-          <div className="flex items-center gap-1.5">
-            {published && (
-              <button
-                type="button"
-                onClick={() => {
-                  setHeadline(vi ? "Lưới chữ chính xác" : "Typographic precision");
-                  setCols(12);
-                  setDensity("swiss");
-                  setPublished(false);
-                }}
-                className="border border-current px-2 py-1 font-mono text-[11px]"
-              >
-                RESET
-              </button>
-            )}
-            <button type="button" className="action !min-h-8 !py-1" onClick={handleApply}>
-              {published ? (vi ? "Đã áp" : "Set") : vi ? "Áp lưới" : "Set grid"}
+          {isModified && (
+            <button
+              type="button"
+              onClick={() => {
+                setHeadline(vi ? "Lưới chữ chính xác" : "Typographic precision");
+                setCols(12);
+                setDensity("swiss");
+                setHeadErr("");
+              }}
+              className="action !min-h-7 !px-2.5 !py-0.5 font-mono text-[11px]"
+            >
+              RESET
             </button>
-          </div>
+          )}
         </div>
       </div>
     );
@@ -1458,7 +1480,7 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         </div>
         <div className="divide-y divide-current/30 font-mono text-xs">
           {rows.map((r) => (
-            <div key={r.id} className="grid grid-cols-[28px_1fr_auto] items-center px-3 py-2">
+            <div key={r.id} data-schedule-row className="grid grid-cols-[28px_1fr_auto] items-center px-3 py-2">
               <span className="opacity-65">{r.id}</span>
               <span className="font-semibold">{r.city}</span>
               <span
@@ -1479,7 +1501,7 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3">
+      <div className="paper flex h-full flex-col justify-between gap-3" data-lock-state={lockState}>
         <div className="flex items-center gap-2 border-b border-current pb-1.5 font-mono text-xs font-semibold">
           <span className="inline-block size-2.5" style={{ background: "var(--paint)" }} />
           <span>{vi ? "KHÓA BỐ CỤC TRIỂN LÃM" : "LOCK POSTER GRID"}</span>
@@ -1487,8 +1509,8 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
         <output className="block text-xs leading-relaxed">
           {lockState === "locked"
             ? vi
-              ? `Đã khóa lưới ${cols} cột (mẫu cục bộ).`
-              : `Locked ${cols}-column exhibition grid locally.`
+              ? `Đã khóa lưới ${cols} cột.`
+              : `Locked ${cols}-column exhibition grid.`
             : lockState === "cancelled"
               ? vi
                 ? "Đã hủy khóa — vẫn đổi được số cột và tiêu đề."
@@ -1522,31 +1544,36 @@ function FormaWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   }
 
   return (
-    <div className="paper grid h-full grid-cols-[10px_1fr] overflow-hidden p-0">
+    <div className="paper grid h-full grid-cols-[10px_1fr] overflow-hidden p-0" data-mode={density}>
       <div style={{ background: "var(--paint)" }} aria-hidden="true" />
       <div className="flex flex-col justify-between gap-3 p-3">
         <div className="flex items-baseline justify-between border-b border-current pb-1.5">
           <span className="font-mono text-xs font-semibold">01 / FORMA</span>
-          <button
-            type="button"
-            onClick={() => setDensity(density === "swiss" ? "tui" : "swiss")}
-            className="border border-current px-2 py-0.5 font-mono text-[11px] uppercase"
-          >
-            {density === "swiss" ? "Swiss" : "TUI"}
-          </button>
+          <span className="font-mono text-[11px]">{cols} COL</span>
         </div>
         <div>
-          <p className="text-[18px] leading-[1.12] font-semibold tracking-[-0.03em]">
+          <p className={`text-[18px] leading-[1.12] font-semibold tracking-[-0.03em] ${density === "tui" ? "font-mono" : ""}`}>
             {density === "swiss" ? headline : "TERMINAL · 80×24"}
           </p>
           <p className="mt-1 font-mono text-[11px] opacity-75">
-            {density === "swiss" ? `${cols} COL · 4:5 RATIO` : "KEYBOARD-FIRST OPS"}
+            {density === "swiss" ? "12 COL · 4:5 RATIO" : "KEYBOARD-FIRST OPS"}
           </p>
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-current pt-2.5">
-          <output className="font-mono text-xs">{published ? "LIVE" : "DRAFT"}</output>
-          <button type="button" className="action" aria-pressed={published} onClick={() => setPublished(!published)}>
-            {published ? (vi ? "Đã xuất" : "Issued") : vi ? "Xuất bản" : "Issue"}
+          <button
+            type="button"
+            onClick={() => setCols((c) => (c === 12 ? 16 : c === 16 ? 8 : 12))}
+            className="border border-current px-2 py-1 font-mono text-[11px]"
+          >
+            {vi ? "Đổi cột" : "Columns"}
+          </button>
+          <button
+            type="button"
+            className="action"
+            aria-pressed={density === "tui"}
+            onClick={() => setDensity(density === "swiss" ? "tui" : "swiss")}
+          >
+            {density === "swiss" ? "TUI" : "Swiss"}
           </button>
         </div>
       </div>
@@ -1652,7 +1679,9 @@ function GovWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
           {steps.map((label, i) => (
             <li
               key={label}
+              aria-current={i === caseStep ? "step" : undefined}
               className="flex items-center justify-between gap-2 border-b border-current/15 pb-1 last:border-0 last:pb-0"
+              style={{ fontWeight: i === caseStep ? 600 : 400 }}
             >
               <span>
                 <strong className="mr-1.5 font-mono font-semibold">{i + 1}.</strong>
@@ -1680,7 +1709,7 @@ function GovWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
 
   if (task === "confirm") {
     return (
-      <div className="paper flex h-full flex-col justify-between gap-3 border-t-[3px]" style={{ borderTopColor: "var(--paint)" }}>
+      <div className="paper flex h-full flex-col justify-between gap-3 border-t-[3px]" style={{ borderTopColor: "var(--paint)" }} data-confirm-state={confirmState}>
         <span className="text-xs font-semibold">{vi ? "Xác nhận lịch hẹn quầy mẫu" : "Confirm sample slot"}</span>
         <output className="block text-xs leading-relaxed opacity-85">
           {confirmState === "booked"
@@ -1720,10 +1749,16 @@ function GovWorld({ task, vi }: { task: WorkbenchTask; vi: boolean }) {
   }
 
   return (
-    <div className="paper flex h-full flex-col justify-between gap-3 border-t-[3px]" style={{ borderTopColor: "var(--paint)" }}>
+    <div
+      data-booked-slot={bookedSlot ?? undefined}
+      className="paper flex h-full flex-col justify-between gap-3 border-t-[3px]"
+      style={{ borderTopColor: "var(--paint)" }}
+    >
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold">{vi ? "Đặt lịch nộp hồ sơ (mẫu)" : "Book counter slot (sample)"}</span>
-        <span className="font-mono text-[11px] opacity-75">{vi ? "Quầy mẫu 02" : "Desk 02"}</span>
+        <span className="font-mono text-[11px] opacity-75">
+          {bookedSlot ? `${vi ? "ĐÃ GIỮ" : "HELD"} ${bookedSlot}` : vi ? "Quầy mẫu 02" : "Desk 02"}
+        </span>
       </div>
       <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={vi ? "Chọn khung giờ" : "Choose time slot"}>
         {slots.map((time, i) => (

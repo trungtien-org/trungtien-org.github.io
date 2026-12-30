@@ -20,6 +20,7 @@ const REGISTRY_DIR = path.join(PUBLIC_DIR, "r");
 
 const USE_REMOTE = process.argv.includes("--remote");
 const SITE_ORIGIN = "https://trungtien-org.github.io";
+const HUB_VERSION = "1.2.0";
 
 const LIBRARY_SPECS = [
   {
@@ -35,8 +36,8 @@ const LIBRARY_SPECS = [
     studiosCount: 4,
     templatesCount: 4,
     wcag: "WCAG 2.2 AA",
-    badge: "113 Pixel Items · 5 Eras",
-    badgeVi: "113 Mục Pixel · 5 Kỷ nguyên",
+    badge: "125 Pixel Items · 5 Eras",
+    badgeVi: "125 Mục Pixel · 5 Kỷ nguyên",
     tagline:
       "Multi-era pixel component library across 8-Bit, Game Boy, RPG, Win98 & Neo with Bayer dithering, CRT scanlines & 8-bit Web Audio.",
     taglineVi:
@@ -103,7 +104,7 @@ const LIBRARY_SPECS = [
     styleSlug: "dial-styles",
     docsPrefix: "docs",
     themeUrlMode: "query-theme",
-    heroSource: "docs/screenshots/field-dark-hero-arp.png",
+    heroSource: "docs/screenshots/rams-light.png",
     category: "hardware",
     iconCount: 71,
     studiosCount: 4,
@@ -719,6 +720,150 @@ const COMPARISON_SPECS = [
       "gov-ui": "portal-404",
     },
   },
+  {
+    key: "segmented-control",
+    label: "SegmentedControl",
+    labelVi: "Thanh phân đoạn (Segmented)",
+    summary: "Tactile multi-option switcher with animated sliding thumb calibrated to each library's physical grammar.",
+    summaryVi: "Bộ chuyển chế độ nhiều lựa chọn có con trượt mượt mà chuẩn hóa theo ngôn ngữ vật liệu từng thư viện.",
+    slugs: {
+      "nibble-ui": "segmented-control",
+      "dial-ui": "segmented-control",
+      "folio-ui": "segmented-control",
+      "inkwell-ui": "segmented-control",
+      "prism-ui": "segmented-control",
+      "forma-ui": "segmented-control",
+      "gov-ui": "segmented-control",
+    },
+  },
+  {
+    key: "number-stepper",
+    label: "NumberStepper",
+    labelVi: "Bộ tăng giảm số (Stepper)",
+    summary: "Precision numeric +/- control with tabular-nums readouts, bounds and keyboard arrow stepping.",
+    summaryVi: "Điều khiển tăng giảm số chuẩn xác với hiển thị tabular-nums, giới hạn min/max và hỗ trợ phím mũi tên.",
+    slugs: {
+      "nibble-ui": "number-stepper",
+      "dial-ui": "number-stepper",
+      "folio-ui": "number-stepper",
+      "inkwell-ui": "number-stepper",
+      "prism-ui": "number-stepper",
+      "forma-ui": "number-stepper",
+      "gov-ui": "number-stepper",
+    },
+  },
+  {
+    key: "status-dot",
+    label: "StatusDot",
+    labelVi: "Chấm trạng thái (StatusDot)",
+    summary: "Semantic live status indicator with restrained pulse/telemetry states across all 7 visual worlds.",
+    summaryVi: "Chỉ báo trạng thái ngữ nghĩa trực quan với hiệu ứng nhịp tiết chế trên cả 7 thế giới thẩm mỹ.",
+    slugs: {
+      "nibble-ui": "status-dot",
+      "dial-ui": "status-dot",
+      "folio-ui": "status-dot",
+      "inkwell-ui": "status-dot",
+      "prism-ui": "status-dot",
+      "forma-ui": "status-dot",
+      "gov-ui": "status-dot",
+    },
+  },
+  {
+    key: "copy-field",
+    label: "CopyField",
+    labelVi: "Ô sao chép (CopyField)",
+    summary: "One-click clipboard copy field for CLI snippets, API tokens, and canonical registry URLs.",
+    summaryVi: "Ô hiển thị và sao chép nhanh 1 chạm dành cho lệnh CLI, mã xác thực và đường dẫn chia sẻ.",
+    slugs: {
+      "nibble-ui": "copy-field",
+      "dial-ui": "copy-field",
+      "folio-ui": "copy-field",
+      "inkwell-ui": "copy-field",
+      "prism-ui": "copy-field",
+      "forma-ui": "copy-field",
+      "gov-ui": "copy-field",
+    },
+  },
+  {
+    key: "inline-edit",
+    label: "InlineEdit",
+    labelVi: "Sửa trực tiếp (InlineEdit)",
+    summary: "Click-to-edit inline text field with Enter/Escape commit semantics and zero layout shift.",
+    summaryVi: "Ô chỉnh sửa chữ trực tiếp tại chỗ hỗ trợ Enter/Esc lưu hủy mà không làm xê dịch bố cục.",
+    slugs: {
+      "nibble-ui": "inline-edit",
+      "dial-ui": "inline-edit",
+      "folio-ui": "inline-edit",
+      "inkwell-ui": "inline-edit",
+      "prism-ui": "inline-edit",
+      "forma-ui": "inline-edit",
+      "gov-ui": "inline-edit",
+    },
+  },
+  {
+    key: "avatar-group",
+    label: "AvatarGroup",
+    labelVi: "Nhóm đại diện (AvatarGroup)",
+    summary: "Overlapping member avatar stack with ring cutout separation and overflow count badge.",
+    summaryVi: "Nhóm ảnh đại diện xếp chồng có viền tách sắc nét và nhãn hiển thị số thành viên dư.",
+    slugs: {
+      "nibble-ui": "avatar-group",
+      "dial-ui": "avatar-group",
+      "folio-ui": "avatar-group",
+      "inkwell-ui": "avatar-group",
+      "prism-ui": "avatar-group",
+      "forma-ui": "avatar-group",
+      "gov-ui": "avatar-group",
+    },
+  },
+  {
+    key: "rating",
+    label: "Rating",
+    labelVi: "Đánh giá sao (Rating)",
+    summary: "Keyboard-accessible star/score rating control adapted from pixel hearts to precision dials and civic scales.",
+    summaryVi: "Thành phần đánh giá thang điểm thân thiện bàn phím biến hóa từ trái tim pixel tới thang đo chuẩn mực.",
+    slugs: {
+      "nibble-ui": "rating",
+      "dial-ui": "rating",
+      "folio-ui": "rating",
+      "inkwell-ui": "rating",
+      "prism-ui": "rating",
+      "forma-ui": "rating",
+      "gov-ui": "rating",
+    },
+  },
+  {
+    key: "sparkline",
+    label: "Sparkline",
+    labelVi: "Biểu đồ mini (Sparkline)",
+    summary: "Inline SVG micro-chart visualizing real-time trends, latency and KPIs without heavy chart overhead.",
+    summaryVi: "Biểu đồ đường SVG siêu gọn hiển thị xu hướng, độ trễ và chỉ số KPI ngay trong bảng dữ liệu.",
+    slugs: {
+      "nibble-ui": "sparkline",
+      "dial-ui": "sparkline",
+      "folio-ui": "sparkline",
+      "inkwell-ui": "sparkline",
+      "prism-ui": "sparkline",
+      "forma-ui": "sparkline",
+      "gov-ui": "sparkline",
+    },
+  },
+  {
+    key: "empty-state",
+    label: "EmptyState",
+    labelVi: "Trạng thái trống (EmptyState)",
+    summary: "Structured zero-data placeholder with clear guidance and primary recovery action.",
+    summaryVi: "Khối trạng thái trống có cấu trúc rõ ràng, lời hướng dẫn ngắn gọn và nút hành động khôi phục.",
+    slugs: {
+      "nibble-ui": "empty-state",
+      "dial-ui": "empty-state",
+      "folio-ui": "empty-state",
+      "inkwell-ui": "empty-state",
+      "prism-ui": "empty-state",
+      "forma-ui": "empty-state",
+      "gov-ui": "empty-state",
+    },
+  },
 ];
 
 function classifyGroup(type) {
@@ -839,13 +984,13 @@ function generateLlmsTxt(catalog) {
     "",
     "## Single Unified CLI & MCP Server (@trungtien-org/ui-cli)",
     "```bash",
-    "# List all 7 libraries",
+    `# List all ${catalog.stats.libraryCount} libraries`,
     "trungtien-ui libs",
-    "# Search across all 737 components",
+    `# Search across all ${catalog.stats.itemCount} components`,
     "trungtien-ui search kanban",
     "# Install any component via canonical shadcn registry URL",
     "trungtien-ui add prism-ui/optical-card",
-    "# Start single stdio MCP server covering all 737 items & 62 skills",
+    `# Start single stdio MCP server covering all ${catalog.stats.itemCount} items, ${catalog.stats.comparisonCount} cross-world comparisons & ${catalog.stats.skillCount} skills`,
     "trungtien-ui mcp",
     "```",
     "",
@@ -868,15 +1013,27 @@ function generateLlmsTxt(catalog) {
 }
 
 function generateLlmsFullTxt(catalog) {
-  const lines = [generateLlmsTxt(catalog), "---", "", "## All 35 Themes (× Light/Dark = 70 Modes)", ""];
+  const lines = [
+    generateLlmsTxt(catalog),
+    "---",
+    "",
+    `## All ${catalog.stats.themeCount} Themes (× Light/Dark = ${catalog.stats.modeCount} Modes)`,
+    "",
+  ];
   for (const t of catalog.themes) {
     lines.push(`- \`${t.id}\` (${t.libName} · ${t.name} · ${t.era}): ${t.traits} — ${t.deepLinkUrl}`);
   }
-  lines.push("", "## All 62 Modular AI Skills", "");
+  lines.push("", `## Cross-World Comparisons (${catalog.stats.comparisonCount} Concepts × ${catalog.stats.libraryCount} Libraries)`, "");
+  for (const c of catalog.comparisons) {
+    lines.push(
+      `- \`${c.key}\` (${c.label}): ${c.entries.map((e) => `\`${e.id}\``).join(", ")}`,
+    );
+  }
+  lines.push("", `## All ${catalog.stats.skillCount} Modular AI Skills`, "");
   for (const s of catalog.skills) {
     lines.push(`- \`${s.id}\` (${s.title}): ${s.summary}`);
   }
-  lines.push("", "## Complete Registry Index (737 Items)", "");
+  lines.push("", `## Complete Registry Index (${catalog.stats.itemCount} Items)`, "");
   for (const lib of catalog.libraries) {
     const libItems = catalog.items.filter((i) => i.lib === lib.slug);
     lines.push(`### ${lib.name} (${libItems.length} items)`);
@@ -1073,7 +1230,7 @@ async function main() {
 
   const catalog = {
     name: "trungtien-ui-hub",
-    version: "1.0.0",
+    version: HUB_VERSION,
     homepage: `${SITE_ORIGIN}/`,
     repository: "https://github.com/trungtien-org/trungtien-org.github.io",
     stats: {
@@ -1095,7 +1252,7 @@ async function main() {
   const unifiedRegistry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "trungtien-org",
-    version: "1.0.0",
+    version: HUB_VERSION,
     homepage: `${SITE_ORIGIN}/`,
     items: unifiedRegistryItems,
   };
@@ -1118,14 +1275,17 @@ async function main() {
   if (catalog.stats.libraryCount !== 7) {
     throw new Error(`Expected 7 libraries, got ${catalog.stats.libraryCount}`);
   }
-  if (catalog.stats.itemCount !== 737) {
-    throw new Error(`Expected 737 items, got ${catalog.stats.itemCount}`);
+  if (catalog.stats.itemCount < 824) {
+    throw new Error(`Expected at least 824 items, got ${catalog.stats.itemCount}`);
   }
   if (catalog.stats.themeCount !== 35) {
     throw new Error(`Expected 35 themes, got ${catalog.stats.themeCount}`);
   }
   if (catalog.stats.skillCount !== 62) {
     throw new Error(`Expected 62 skills, got ${catalog.stats.skillCount}`);
+  }
+  if (catalog.stats.comparisonCount < 20) {
+    throw new Error(`Expected at least 20 comparisons, got ${catalog.stats.comparisonCount}`);
   }
 }
 

@@ -1,25 +1,25 @@
 {
   "name": "trungtien-ui-hub",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "homepage": "https://trungtien-org.github.io/",
   "repository": "https://github.com/trungtien-org/trungtien-org.github.io",
   "stats": {
     "libraryCount": 7,
-    "itemCount": 737,
+    "itemCount": 824,
     "themeCount": 35,
     "modeCount": 70,
     "skillCount": 62,
     "iconCount": 493,
-    "comparisonCount": 11
+    "comparisonCount": 20
   },
   "libraries": [
     {
       "slug": "nibble-ui",
       "name": "Nibble UI",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "category": "retro",
-      "badge": "113 Pixel Items · 5 Eras",
-      "badgeVi": "113 Mục Pixel · 5 Kỷ nguyên",
+      "badge": "125 Pixel Items · 5 Eras",
+      "badgeVi": "125 Mục Pixel · 5 Kỷ nguyên",
       "tagline": "Multi-era pixel component library across 8-Bit, Game Boy, RPG, Win98 & Neo with Bayer dithering, CRT scanlines & 8-bit Web Audio.",
       "taglineVi": "Thư viện giao diện pixel đa kỷ nguyên (8-Bit, Game Boy, RPG, Win98, Neo) với dither Bayer, CRT scanline và âm thanh Web Audio 8-bit.",
       "highlights": [
@@ -48,9 +48,9 @@
       "license": "MIT",
       "providerSlug": "nibble-provider",
       "styleSlug": "nibble-styles",
-      "itemCount": 113,
+      "itemCount": 125,
       "foundationCount": 1,
-      "uiCount": 53,
+      "uiCount": 65,
       "blockCount": 59,
       "iconCount": 113,
       "studiosCount": 4,
@@ -133,7 +133,7 @@
     {
       "slug": "dial-ui",
       "name": "Dial UI",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "hardware",
       "badge": "Tactile Hardware & Synth",
       "badgeVi": "Phần cứng & Synth Xúc giác",
@@ -165,9 +165,9 @@
       "license": "MIT",
       "providerSlug": "dial-provider",
       "styleSlug": "dial-styles",
-      "itemCount": 102,
+      "itemCount": 114,
       "foundationCount": 1,
-      "uiCount": 56,
+      "uiCount": 68,
       "blockCount": 45,
       "iconCount": 71,
       "studiosCount": 4,
@@ -250,7 +250,7 @@
     {
       "slug": "folio-ui",
       "name": "Folio UI",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "editorial",
       "badge": "WCAG AAA 10/10 · Print Craft",
       "badgeVi": "WCAG AAA 10/10 · In Ấn & Biên Tập",
@@ -282,9 +282,9 @@
       "license": "MIT",
       "providerSlug": "folio-provider",
       "styleSlug": "folio-styles",
-      "itemCount": 106,
+      "itemCount": 118,
       "foundationCount": 1,
-      "uiCount": 55,
+      "uiCount": 67,
       "blockCount": 50,
       "iconCount": 52,
       "studiosCount": 4,
@@ -367,7 +367,7 @@
     {
       "slug": "inkwell-ui",
       "name": "Inkwell UI",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "creative",
       "badge": "Đông Hồ Woodblock & Ink",
       "badgeVi": "Tranh Đông Hồ & Mực Tay",
@@ -399,9 +399,9 @@
       "license": "MIT",
       "providerSlug": "inkwell-provider",
       "styleSlug": "inkwell-styles",
-      "itemCount": 102,
+      "itemCount": 114,
       "foundationCount": 1,
-      "uiCount": 54,
+      "uiCount": 66,
       "blockCount": 47,
       "iconCount": 65,
       "studiosCount": 4,
@@ -484,7 +484,7 @@
     {
       "slug": "prism-ui",
       "name": "Prism UI",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "commercial",
       "badge": "Optical Glass & Materials",
       "badgeVi": "Kính Quang Học & Vật Liệu",
@@ -516,9 +516,9 @@
       "license": "MIT",
       "providerSlug": "prism-provider",
       "styleSlug": "prism-styles",
-      "itemCount": 101,
+      "itemCount": 113,
       "foundationCount": 1,
-      "uiCount": 60,
+      "uiCount": 72,
       "blockCount": 40,
       "iconCount": 76,
       "studiosCount": 4,
@@ -601,7 +601,7 @@
     {
       "slug": "forma-ui",
       "name": "Forma UI",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "commercial",
       "badge": "Swiss Grid · Bauhaus · TUI",
       "badgeVi": "Lưới Thụy Sĩ · Bauhaus · TUI",
@@ -633,9 +633,9 @@
       "license": "MIT",
       "providerSlug": "forma-provider",
       "styleSlug": "forma-styles",
-      "itemCount": 105,
+      "itemCount": 117,
       "foundationCount": 1,
-      "uiCount": 55,
+      "uiCount": 67,
       "blockCount": 49,
       "iconCount": 48,
       "studiosCount": 4,
@@ -718,7 +718,7 @@
     {
       "slug": "gov-ui",
       "name": "Gov UI",
-      "version": "2.2.0",
+      "version": "2.3.1",
       "category": "public",
       "badge": "WCAG AAA · Nghị định 30",
       "badgeVi": "WCAG AAA · Nghị định 30",
@@ -750,9 +750,9 @@
       "license": "MIT",
       "providerSlug": "gov-provider",
       "styleSlug": "gov-styles",
-      "itemCount": 108,
+      "itemCount": 123,
       "foundationCount": 1,
-      "uiCount": 58,
+      "uiCount": 73,
       "blockCount": 49,
       "iconCount": 68,
       "studiosCount": 4,
@@ -3495,6 +3495,843 @@
           "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/portal-404.json"
         }
       ]
+    },
+    {
+      "key": "segmented-control",
+      "label": "SegmentedControl",
+      "labelVi": "Thanh phân đoạn (Segmented)",
+      "summary": "Tactile multi-option switcher with animated sliding thumb calibrated to each library's physical grammar.",
+      "summaryVi": "Bộ chuyển chế độ nhiều lựa chọn có con trượt mượt mà chuẩn hóa theo ngôn ngữ vật liệu từng thư viện.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "segmented-control",
+          "id": "nibble-ui/segmented-control",
+          "title": "Segmented Control",
+          "description": "Multi-era pixel segmented control with a transform-driven sliding indicator (no mount slide), arrow-key roving focus, and reduced-motion support.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add nibble-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "segmented-control",
+          "id": "dial-ui/segmented-control",
+          "title": "SegmentedSwitch",
+          "description": "Multi-position hardware selector switch with transform-driven sliding thumb indicator, arrow-key navigation, and optional Web Audio detent.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add dial-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "segmented-control",
+          "id": "folio-ui/segmented-control",
+          "title": "Segmented Control",
+          "description": "Editorial press index segmented control with GPU transform sliding indicator and roving tabindex keyboard navigation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add folio-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "segmented-control",
+          "id": "inkwell-ui/segmented-control",
+          "title": "SegmentedControl",
+          "description": "Hand-drawn sliding segmented control with GPU transform brush indicator across all 5 art mediums.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "segmented-control",
+          "id": "prism-ui/segmented-control",
+          "title": "OpticalSegmentedControl",
+          "description": "Tactile segmented radio group with a GPU-accelerated sliding optical pill, roving tabindex, and concentric radius geometry.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add prism-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "segmented-control",
+          "id": "forma-ui/segmented-control",
+          "title": "SegmentedControl",
+          "description": "Grid-locked single-select segmented control with GPU transform sliding indicator, arrow-key navigation, and reduced-motion parity.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add forma-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/segmented-control.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "segmented-control",
+          "id": "gov-ui/segmented-control",
+          "title": "SegmentedControl",
+          "description": "Tactile segmented control for switching dossier views or academic terms with a transform-sliding indicator and roving arrow-key navigation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/segmented-control.json",
+          "cliCmd": "trungtien-ui add gov-ui/segmented-control",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/segmented-control",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/segmented-control.json"
+        }
+      ]
+    },
+    {
+      "key": "number-stepper",
+      "label": "NumberStepper",
+      "labelVi": "Bộ tăng giảm số (Stepper)",
+      "summary": "Precision numeric +/- control with tabular-nums readouts, bounds and keyboard arrow stepping.",
+      "summaryVi": "Điều khiển tăng giảm số chuẩn xác với hiển thị tabular-nums, giới hạn min/max và hỗ trợ phím mũi tên.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "number-stepper",
+          "id": "nibble-ui/number-stepper",
+          "title": "Number Stepper",
+          "description": "Tactile pixel quantity stepper (- / value / +) with tabular-nums readout, press-and-hold auto-repeat, min/max clamping, and spinbutton keyboard support.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add nibble-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "number-stepper",
+          "id": "dial-ui/number-stepper",
+          "title": "PrecisionStepper",
+          "description": "Calibrated numeric hardware stepper (- / tabular-nums value / +) with press-and-hold acceleration, Shift 10x stepping, and Web Audio ticks.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add dial-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "number-stepper",
+          "id": "folio-ui/number-stepper",
+          "title": "Edition Stepper",
+          "description": "Tactile print-run numeric stepper with press-and-hold acceleration, tabular numerals, direct input, and spinbutton ARIA.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add folio-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "number-stepper",
+          "id": "inkwell-ui/number-stepper",
+          "title": "NumberStepper",
+          "description": "Tactile hand-drawn numeric stepper for brush size, copies, or opacity with tabular numerals and min/max bounds.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "number-stepper",
+          "id": "prism-ui/number-stepper",
+          "title": "NumberStepper",
+          "description": "Precision tactile numeric stepper with tabular-nums readout, long-press repeat, keyboard spinbutton semantics, and boundary clamping.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add prism-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "number-stepper",
+          "id": "forma-ui/number-stepper",
+          "title": "NumberStepper",
+          "description": "Precision tabular-nums numeric stepper with min/max/step bounds, press-and-hold repeat, tactile 0.94 press scale, and keyboard spinbutton support.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add forma-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/number-stepper.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "number-stepper",
+          "id": "gov-ui/number-stepper",
+          "title": "NumberStepper",
+          "description": "Tactile numeric stepper for dossier copy counts or academic credit quantities with tabular numerals, min/max bounds, and keyboard spinbutton support.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/number-stepper.json",
+          "cliCmd": "trungtien-ui add gov-ui/number-stepper",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/number-stepper",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/number-stepper.json"
+        }
+      ]
+    },
+    {
+      "key": "status-dot",
+      "label": "StatusDot",
+      "labelVi": "Chấm trạng thái (StatusDot)",
+      "summary": "Semantic live status indicator with restrained pulse/telemetry states across all 7 visual worlds.",
+      "summaryVi": "Chỉ báo trạng thái ngữ nghĩa trực quan với hiệu ứng nhịp tiết chế trên cả 7 thế giới thẩm mỹ.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "status-dot",
+          "id": "nibble-ui/status-dot",
+          "title": "Status Dot",
+          "description": "Crisp pixel status indicator (online, idle, busy, error, offline) with reduced-motion-safe stepped pulse and semantic accessible text.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add nibble-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/status-dot.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "status-dot",
+          "id": "dial-ui/status-dot",
+          "title": "StatusLed",
+          "description": "Machined hardware bezel status LED (power, signal, clip, standby, fault) with crisp optical dome and non-color state label.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add dial-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/status-dot.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "status-dot",
+          "id": "folio-ui/status-dot",
+          "title": "Ink Status Dot",
+          "description": "Print-press status indicator using distinct shapes and colors with optional ink pulse animation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add folio-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/status-dot.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "status-dot",
+          "id": "inkwell-ui/status-dot",
+          "title": "InkStatusDot",
+          "description": "Organic ink-drop and mineral seal status dot with 5 semantic tones and reduced-motion-safe pulse.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/status-dot.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "status-dot",
+          "id": "prism-ui/status-dot",
+          "title": "StatusDot",
+          "description": "Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add prism-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/status-dot.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "status-dot",
+          "id": "forma-ui/status-dot",
+          "title": "StatusDot",
+          "description": "Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add forma-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/status-dot.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "status-dot",
+          "id": "gov-ui/status-dot",
+          "title": "StatusDot",
+          "description": "Compact semantic status indicator dot with accessible Vietnamese/English label for public-service dossier lifecycle stages.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/status-dot.json",
+          "cliCmd": "trungtien-ui add gov-ui/status-dot",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/status-dot",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/status-dot.json"
+        }
+      ]
+    },
+    {
+      "key": "copy-field",
+      "label": "CopyField",
+      "labelVi": "Ô sao chép (CopyField)",
+      "summary": "One-click clipboard copy field for CLI snippets, API tokens, and canonical registry URLs.",
+      "summaryVi": "Ô hiển thị và sao chép nhanh 1 chạm dành cho lệnh CLI, mã xác thực và đường dẫn chia sẻ.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "copy-field",
+          "id": "nibble-ui/copy-field",
+          "title": "Copy Field",
+          "description": "One-tap pixel copy field for commands, IDs, and tokens with crisp tick feedback, aria-live announcement, and 8-bit confirm sound.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add nibble-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/copy-field.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "copy-field",
+          "id": "dial-ui/copy-field",
+          "title": "CopyField",
+          "description": "One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add dial-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/copy-field.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "copy-field",
+          "id": "folio-ui/copy-field",
+          "title": "Copy Field",
+          "description": "Single-line monospace command or reference copy field with fixed-width feedback state and polite aria-live confirmation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add folio-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/copy-field.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "copy-field",
+          "id": "inkwell-ui/copy-field",
+          "title": "CopyField",
+          "description": "One-tap hand-drawn copyable field for install commands or artwork IDs with calligraphic checkmark feedback.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/copy-field.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "copy-field",
+          "id": "prism-ui/copy-field",
+          "title": "CopyField",
+          "description": "Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and screen-reader confirmation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add prism-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/copy-field.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "copy-field",
+          "id": "forma-ui/copy-field",
+          "title": "CopyField",
+          "description": "Single-line architectural command/code copy field with width-stable Copied swap (70-110ms), polite live announcement, and click-to-select.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add forma-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/copy-field.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "copy-field",
+          "id": "gov-ui/copy-field",
+          "title": "CopyField",
+          "description": "One-click copyable identifier field for sample dossier codes (HS-2026-000123), student IDs (MHU-2026-001), or decree numbers with accessible live confirmation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/copy-field.json",
+          "cliCmd": "trungtien-ui add gov-ui/copy-field",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/copy-field",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/copy-field.json"
+        }
+      ]
+    },
+    {
+      "key": "inline-edit",
+      "label": "InlineEdit",
+      "labelVi": "Sửa trực tiếp (InlineEdit)",
+      "summary": "Click-to-edit inline text field with Enter/Escape commit semantics and zero layout shift.",
+      "summaryVi": "Ô chỉnh sửa chữ trực tiếp tại chỗ hỗ trợ Enter/Esc lưu hủy mà không làm xê dịch bố cục.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "inline-edit",
+          "id": "nibble-ui/inline-edit",
+          "title": "Inline Edit",
+          "description": "Click-to-edit inline pixel text control with Enter to commit, Escape to cancel, zero layout shift, and mobile-safe >= 16px input typography.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add nibble-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "inline-edit",
+          "id": "dial-ui/inline-edit",
+          "title": "InlineEdit",
+          "description": "In-place engraved faceplate label editor with Enter save, Escape cancel, and mobile-safe typography.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add dial-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "inline-edit",
+          "id": "folio-ui/inline-edit",
+          "title": "Inline Edit",
+          "description": "Click-to-edit editorial headline or label with zero-autoFocus programmatic focus management and Enter/Escape controls.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add folio-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "inline-edit",
+          "id": "inkwell-ui/inline-edit",
+          "title": "InlineEdit",
+          "description": "Click-to-edit inline sketchbook text field with ruled underline, Enter commit, and Escape cancel.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "inline-edit",
+          "id": "prism-ui/inline-edit",
+          "title": "InlineEdit",
+          "description": "Zero-layout-shift inline editable text control with matching view/edit geometry, Enter save, Escape cancel, and polite announcement.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add prism-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "inline-edit",
+          "id": "forma-ui/inline-edit",
+          "title": "InlineEdit",
+          "description": "Zero-layout-shift inline headline and label editor with Enter save, Escape cancel, mobile 16px input safety, and polite status announcements.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add forma-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/inline-edit.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "inline-edit",
+          "id": "gov-ui/inline-edit",
+          "title": "InlineEdit",
+          "description": "In-place editable heading or dossier note field supporting Enter to save, Escape to cancel, and mobile-safe 16px input ergonomics.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/inline-edit.json",
+          "cliCmd": "trungtien-ui add gov-ui/inline-edit",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/inline-edit",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/inline-edit.json"
+        }
+      ]
+    },
+    {
+      "key": "avatar-group",
+      "label": "AvatarGroup",
+      "labelVi": "Nhóm đại diện (AvatarGroup)",
+      "summary": "Overlapping member avatar stack with ring cutout separation and overflow count badge.",
+      "summaryVi": "Nhóm ảnh đại diện xếp chồng có viền tách sắc nét và nhãn hiển thị số thành viên dư.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "avatar-group",
+          "id": "nibble-ui/avatar-group",
+          "title": "Avatar Group",
+          "description": "Overlapping pixel avatar stack with +N overflow counter, keyboard/hover name tooltips, status indicators, and optional invite trigger.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add nibble-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "avatar-group",
+          "id": "dial-ui/avatar-group",
+          "title": "AvatarGroup",
+          "description": "Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add dial-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "avatar-group",
+          "id": "folio-ui/avatar-group",
+          "title": "Avatar Group",
+          "description": "Overlapping editorial contributor monograms and avatars with surface-matched rings and tabular overflow badge.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add folio-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "avatar-group",
+          "id": "inkwell-ui/avatar-group",
+          "title": "AvatarGroup",
+          "description": "Overlapping hand-ringed artist portraits and seal monograms with accessible +N overflow pill.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "avatar-group",
+          "id": "prism-ui/avatar-group",
+          "title": "AvatarGroup",
+          "description": "Overlapping optical avatar stack with concentric cutout rings, semantic +N overflow counter, and hover focus elevation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add prism-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "avatar-group",
+          "id": "forma-ui/avatar-group",
+          "title": "AvatarGroup",
+          "description": "Geometric overlapping avatar stack with concentric cutout borders, theme-aware shapes, and tabular +N overflow counter.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add forma-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/avatar-group.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "avatar-group",
+          "id": "gov-ui/avatar-group",
+          "title": "AvatarGroup",
+          "description": "Overlapping institutional committee or faculty avatar stack with +N overflow counter and accessible member roster tooltip.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/avatar-group.json",
+          "cliCmd": "trungtien-ui add gov-ui/avatar-group",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/avatar-group",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/avatar-group.json"
+        }
+      ]
+    },
+    {
+      "key": "rating",
+      "label": "Rating",
+      "labelVi": "Đánh giá sao (Rating)",
+      "summary": "Keyboard-accessible star/score rating control adapted from pixel hearts to precision dials and civic scales.",
+      "summaryVi": "Thành phần đánh giá thang điểm thân thiện bàn phím biến hóa từ trái tim pixel tới thang đo chuẩn mực.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "rating",
+          "id": "nibble-ui/rating",
+          "title": "Pixel Rating",
+          "description": "Interactive pixel heart, star, or EXP-pip rating slider with half-step precision, arrow-key support, and crisp 16x16 SVG sprites.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add nibble-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/rating",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/rating.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "rating",
+          "id": "dial-ui/rating",
+          "title": "SignalRating",
+          "description": "1-to-5 LED/dB hardware signal level rating selector with arrow-key navigation, hover preview, tabular readout, and Web Audio detent.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add dial-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/rating.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "rating",
+          "id": "folio-ui/rating",
+          "title": "Editorial Rating",
+          "description": "Print-editorial rating control supporting half-step scores, star/seal/nib glyphs, and full roving keyboard navigation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add folio-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/rating.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "rating",
+          "id": "inkwell-ui/rating",
+          "title": "BrushRating",
+          "description": "Accessible 1-5 hand-drawn star or seal rating control with keyboard arrow navigation and live value readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/rating.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "rating",
+          "id": "prism-ui/rating",
+          "title": "PrismRating",
+          "description": "Accessible optical star rating control with keyboard radiogroup navigation, pointer-only hover preview, and tabular numeric readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add prism-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/rating.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "rating",
+          "id": "forma-ui/rating",
+          "title": "GeometricRating",
+          "description": "Bauhaus/Swiss geometric 1-5 rating selector using pure squares, circles, triangles, or calibration bars with full radiogroup keyboard navigation.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add forma-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/rating.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "rating",
+          "id": "gov-ui/rating",
+          "title": "ServiceRating",
+          "description": "WCAG 2.2 AAA accessible 1-5 citizen service satisfaction rating control with full keyboard navigation, explicit text levels, and tabular score readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/rating.json",
+          "cliCmd": "trungtien-ui add gov-ui/rating",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/rating",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/rating.json"
+        }
+      ]
+    },
+    {
+      "key": "sparkline",
+      "label": "Sparkline",
+      "labelVi": "Biểu đồ mini (Sparkline)",
+      "summary": "Inline SVG micro-chart visualizing real-time trends, latency and KPIs without heavy chart overhead.",
+      "summaryVi": "Biểu đồ đường SVG siêu gọn hiển thị xu hướng, độ trễ và chỉ số KPI ngay trong bảng dữ liệu.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "sparkline",
+          "id": "nibble-ui/sparkline",
+          "title": "Pixel Sparkline",
+          "description": "Zero-dependency crisp SVG pixel sparkline with hover/keyboard scrub reticle, stepped or smooth path, optional area fill, and tabular-nums readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add nibble-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/sparkline.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "sparkline",
+          "id": "dial-ui/sparkline",
+          "title": "OscSparkline",
+          "description": "Zero-dependency miniature SVG waveform and telemetry sparkline with pointer/keyboard scrub and tabular-nums point readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add dial-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/sparkline.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "sparkline",
+          "id": "folio-ui/sparkline",
+          "title": "Ink Sparkline",
+          "description": "Zero-dependency SVG ink sparkline with line/area/step variants and keyboard + pointer scrub readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add folio-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/sparkline.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "sparkline",
+          "id": "inkwell-ui/sparkline",
+          "title": "SketchSparkline",
+          "description": "Zero-dependency hand-drawn SVG mini sparkline chart with deterministic bowing, subtle wash fill, and interactive tabular hover readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/sparkline.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "sparkline",
+          "id": "prism-ui/sparkline",
+          "title": "OpticalSparkline",
+          "description": "Zero-dependency smooth SVG sparkline with pointer and keyboard scrubbing, unique gradient fills, and fixed-height tabular readout.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add prism-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/sparkline.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "sparkline",
+          "id": "forma-ui/sparkline",
+          "title": "SteppedSparkline",
+          "description": "Zero-dependency stepped SVG sparkline with interactive pointer/keyboard scrubber, tabular-nums readout, and movement-aware stroke tokens.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add forma-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/sparkline.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "sparkline",
+          "id": "gov-ui/sparkline",
+          "title": "Sparkline",
+          "description": "Zero-dependency SVG mini trend chart for weekly or monthly dossier resolution throughput with tabular numerals and accessible trend summary.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/sparkline.json",
+          "cliCmd": "trungtien-ui add gov-ui/sparkline",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/sparkline",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/sparkline.json"
+        }
+      ]
+    },
+    {
+      "key": "empty-state",
+      "label": "EmptyState",
+      "labelVi": "Trạng thái trống (EmptyState)",
+      "summary": "Structured zero-data placeholder with clear guidance and primary recovery action.",
+      "summaryVi": "Khối trạng thái trống có cấu trúc rõ ràng, lời hướng dẫn ngắn gọn và nút hành động khôi phục.",
+      "entries": [
+        {
+          "lib": "nibble-ui",
+          "libName": "Nibble UI",
+          "slug": "empty-state",
+          "id": "nibble-ui/empty-state",
+          "title": "Empty State",
+          "description": "Clean single-frame pixel empty state with role='status', pixel icon tile, title, concise guidance line, and primary action slot.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add nibble-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/empty-state.json"
+        },
+        {
+          "lib": "dial-ui",
+          "libName": "Dial UI",
+          "slug": "empty-state",
+          "id": "dial-ui/empty-state",
+          "title": "EmptyState",
+          "description": "Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add dial-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/empty-state.json"
+        },
+        {
+          "lib": "folio-ui",
+          "libName": "Folio UI",
+          "slug": "empty-state",
+          "id": "folio-ui/empty-state",
+          "title": "Empty State",
+          "description": "Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add folio-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/empty-state.json"
+        },
+        {
+          "lib": "inkwell-ui",
+          "libName": "Inkwell UI",
+          "slug": "empty-state",
+          "id": "inkwell-ui/empty-state",
+          "title": "EmptyState",
+          "description": "Quiet hand-drawn blank sheet empty state with optional organic illustration, guidance copy, and primary/secondary actions.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add inkwell-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/empty-state.json"
+        },
+        {
+          "lib": "prism-ui",
+          "libName": "Prism UI",
+          "slug": "empty-state",
+          "id": "prism-ui/empty-state",
+          "title": "EmptyState",
+          "description": "Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add prism-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/empty-state.json"
+        },
+        {
+          "lib": "forma-ui",
+          "libName": "Forma UI",
+          "slug": "empty-state",
+          "id": "forma-ui/empty-state",
+          "title": "EmptyState",
+          "description": "Minimalist grid-aligned empty state container with geometric mark, index code, concise copy, and action slot.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add forma-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/empty-state.json"
+        },
+        {
+          "lib": "gov-ui",
+          "libName": "Gov UI",
+          "slug": "empty-state",
+          "id": "gov-ui/empty-state",
+          "title": "EmptyState",
+          "description": "Authoritative institutional empty state with role='status' for zero-dossier queues, missing course matches, or empty document inboxes.",
+          "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/empty-state.json",
+          "cliCmd": "trungtien-ui add gov-ui/empty-state",
+          "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/empty-state",
+          "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/empty-state.json"
+        }
+      ]
     }
   ],
   "items": [
@@ -3688,6 +4525,28 @@
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/announcement-bar.json"
     },
     {
+      "id": "nibble-ui/avatar-group",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Avatar Group",
+      "description": "Overlapping pixel avatar stack with +N overflow counter, keyboard/hover name tooltips, status indicators, and optional invite trigger.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add nibble-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/avatar-group.json"
+    },
+    {
       "id": "nibble-ui/avatar",
       "lib": "nibble-ui",
       "libName": "Nibble UI",
@@ -3799,6 +4658,29 @@
       "cliCmd": "trungtien-ui add nibble-ui/calendar",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/calendar",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/calendar.json"
+    },
+    {
+      "id": "nibble-ui/callout",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Callout",
+      "description": "Compact retro dialogue / system note callout in 4 semantic tones (info, success, warning, danger) with pixel accent bar and optional dismiss.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add nibble-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/callout",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/callout.json"
     },
     {
       "id": "nibble-ui/card",
@@ -3983,6 +4865,28 @@
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/context-menu.json"
     },
     {
+      "id": "nibble-ui/copy-field",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Copy Field",
+      "description": "One-tap pixel copy field for commands, IDs, and tokens with crisp tick feedback, aria-live announcement, and 8-bit confirm sound.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add nibble-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/copy-field.json"
+    },
+    {
       "id": "nibble-ui/date-picker",
       "lib": "nibble-ui",
       "libName": "Nibble UI",
@@ -4076,6 +4980,28 @@
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/dropdown-menu.json"
     },
     {
+      "id": "nibble-ui/empty-state",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Empty State",
+      "description": "Clean single-frame pixel empty state with role='status', pixel icon tile, title, concise guidance line, and primary action slot.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add nibble-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/empty-state.json"
+    },
+    {
       "id": "nibble-ui/file-dropzone",
       "lib": "nibble-ui",
       "libName": "Nibble UI",
@@ -4140,6 +5066,28 @@
       "cliCmd": "trungtien-ui add nibble-ui/hover-card",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/hover-card",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/hover-card.json"
+    },
+    {
+      "id": "nibble-ui/inline-edit",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Inline Edit",
+      "description": "Click-to-edit inline pixel text control with Enter to commit, Escape to cancel, zero layout shift, and mobile-safe >= 16px input typography.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add nibble-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/inline-edit.json"
     },
     {
       "id": "nibble-ui/input-group",
@@ -4229,6 +5177,50 @@
       "cliCmd": "trungtien-ui add nibble-ui/layout-primitives",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/layout-primitives",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/layout-primitives.json"
+    },
+    {
+      "id": "nibble-ui/meter",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Pixel Meter",
+      "description": "Semantic 3-zone segmented pixel meter (optimal / warn / critical) for HP, Mana, CPU, or quota with role='meter', zone badge, and tabular-nums.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add nibble-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/meter",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/meter.json"
+    },
+    {
+      "id": "nibble-ui/number-stepper",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Number Stepper",
+      "description": "Tactile pixel quantity stepper (- / value / +) with tabular-nums readout, press-and-hold auto-repeat, min/max clamping, and spinbutton keyboard support.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add nibble-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/number-stepper.json"
     },
     {
       "id": "nibble-ui/otp-input",
@@ -4355,12 +5347,34 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json"
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/segmented-control.json"
       ],
       "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/radio-group.json",
       "cliCmd": "trungtien-ui add nibble-ui/radio-group",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/radio-group",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/radio-group.json"
+    },
+    {
+      "id": "nibble-ui/rating",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Pixel Rating",
+      "description": "Interactive pixel heart, star, or EXP-pip rating slider with half-step precision, arrow-key support, and crisp 16x16 SVG sprites.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add nibble-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/rating",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/rating.json"
     },
     {
       "id": "nibble-ui/resizable",
@@ -4427,6 +5441,27 @@
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/secret-field.json"
     },
     {
+      "id": "nibble-ui/segmented-control",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Segmented Control",
+      "description": "Multi-era pixel segmented control with a transform-driven sliding indicator (no mount slide), arrow-key roving focus, and reduced-motion support.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add nibble-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/segmented-control.json"
+    },
+    {
       "id": "nibble-ui/select",
       "lib": "nibble-ui",
       "libName": "Nibble UI",
@@ -4488,6 +5523,7 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/empty-state.json",
         "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
         "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json"
       ],
@@ -4495,6 +5531,28 @@
       "cliCmd": "trungtien-ui add nibble-ui/skeleton",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/skeleton",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/skeleton.json"
+    },
+    {
+      "id": "nibble-ui/slide-to-confirm",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "slide-to-confirm",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Slide to Confirm",
+      "description": "High-stakes 1:1 pointer slide confirmation control committing at >= 82% track progress with glide spring-back, full keyboard fallback, and reduced-motion parity.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/pixel-icons.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/slide-to-confirm.json",
+      "cliCmd": "trungtien-ui add nibble-ui/slide-to-confirm",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/slide-to-confirm",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/slide-to-confirm.json"
     },
     {
       "id": "nibble-ui/slider",
@@ -4520,6 +5578,28 @@
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/slider.json"
     },
     {
+      "id": "nibble-ui/sparkline",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Pixel Sparkline",
+      "description": "Zero-dependency crisp SVG pixel sparkline with hover/keyboard scrub reticle, stepped or smooth path, optional area fill, and tabular-nums readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add nibble-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/sparkline.json"
+    },
+    {
       "id": "nibble-ui/spinner",
       "lib": "nibble-ui",
       "libName": "Nibble UI",
@@ -4540,6 +5620,28 @@
       "cliCmd": "trungtien-ui add nibble-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/spinner",
       "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/spinner.json"
+    },
+    {
+      "id": "nibble-ui/status-dot",
+      "lib": "nibble-ui",
+      "libName": "Nibble UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Status Dot",
+      "description": "Crisp pixel status indicator (online, idle, busy, error, offline) with reduced-motion-safe stepped pulse and semantic accessible text.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-provider.json",
+        "https://trungtien-org.github.io/nibble-ui/r/nibble-styles.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add nibble-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/nibble-ui/docs/components/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/nibble-ui/r/status-dot.json"
     },
     {
       "id": "nibble-ui/switch",
@@ -6247,6 +7349,27 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/announcement-bar.json"
     },
     {
+      "id": "dial-ui/avatar-group",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "AvatarGroup",
+      "description": "Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add dial-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/avatar-group.json"
+    },
+    {
       "id": "dial-ui/avatar",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -6349,6 +7472,28 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/calendar.json"
     },
     {
+      "id": "dial-ui/callout",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "TechCallout",
+      "description": "Compact technical instrument callout for voltage rails, signal advisories, and calibration notes with single-layer hairline border.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add dial-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/callout",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/callout.json"
+    },
+    {
       "id": "dial-ui/card",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -6401,7 +7546,6 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/checkbox.json",
@@ -6447,6 +7591,28 @@
       "cliCmd": "trungtien-ui add dial-ui/collapsible",
       "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/collapsible",
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/collapsible.json"
+    },
+    {
+      "id": "dial-ui/color-swatch-picker",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "color-swatch-picker",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "ColorSwatchPicker",
+      "description": "Tactile anodized chassis and LED phosphor color swatch picker with milled rings, arrow-key navigation, and Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/color-swatch-picker.json",
+      "cliCmd": "trungtien-ui add dial-ui/color-swatch-picker",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/color-swatch-picker",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/color-swatch-picker.json"
     },
     {
       "id": "dial-ui/combobox",
@@ -6516,6 +7682,28 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/context-menu.json"
     },
     {
+      "id": "dial-ui/copy-field",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "CopyField",
+      "description": "One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add dial-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/copy-field.json"
+    },
+    {
       "id": "dial-ui/date-picker",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -6567,8 +7755,9 @@
       "type": "registry:ui",
       "group": "ui",
       "title": "Drawer",
-      "description": "Slide-up bottom or side mechanical inspection drawer with machined grip bar, backdrop, and keyboard escape.",
+      "description": "Slide-up bottom or side mechanical inspection drawer powered by @base-ui/react/dialog with focus trap, restoreFocus, machined grip bar, and exit choreography.",
       "dependencies": [
+        "@base-ui/react",
         "clsx",
         "tailwind-merge"
       ],
@@ -6600,6 +7789,28 @@
       "cliCmd": "trungtien-ui add dial-ui/dropdown-menu",
       "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/dropdown-menu",
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/dropdown-menu.json"
+    },
+    {
+      "id": "dial-ui/empty-state",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "EmptyState",
+      "description": "Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add dial-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/empty-state.json"
     },
     {
       "id": "dial-ui/file-dropzone",
@@ -6666,6 +7877,28 @@
       "cliCmd": "trungtien-ui add dial-ui/hover-card",
       "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/hover-card",
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/hover-card.json"
+    },
+    {
+      "id": "dial-ui/inline-edit",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InlineEdit",
+      "description": "In-place engraved faceplate label editor with Enter save, Escape cancel, and mobile-safe typography.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add dial-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/inline-edit.json"
     },
     {
       "id": "dial-ui/input-group",
@@ -6771,8 +8004,30 @@
       "slug": "layout-primitives",
       "type": "registry:ui",
       "group": "ui",
-      "title": "AspectRatio & EmptyState",
-      "description": "Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.",
+      "title": "AspectRatio & Layout Primitives",
+      "description": "Calibrated AspectRatio instrument viewport (with re-exported EmptyState diagnostic bay placeholder).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/empty-state.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/layout-primitives.json",
+      "cliCmd": "trungtien-ui add dial-ui/layout-primitives",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/layout-primitives",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/layout-primitives.json"
+    },
+    {
+      "id": "dial-ui/number-stepper",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "PrecisionStepper",
+      "description": "Calibrated numeric hardware stepper (- / tabular-nums value / +) with press-and-hold acceleration, Shift 10x stepping, and Web Audio ticks.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -6781,10 +8036,10 @@
         "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
-      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/layout-primitives.json",
-      "cliCmd": "trungtien-ui add dial-ui/layout-primitives",
-      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/layout-primitives",
-      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/layout-primitives.json"
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add dial-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/number-stepper.json"
     },
     {
       "id": "dial-ui/otp-input",
@@ -6890,6 +8145,27 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/radio-group.json"
     },
     {
+      "id": "dial-ui/rating",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SignalRating",
+      "description": "1-to-5 LED/dB hardware signal level rating selector with arrow-key navigation, hover preview, tabular readout, and Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add dial-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/rating.json"
+    },
+    {
       "id": "dial-ui/resizable",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -6952,6 +8228,27 @@
       "cliCmd": "trungtien-ui add dial-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/secret-field.json"
+    },
+    {
+      "id": "dial-ui/segmented-control",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SegmentedSwitch",
+      "description": "Multi-position hardware selector switch with transform-driven sliding thumb indicator, arrow-key navigation, and optional Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add dial-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/segmented-control.json"
     },
     {
       "id": "dial-ui/select",
@@ -7034,6 +8331,28 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/skeleton.json"
     },
     {
+      "id": "dial-ui/slide-to-confirm",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "slide-to-confirm",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SafetySlideSwitch",
+      "description": "Cockpit and modular synth safety slide-to-confirm interlock: 1:1 drag committing at >=82% width with held thumb scale(0.9), spring-back, and keyboard fallback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/slide-to-confirm.json",
+      "cliCmd": "trungtien-ui add dial-ui/slide-to-confirm",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/slide-to-confirm",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/slide-to-confirm.json"
+    },
+    {
       "id": "dial-ui/slider",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -7054,6 +8373,27 @@
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/slider.json"
     },
     {
+      "id": "dial-ui/sparkline",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "OscSparkline",
+      "description": "Zero-dependency miniature SVG waveform and telemetry sparkline with pointer/keyboard scrub and tabular-nums point readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add dial-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/sparkline.json"
+    },
+    {
       "id": "dial-ui/spinner",
       "lib": "dial-ui",
       "libName": "Dial UI",
@@ -7070,6 +8410,27 @@
       "cliCmd": "trungtien-ui add dial-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/spinner",
       "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/spinner.json"
+    },
+    {
+      "id": "dial-ui/status-dot",
+      "lib": "dial-ui",
+      "libName": "Dial UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "StatusLed",
+      "description": "Machined hardware bezel status LED (power, signal, clip, standby, fault) with crisp optical dome and non-color state label.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add dial-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/dial-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/dial-ui/r/status-dot.json"
     },
     {
       "id": "dial-ui/switch",
@@ -8328,6 +9689,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/announcement-bar.json"
     },
     {
+      "id": "folio-ui/avatar-group",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Avatar Group",
+      "description": "Overlapping editorial contributor monograms and avatars with surface-matched rings and tabular overflow badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add folio-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/avatar-group.json"
+    },
+    {
       "id": "folio-ui/avatar",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -8420,6 +9799,24 @@
       "cliCmd": "trungtien-ui add folio-ui/calendar",
       "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/calendar",
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/calendar.json"
+    },
+    {
+      "id": "folio-ui/callout",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Margin Callout",
+      "description": "Hairline editorial callout note for corrections, printer's proofs, and archival remarks with smooth dismiss fold.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add folio-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/callout",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/callout.json"
     },
     {
       "id": "folio-ui/card",
@@ -8572,6 +9969,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/context-menu.json"
     },
     {
+      "id": "folio-ui/copy-field",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Copy Field",
+      "description": "Single-line monospace command or reference copy field with fixed-width feedback state and polite aria-live confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add folio-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/copy-field.json"
+    },
+    {
       "id": "folio-ui/countdown",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -8667,6 +10082,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/dropdown-menu.json"
     },
     {
+      "id": "folio-ui/empty-state",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Empty State",
+      "description": "Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add folio-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/empty-state.json"
+    },
+    {
       "id": "folio-ui/file-dropzone",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -8683,6 +10116,24 @@
       "cliCmd": "trungtien-ui add folio-ui/file-dropzone",
       "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/file-dropzone",
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/file-dropzone.json"
+    },
+    {
+      "id": "folio-ui/floating-action-bar",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "floating-action-bar",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Floating Action Bar",
+      "description": "Contextual bulk-selection toolbar with flex centering, safe-area padding, Escape dismissal, and asymmetric open/close motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/floating-action-bar.json",
+      "cliCmd": "trungtien-ui add folio-ui/floating-action-bar",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/floating-action-bar",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/floating-action-bar.json"
     },
     {
       "id": "folio-ui/form-field",
@@ -8741,6 +10192,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/hover-card.json"
     },
     {
+      "id": "folio-ui/inline-edit",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Inline Edit",
+      "description": "Click-to-edit editorial headline or label with zero-autoFocus programmatic focus management and Enter/Escape controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add folio-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/inline-edit.json"
+    },
+    {
       "id": "folio-ui/input-group",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -8793,6 +10262,42 @@
       "cliCmd": "trungtien-ui add folio-ui/kbd",
       "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/kbd",
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/kbd.json"
+    },
+    {
+      "id": "folio-ui/meter",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Ink Meter",
+      "description": "Semantic press-resource meter implementing HTML5 optimum/low/high thresholds with GPU scaleX fill and scale ticks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add folio-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/meter",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/meter.json"
+    },
+    {
+      "id": "folio-ui/number-stepper",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Edition Stepper",
+      "description": "Tactile print-run numeric stepper with press-and-hold acceleration, tabular numerals, direct input, and spinbutton ARIA.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add folio-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/number-stepper.json"
     },
     {
       "id": "folio-ui/otp-input",
@@ -8891,6 +10396,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/radio-group.json"
     },
     {
+      "id": "folio-ui/rating",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Editorial Rating",
+      "description": "Print-editorial rating control supporting half-step scores, star/seal/nib glyphs, and full roving keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add folio-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/rating.json"
+    },
+    {
       "id": "folio-ui/resizable",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -8945,6 +10468,24 @@
       "cliCmd": "trungtien-ui add folio-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/secret-field.json"
+    },
+    {
+      "id": "folio-ui/segmented-control",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Segmented Control",
+      "description": "Editorial press index segmented control with GPU transform sliding indicator and roving tabindex keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add folio-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/segmented-control.json"
     },
     {
       "id": "folio-ui/select",
@@ -9045,6 +10586,24 @@
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/slider.json"
     },
     {
+      "id": "folio-ui/sparkline",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Ink Sparkline",
+      "description": "Zero-dependency SVG ink sparkline with line/area/step variants and keyboard + pointer scrub readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add folio-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/sparkline.json"
+    },
+    {
       "id": "folio-ui/spinner",
       "lib": "folio-ui",
       "libName": "Folio UI",
@@ -9061,6 +10620,24 @@
       "cliCmd": "trungtien-ui add folio-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/spinner",
       "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/spinner.json"
+    },
+    {
+      "id": "folio-ui/status-dot",
+      "lib": "folio-ui",
+      "libName": "Folio UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Ink Status Dot",
+      "description": "Print-press status indicator using distinct shapes and colors with optional ink pulse animation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add folio-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/folio-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/folio-ui/r/status-dot.json"
     },
     {
       "id": "folio-ui/switch",
@@ -10048,10 +11625,12 @@
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/folio-ui/r/badge.json",
-        "https://trungtien-org.github.io/folio-ui/r/button.json",
         "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/number-stepper.json",
         "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json",
-        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json"
+        "https://trungtien-org.github.io/folio-ui/r/segmented-control.json",
+        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json",
+        "https://trungtien-org.github.io/folio-ui/r/status-dot.json"
       ],
       "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/template-print-studio.json",
       "cliCmd": "trungtien-ui add folio-ui/template-print-studio",
@@ -10341,6 +11920,28 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/announcement-bar.json"
     },
     {
+      "id": "inkwell-ui/avatar-group",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping hand-ringed artist portraits and seal monograms with accessible +N overflow pill.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/avatar.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/avatar-group.json"
+    },
+    {
       "id": "inkwell-ui/avatar",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -10559,6 +12160,28 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/collapsible.json"
     },
     {
+      "id": "inkwell-ui/color-swatch-picker",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "color-swatch-picker",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "PigmentSwatchPicker",
+      "description": "Compact accessible mineral pigment & ink color swatch picker with hand-dabbed shapes, arrow-key navigation, and optional hex readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/color-swatch-picker.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/color-swatch-picker",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/color-swatch-picker",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/color-swatch-picker.json"
+    },
+    {
       "id": "inkwell-ui/combobox",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -10601,6 +12224,28 @@
       "cliCmd": "trungtien-ui add inkwell-ui/context-menu",
       "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/context-menu",
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/context-menu.json"
+    },
+    {
+      "id": "inkwell-ui/copy-field",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "CopyField",
+      "description": "One-tap hand-drawn copyable field for install commands or artwork IDs with calligraphic checkmark feedback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/copy-field.json"
     },
     {
       "id": "inkwell-ui/date-picker",
@@ -10696,6 +12341,27 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/dropdown-menu.json"
     },
     {
+      "id": "inkwell-ui/empty-state",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "EmptyState",
+      "description": "Quiet hand-drawn blank sheet empty state with optional organic illustration, guidance copy, and primary/secondary actions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/empty-state.json"
+    },
+    {
       "id": "inkwell-ui/file-dropzone",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -10743,6 +12409,28 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/form-field.json"
     },
     {
+      "id": "inkwell-ui/hold-to-confirm",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "hold-to-confirm",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SealHoldConfirm",
+      "description": "High-stakes vermilion seal press-and-hold confirmation control with linear progress wash, early-cancel snapback, and keyboard confirmation fallback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/hold-to-confirm.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/hold-to-confirm",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/hold-to-confirm",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/hold-to-confirm.json"
+    },
+    {
       "id": "inkwell-ui/hover-card",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -10762,6 +12450,28 @@
       "cliCmd": "trungtien-ui add inkwell-ui/hover-card",
       "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/hover-card",
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/hover-card.json"
+    },
+    {
+      "id": "inkwell-ui/inline-edit",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InlineEdit",
+      "description": "Click-to-edit inline sketchbook text field with ruled underline, Enter commit, and Escape cancel.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/inline-edit.json"
     },
     {
       "id": "inkwell-ui/input-group",
@@ -10867,6 +12577,49 @@
       "cliCmd": "trungtien-ui add inkwell-ui/layout-primitives",
       "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/layout-primitives",
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/layout-primitives.json"
+    },
+    {
+      "id": "inkwell-ui/meter",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "PigmentMeter",
+      "description": "Accessible pigment & capacity meter with 3 threshold zones (low/optimum/high), hachure/wash fill, and tabular readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/meter",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/meter.json"
+    },
+    {
+      "id": "inkwell-ui/number-stepper",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "NumberStepper",
+      "description": "Tactile hand-drawn numeric stepper for brush size, copies, or opacity with tabular numerals and min/max bounds.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/number-stepper.json"
     },
     {
       "id": "inkwell-ui/otp-input",
@@ -10978,6 +12731,27 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/radio-group.json"
     },
     {
+      "id": "inkwell-ui/rating",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "BrushRating",
+      "description": "Accessible 1-5 hand-drawn star or seal rating control with keyboard arrow navigation and live value readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/rating.json"
+    },
+    {
       "id": "inkwell-ui/resizable",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -11041,6 +12815,27 @@
       "cliCmd": "trungtien-ui add inkwell-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/secret-field.json"
+    },
+    {
+      "id": "inkwell-ui/segmented-control",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SegmentedControl",
+      "description": "Hand-drawn sliding segmented control with GPU transform brush indicator across all 5 art mediums.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json"
     },
     {
       "id": "inkwell-ui/select",
@@ -11153,6 +12948,27 @@
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/slider.json"
     },
     {
+      "id": "inkwell-ui/sparkline",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SketchSparkline",
+      "description": "Zero-dependency hand-drawn SVG mini sparkline chart with deterministic bowing, subtle wash fill, and interactive tabular hover readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/sparkline.json"
+    },
+    {
       "id": "inkwell-ui/spinner",
       "lib": "inkwell-ui",
       "libName": "Inkwell UI",
@@ -11172,6 +12988,27 @@
       "cliCmd": "trungtien-ui add inkwell-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/spinner",
       "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/spinner.json"
+    },
+    {
+      "id": "inkwell-ui/status-dot",
+      "lib": "inkwell-ui",
+      "libName": "Inkwell UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InkStatusDot",
+      "description": "Organic ink-drop and mineral seal status dot with 5 semantic tones and reduced-motion-safe pulse.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add inkwell-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/inkwell-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/inkwell-ui/r/status-dot.json"
     },
     {
       "id": "inkwell-ui/switch",
@@ -12307,6 +14144,7 @@
         "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json",
         "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
         "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json",
         "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/template-sumi-dev.json",
@@ -12669,6 +14507,25 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/avatar.json"
     },
     {
+      "id": "prism-ui/avatar-group",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping optical avatar stack with concentric cutout rings, semantic +N overflow counter, and hover focus elevation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/avatar.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add prism-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/avatar-group.json"
+    },
+    {
       "id": "prism-ui/badge",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -12745,6 +14602,25 @@
       "cliCmd": "trungtien-ui add prism-ui/calendar",
       "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/calendar",
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/calendar.json"
+    },
+    {
+      "id": "prism-ui/callout",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "OpticalCallout",
+      "description": "Single-border architectural note callout with subtle tonal tint, leading semantic accent stripe, optional action, and dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add prism-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/callout",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/callout.json"
     },
     {
       "id": "prism-ui/card",
@@ -12923,6 +14799,25 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/context-menu.json"
     },
     {
+      "id": "prism-ui/copy-field",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "CopyField",
+      "description": "Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and screen-reader confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add prism-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/copy-field.json"
+    },
+    {
       "id": "prism-ui/countdown",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -13023,6 +14918,25 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json"
     },
     {
+      "id": "prism-ui/empty-state",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "EmptyState",
+      "description": "Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add prism-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/empty-state.json"
+    },
+    {
       "id": "prism-ui/file-dropzone",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -13118,6 +15032,24 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/icon-button.json"
     },
     {
+      "id": "prism-ui/inline-edit",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InlineEdit",
+      "description": "Zero-layout-shift inline editable text control with matching view/edit geometry, Enter save, Escape cancel, and polite announcement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add prism-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/inline-edit.json"
+    },
+    {
       "id": "prism-ui/input",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -13206,6 +15138,43 @@
       "cliCmd": "trungtien-ui add prism-ui/liquid-progress-bar",
       "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/liquid-progress-bar",
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/liquid-progress-bar.json"
+    },
+    {
+      "id": "prism-ui/meter",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "OpticalMeter",
+      "description": "Semantic 3-zone capacity meter with GPU scaleX transform fill, optional segmented ticks, and WCAG meter ARIA roles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add prism-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/meter",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/meter.json"
+    },
+    {
+      "id": "prism-ui/number-stepper",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "NumberStepper",
+      "description": "Precision tactile numeric stepper with tabular-nums readout, long-press repeat, keyboard spinbutton semantics, and boundary clamping.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add prism-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/number-stepper.json"
     },
     {
       "id": "prism-ui/otp-input",
@@ -13305,6 +15274,24 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/radio-group.json"
     },
     {
+      "id": "prism-ui/rating",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "PrismRating",
+      "description": "Accessible optical star rating control with keyboard radiogroup navigation, pointer-only hover preview, and tabular numeric readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add prism-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/rating.json"
+    },
+    {
       "id": "prism-ui/resizable",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -13361,6 +15348,24 @@
       "cliCmd": "trungtien-ui add prism-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/secret-field.json"
+    },
+    {
+      "id": "prism-ui/segmented-control",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "OpticalSegmentedControl",
+      "description": "Tactile segmented radio group with a GPU-accelerated sliding optical pill, roving tabindex, and concentric radius geometry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add prism-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/segmented-control.json"
     },
     {
       "id": "prism-ui/select",
@@ -13443,6 +15448,25 @@
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/skeleton.json"
     },
     {
+      "id": "prism-ui/slide-to-confirm",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "slide-to-confirm",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SlideToConfirm",
+      "description": "High-stakes tactile confirmation slider with 1:1 pointer capture drag, velocity-aware commit threshold, keyboard fallback, and live announcement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/slide-to-confirm.json",
+      "cliCmd": "trungtien-ui add prism-ui/slide-to-confirm",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/slide-to-confirm",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/slide-to-confirm.json"
+    },
+    {
       "id": "prism-ui/slider",
       "lib": "prism-ui",
       "libName": "Prism UI",
@@ -13461,6 +15485,24 @@
       "cliCmd": "trungtien-ui add prism-ui/slider",
       "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/slider",
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/slider.json"
+    },
+    {
+      "id": "prism-ui/sparkline",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "OpticalSparkline",
+      "description": "Zero-dependency smooth SVG sparkline with pointer and keyboard scrubbing, unique gradient fills, and fixed-height tabular readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add prism-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/sparkline.json"
     },
     {
       "id": "prism-ui/spinner",
@@ -13498,6 +15540,24 @@
       "cliCmd": "trungtien-ui add prism-ui/stat-metric",
       "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/stat-metric",
       "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/stat-metric.json"
+    },
+    {
+      "id": "prism-ui/status-dot",
+      "lib": "prism-ui",
+      "libName": "Prism UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "StatusDot",
+      "description": "Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add prism-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/prism-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/prism-ui/r/status-dot.json"
     },
     {
       "id": "prism-ui/switch",
@@ -14048,6 +16108,7 @@
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
         "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/segmented-control.json",
         "https://trungtien-org.github.io/prism-ui/r/slider.json"
       ],
       "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/light-rig-control-bar.json",
@@ -14622,6 +16683,25 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/announcement-bar.json"
     },
     {
+      "id": "forma-ui/avatar-group",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "AvatarGroup",
+      "description": "Geometric overlapping avatar stack with concentric cutout borders, theme-aware shapes, and tabular +N overflow counter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/avatar.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add forma-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/avatar-group.json"
+    },
+    {
       "id": "forma-ui/avatar",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -14716,6 +16796,26 @@
       "cliCmd": "trungtien-ui add forma-ui/calendar",
       "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/calendar",
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/calendar.json"
+    },
+    {
+      "id": "forma-ui/callout",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "IndexCallout",
+      "description": "Swiss editorial indexed callout block (e.g. 01 / NOTE) with semantic tones, max 2-layer hairline framing, and optional action slot.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add forma-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/callout",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/callout.json"
     },
     {
       "id": "forma-ui/card",
@@ -14851,6 +16951,24 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/context-menu.json"
     },
     {
+      "id": "forma-ui/copy-field",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "CopyField",
+      "description": "Single-line architectural command/code copy field with width-stable Copied swap (70-110ms), polite live announcement, and click-to-select.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add forma-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/copy-field.json"
+    },
+    {
       "id": "forma-ui/countdown",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -14953,6 +17071,24 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/dropdown-menu.json"
     },
     {
+      "id": "forma-ui/empty-state",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "EmptyState",
+      "description": "Minimalist grid-aligned empty state container with geometric mark, index code, concise copy, and action slot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add forma-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/empty-state.json"
+    },
+    {
       "id": "forma-ui/file-dropzone",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -15050,6 +17186,24 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/icon-button.json"
     },
     {
+      "id": "forma-ui/inline-edit",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InlineEdit",
+      "description": "Zero-layout-shift inline headline and label editor with Enter save, Escape cancel, mobile 16px input safety, and polite status announcements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add forma-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/inline-edit.json"
+    },
+    {
       "id": "forma-ui/input-group",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -15120,6 +17274,42 @@
       "cliCmd": "trungtien-ui add forma-ui/label",
       "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/label",
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/label.json"
+    },
+    {
+      "id": "forma-ui/meter",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "GridMeter",
+      "description": "Segmented grid-calibrated meter with automatic low/mid/high semantic thresholds, native meter ARIA semantics, and tabular-nums telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add forma-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/meter",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/meter.json"
+    },
+    {
+      "id": "forma-ui/number-stepper",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "NumberStepper",
+      "description": "Precision tabular-nums numeric stepper with min/max/step bounds, press-and-hold repeat, tactile 0.94 press scale, and keyboard spinbutton support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add forma-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/number-stepper.json"
     },
     {
       "id": "forma-ui/otp-input",
@@ -15218,6 +17408,24 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/radio-group.json"
     },
     {
+      "id": "forma-ui/rating",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "GeometricRating",
+      "description": "Bauhaus/Swiss geometric 1-5 rating selector using pure squares, circles, triangles, or calibration bars with full radiogroup keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add forma-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/rating.json"
+    },
+    {
       "id": "forma-ui/resizable",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -15272,6 +17480,24 @@
       "cliCmd": "trungtien-ui add forma-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/secret-field.json"
+    },
+    {
+      "id": "forma-ui/segmented-control",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SegmentedControl",
+      "description": "Grid-locked single-select segmented control with GPU transform sliding indicator, arrow-key navigation, and reduced-motion parity.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add forma-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/segmented-control.json"
     },
     {
       "id": "forma-ui/select",
@@ -15374,6 +17600,24 @@
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/slider.json"
     },
     {
+      "id": "forma-ui/sparkline",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SteppedSparkline",
+      "description": "Zero-dependency stepped SVG sparkline with interactive pointer/keyboard scrubber, tabular-nums readout, and movement-aware stroke tokens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add forma-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/sparkline.json"
+    },
+    {
       "id": "forma-ui/spinner",
       "lib": "forma-ui",
       "libName": "Forma UI",
@@ -15390,6 +17634,42 @@
       "cliCmd": "trungtien-ui add forma-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/spinner",
       "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/spinner.json"
+    },
+    {
+      "id": "forma-ui/split-pane",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "split-pane",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SplitPane",
+      "description": "Grid-snapping two-pane layout with pointer drag, keyboard arrow/Home/End control, double-click reset, and automatic single-column mobile collapse.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/split-pane.json",
+      "cliCmd": "trungtien-ui add forma-ui/split-pane",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/split-pane",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/split-pane.json"
+    },
+    {
+      "id": "forma-ui/status-dot",
+      "lib": "forma-ui",
+      "libName": "Forma UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "StatusDot",
+      "description": "Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add forma-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/forma-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/forma-ui/r/status-dot.json"
     },
     {
       "id": "forma-ui/switch",
@@ -16614,6 +18894,25 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/announcement-bar.json"
     },
     {
+      "id": "gov-ui/avatar-group",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "avatar-group",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping institutional committee or faculty avatar stack with +N overflow counter and accessible member roster tooltip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/avatar.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/avatar-group.json",
+      "cliCmd": "trungtien-ui add gov-ui/avatar-group",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/avatar-group",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/avatar-group.json"
+    },
+    {
       "id": "gov-ui/avatar",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -16706,6 +19005,26 @@
       "cliCmd": "trungtien-ui add gov-ui/calendar",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/calendar",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/calendar.json"
+    },
+    {
+      "id": "gov-ui/callout",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "callout",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Callout",
+      "description": "Restrained legal notice or academic guidance callout with a semantic left accent rule and quiet neutral surface (no loud background fills).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/callout.json",
+      "cliCmd": "trungtien-ui add gov-ui/callout",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/callout",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/callout.json"
     },
     {
       "id": "gov-ui/card",
@@ -16857,6 +19176,25 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/context-menu.json"
     },
     {
+      "id": "gov-ui/copy-field",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "copy-field",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "CopyField",
+      "description": "One-click copyable identifier field for sample dossier codes (HS-2026-000123), student IDs (MHU-2026-001), or decree numbers with accessible live confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/copy-field.json",
+      "cliCmd": "trungtien-ui add gov-ui/copy-field",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/copy-field",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/copy-field.json"
+    },
+    {
       "id": "gov-ui/countdown",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -16892,6 +19230,25 @@
       "cliCmd": "trungtien-ui add gov-ui/date-picker",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/date-picker",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/date-picker.json"
+    },
+    {
+      "id": "gov-ui/description-list",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "description-list",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "DescriptionList",
+      "description": "Accessible key-value metadata summary list (<dl>/<dt>/<dd>) for dossiers, decrees, and student records with tabular numerals, responsive columns, and optional one-click copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/description-list.json",
+      "cliCmd": "trungtien-ui add gov-ui/description-list",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/description-list",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/description-list.json"
     },
     {
       "id": "gov-ui/dialog",
@@ -16956,6 +19313,25 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/dropdown-menu.json"
     },
     {
+      "id": "gov-ui/empty-state",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "empty-state",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "EmptyState",
+      "description": "Authoritative institutional empty state with role='status' for zero-dossier queues, missing course matches, or empty document inboxes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/empty-state.json",
+      "cliCmd": "trungtien-ui add gov-ui/empty-state",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/empty-state",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/empty-state.json"
+    },
+    {
       "id": "gov-ui/error-summary",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -16974,6 +19350,25 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/error-summary.json"
     },
     {
+      "id": "gov-ui/file-attachment",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "file-attachment",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "FileAttachment",
+      "description": "Compact single-row document attachment item displaying file format badge, tabular byte size, CA digital signature verification status, and touch-safe preview/download/remove actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/file-attachment.json",
+      "cliCmd": "trungtien-ui add gov-ui/file-attachment",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/file-attachment",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/file-attachment.json"
+    },
+    {
       "id": "gov-ui/file-dropzone",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -16990,6 +19385,24 @@
       "cliCmd": "trungtien-ui add gov-ui/file-dropzone",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/file-dropzone",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/file-dropzone.json"
+    },
+    {
+      "id": "gov-ui/filter-chip-bar",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "filter-chip-bar",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "FilterChipBar",
+      "description": "Accessible single- or multi-select filter chip bar with aria-pressed states, tabular item counts, tactile press response, optional mobile horizontal scroll fade, and quick reset.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/filter-chip-bar.json",
+      "cliCmd": "trungtien-ui add gov-ui/filter-chip-bar",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/filter-chip-bar",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/filter-chip-bar.json"
     },
     {
       "id": "gov-ui/form-field",
@@ -17068,6 +19481,24 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/icon-button.json"
     },
     {
+      "id": "gov-ui/inline-edit",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "inline-edit",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "InlineEdit",
+      "description": "In-place editable heading or dossier note field supporting Enter to save, Escape to cancel, and mobile-safe 16px input ergonomics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/inline-edit.json",
+      "cliCmd": "trungtien-ui add gov-ui/inline-edit",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/inline-edit",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/inline-edit.json"
+    },
+    {
       "id": "gov-ui/input-group",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -17138,6 +19569,42 @@
       "cliCmd": "trungtien-ui add gov-ui/label",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/label",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/label.json"
+    },
+    {
+      "id": "gov-ui/meter",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "meter",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "ProgressMeter",
+      "description": "Semantic three-threshold meter bar for academic credit accumulation and public-service SLA compliance with tabular values and ARIA meter role.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/meter.json",
+      "cliCmd": "trungtien-ui add gov-ui/meter",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/meter",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/meter.json"
+    },
+    {
+      "id": "gov-ui/number-stepper",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "number-stepper",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "NumberStepper",
+      "description": "Tactile numeric stepper for dossier copy counts or academic credit quantities with tabular numerals, min/max bounds, and keyboard spinbutton support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/number-stepper.json",
+      "cliCmd": "trungtien-ui add gov-ui/number-stepper",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/number-stepper",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/number-stepper.json"
     },
     {
       "id": "gov-ui/otp-input",
@@ -17236,6 +19703,24 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/radio-group.json"
     },
     {
+      "id": "gov-ui/rating",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "rating",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "ServiceRating",
+      "description": "WCAG 2.2 AAA accessible 1-5 citizen service satisfaction rating control with full keyboard navigation, explicit text levels, and tabular score readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/rating.json",
+      "cliCmd": "trungtien-ui add gov-ui/rating",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/rating",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/rating.json"
+    },
+    {
       "id": "gov-ui/resizable",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -17290,6 +19775,24 @@
       "cliCmd": "trungtien-ui add gov-ui/secret-field",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/secret-field",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/secret-field.json"
+    },
+    {
+      "id": "gov-ui/segmented-control",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "segmented-control",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SegmentedControl",
+      "description": "Tactile segmented control for switching dossier views or academic terms with a transform-sliding indicator and roving arrow-key navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/segmented-control.json",
+      "cliCmd": "trungtien-ui add gov-ui/segmented-control",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/segmented-control",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/segmented-control.json"
     },
     {
       "id": "gov-ui/select",
@@ -17389,6 +19892,24 @@
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/slider.json"
     },
     {
+      "id": "gov-ui/sparkline",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "sparkline",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "Sparkline",
+      "description": "Zero-dependency SVG mini trend chart for weekly or monthly dossier resolution throughput with tabular numerals and accessible trend summary.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/sparkline.json",
+      "cliCmd": "trungtien-ui add gov-ui/sparkline",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/sparkline",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/sparkline.json"
+    },
+    {
       "id": "gov-ui/spinner",
       "lib": "gov-ui",
       "libName": "Gov UI",
@@ -17405,6 +19926,42 @@
       "cliCmd": "trungtien-ui add gov-ui/spinner",
       "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/spinner",
       "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/spinner.json"
+    },
+    {
+      "id": "gov-ui/split-pane",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "split-pane",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "SplitPane",
+      "description": "Accessible pointer-and-keyboard resizable dual-pane layout for comparing sample legal decrees or reviewing dossiers alongside routing memos, collapsing smoothly on mobile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/split-pane.json",
+      "cliCmd": "trungtien-ui add gov-ui/split-pane",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/split-pane",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/split-pane.json"
+    },
+    {
+      "id": "gov-ui/status-dot",
+      "lib": "gov-ui",
+      "libName": "Gov UI",
+      "slug": "status-dot",
+      "type": "registry:ui",
+      "group": "ui",
+      "title": "StatusDot",
+      "description": "Compact semantic status indicator dot with accessible Vietnamese/English label for public-service dossier lifecycle stages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "installCmd": "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/status-dot.json",
+      "cliCmd": "trungtien-ui add gov-ui/status-dot",
+      "docsUrl": "https://trungtien-org.github.io/gov-ui/docs/status-dot",
+      "jsonUrl": "https://trungtien-org.github.io/gov-ui/r/status-dot.json"
     },
     {
       "id": "gov-ui/switch",
@@ -18394,7 +20951,6 @@
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/gov-ui/r/button.json",
-        "https://trungtien-org.github.io/gov-ui/r/card.json",
         "https://trungtien-org.github.io/gov-ui/r/form-field.json",
         "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
         "https://trungtien-org.github.io/gov-ui/r/input.json",

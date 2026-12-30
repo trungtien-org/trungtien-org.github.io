@@ -52,14 +52,14 @@ function runMcp(requests, useContentLength = false, cwd = "/tmp") {
   return messages;
 }
 
-test("CLI runs standalone from /tmp and reports 7 libs, 737 items, 35 themes, 62 skills", () => {
-  assert.equal(runCli(["--version"]).trim(), "1.0.0");
+test("CLI runs standalone from /tmp and reports 7 libs, 824 items, 35 themes, 62 skills (v1.2.0)", () => {
+  assert.equal(runCli(["--version"]).trim(), "1.2.0");
 
   const libs = JSON.parse(runCli(["libs", "--json"]));
   assert.equal(libs.count, 7);
 
   const list = JSON.parse(runCli(["list", "--json"]));
-  assert.equal(list.count, 737);
+  assert.equal(list.count, 824);
 
   const search = JSON.parse(runCli(["search", "kanban", "--json"]));
   assert.ok(search.count >= 7, `Expected >=7 kanban matches, got ${search.count}`);
@@ -92,20 +92,23 @@ test("MCP server supports NDJSON from /tmp with 8 tools and 3 resources", () => 
       { jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "list_themes", arguments: {} } },
       { jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "get_install_command", arguments: { id: "gov-ui/vneid-sso-auth-card" } } },
       { jsonrpc: "2.0", id: 10, method: "resources/read", params: { uri: "trungtien://llms.txt" } },
+      { jsonrpc: "2.0", id: 11, method: "tools/call", params: { name: "compare_across_libraries", arguments: { concept: "segmented-control" } } },
     ],
     false,
     "/tmp",
   );
 
   assert.equal(responses[0].result.serverInfo.name, "trungtien-ui-mcp");
+  assert.equal(responses[0].result.serverInfo.version, "1.2.0");
   assert.equal(responses[1].result.tools.length, 8);
   assert.equal(responses[2].result.resources.length, 3);
 
   const libs = JSON.parse(responses[3].result.content[0].text);
   assert.equal(libs.count, 7);
+  assert.equal(libs.stats.comparisonCount, 20);
 
   const comps = JSON.parse(responses[4].result.content[0].text);
-  assert.equal(comps.count, 737);
+  assert.equal(comps.count, 824);
 
   const cmp = JSON.parse(responses[5].result.content[0].text);
   assert.equal(cmp.count, 7);
@@ -123,6 +126,10 @@ test("MCP server supports NDJSON from /tmp with 8 tools and 3 resources", () => 
   );
 
   assert.ok(responses[9].result.contents[0].text.includes("trungtien-org UI Ecosystem"));
+
+  const wave6Cmp = JSON.parse(responses[10].result.content[0].text);
+  assert.equal(wave6Cmp.mode, "curated");
+  assert.equal(wave6Cmp.count, 7);
 });
 
 test("MCP server supports Content-Length framing from /tmp", () => {

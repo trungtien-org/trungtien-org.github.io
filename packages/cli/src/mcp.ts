@@ -7,116 +7,125 @@ interface JsonRpcRequest {
   params?: Record<string, unknown>;
 }
 
-const TOOLS = [
-  {
-    name: "list_libraries",
-    description:
-      "List all 7 independent trungtien-org UI libraries (nibble-ui, dial-ui, folio-ui, inkwell-ui, prism-ui, forma-ui, gov-ui) with versions, counts, 5 themes each, live URLs and registry endpoints.",
-    inputSchema: { type: "object", properties: {} },
-  },
-  {
-    name: "list_components",
-    description:
-      "List all 737 shadcn registry items across all 7 libraries, optionally filtered by library slug or item type (style, ui, block).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        lib: { type: "string", description: "Optional library slug (e.g. prism-ui, gov-ui, nibble-ui)" },
-        type: {
-          type: "string",
-          enum: ["all", "style", "ui", "block", "registry:style", "registry:ui", "registry:block"],
+const MCP_VERSION = "1.2.0";
+
+function buildTools(catalog: HubCatalog) {
+  const { libraryCount, itemCount, themeCount, modeCount, skillCount, comparisonCount } = catalog.stats;
+  const conceptSample = catalog.comparisons.map((c) => c.key).join(", ");
+  return [
+    {
+      name: "list_libraries",
+      description:
+        `List all ${libraryCount} independent trungtien-org UI libraries (nibble-ui, dial-ui, folio-ui, inkwell-ui, prism-ui, forma-ui, gov-ui) with versions, counts, 5 themes each, live URLs and registry endpoints.`,
+      inputSchema: { type: "object", properties: {} },
+    },
+    {
+      name: "list_components",
+      description:
+        `List all ${itemCount} shadcn registry items across all ${libraryCount} libraries, optionally filtered by library slug or item type (style, ui, block).`,
+      inputSchema: {
+        type: "object",
+        properties: {
+          lib: { type: "string", description: "Optional library slug (e.g. prism-ui, gov-ui, nibble-ui)" },
+          type: {
+            type: "string",
+            enum: ["all", "style", "ui", "block", "registry:style", "registry:ui", "registry:block"],
+          },
         },
       },
     },
-  },
-  {
-    name: "search_components",
-    description: "Search across all 737 components and blocks by keyword, optionally scoped to one library.",
-    inputSchema: {
-      type: "object",
-      required: ["query"],
-      properties: {
-        query: { type: "string" },
-        lib: { type: "string" },
+    {
+      name: "search_components",
+      description: `Search across all ${itemCount} components and blocks by keyword, optionally scoped to one library.`,
+      inputSchema: {
+        type: "object",
+        required: ["query"],
+        properties: {
+          query: { type: "string" },
+          lib: { type: "string" },
+        },
       },
     },
-  },
-  {
-    name: "get_component",
-    description: "Get full metadata, dependencies, docs URL, JSON URL, and install commands for a component (`<lib>/<slug>`).",
-    inputSchema: {
-      type: "object",
-      required: ["id"],
-      properties: {
-        id: { type: "string", description: "Component identifier in <lib>/<slug> format, e.g. prism-ui/optical-card" },
+    {
+      name: "get_component",
+      description: "Get full metadata, dependencies, docs URL, JSON URL, and install commands for a component (`<lib>/<slug>`).",
+      inputSchema: {
+        type: "object",
+        required: ["id"],
+        properties: {
+          id: { type: "string", description: "Component identifier in <lib>/<slug> format, e.g. prism-ui/optical-card" },
+        },
       },
     },
-  },
-  {
-    name: "compare_across_libraries",
-    description:
-      "Compare how a component concept (e.g. button, card, data-table, kanban-board, ai-agent, execution-trace, uptime-heatmap, focus-timer, auth, pricing, 404) is crafted across all 7 libraries.",
-    inputSchema: {
-      type: "object",
-      required: ["concept"],
-      properties: {
-        concept: { type: "string" },
+    {
+      name: "compare_across_libraries",
+      description:
+        `Compare how ${comparisonCount} curated component concepts (${conceptSample}) are crafted across all ${libraryCount} libraries.`,
+      inputSchema: {
+        type: "object",
+        required: ["concept"],
+        properties: {
+          concept: { type: "string" },
+        },
       },
     },
-  },
-  {
-    name: "list_themes",
-    description: "List all 35 themes (× Light/Dark = 70 modes) across the 7 libraries with live showcase deep links.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        lib: { type: "string" },
+    {
+      name: "list_themes",
+      description: `List all ${themeCount} themes (× Light/Dark = ${modeCount} modes) across the ${libraryCount} libraries with live showcase deep links.`,
+      inputSchema: {
+        type: "object",
+        properties: {
+          lib: { type: "string" },
+        },
       },
     },
-  },
-  {
-    name: "list_skills",
-    description: "List all 62 modular AI skills across the 7 libraries with install commands.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        lib: { type: "string" },
+    {
+      name: "list_skills",
+      description: `List all ${skillCount} modular AI skills across the ${libraryCount} libraries with install commands.`,
+      inputSchema: {
+        type: "object",
+        properties: {
+          lib: { type: "string" },
+        },
       },
     },
-  },
-  {
-    name: "get_install_command",
-    description: "Resolve `<lib>/<slug>` into the canonical `npx shadcn@latest add https://trungtien-org.github.io/<lib>/r/<slug>.json` command.",
-    inputSchema: {
-      type: "object",
-      required: ["id"],
-      properties: {
-        id: { type: "string", description: "Component identifier in <lib>/<slug> format" },
+    {
+      name: "get_install_command",
+      description: "Resolve `<lib>/<slug>` into the canonical `npx shadcn@latest add https://trungtien-org.github.io/<lib>/r/<slug>.json` command.",
+      inputSchema: {
+        type: "object",
+        required: ["id"],
+        properties: {
+          id: { type: "string", description: "Component identifier in <lib>/<slug> format" },
+        },
       },
     },
-  },
-];
+  ];
+}
 
-const RESOURCES = [
-  {
-    uri: "trungtien://llms.txt",
-    name: "trungtien-org Ecosystem llms.txt",
-    description: "Unified AI index covering all 7 trungtien-org UI libraries, CLI, MCP, and endpoints.",
-    mimeType: "text/plain",
-  },
-  {
-    uri: "trungtien://catalog.json",
-    name: "trungtien-org Full Catalog JSON",
-    description: "Complete structured JSON catalog (7 libraries, 737 items, 35 themes, 62 skills, 11 comparisons).",
-    mimeType: "application/json",
-  },
-  {
-    uri: "trungtien://registry.json",
-    name: "trungtien-org Unified shadcn Meta-Registry",
-    description: "Unified shadcn meta-registry pointing all 737 items to canonical HTTPS JSON URLs.",
-    mimeType: "application/json",
-  },
-];
+function buildResources(catalog: HubCatalog) {
+  const { libraryCount, itemCount, themeCount, skillCount, comparisonCount } = catalog.stats;
+  return [
+    {
+      uri: "trungtien://llms.txt",
+      name: "trungtien-org Ecosystem llms.txt",
+      description: `Unified AI index covering all ${libraryCount} trungtien-org UI libraries, CLI, MCP, and endpoints.`,
+      mimeType: "text/plain",
+    },
+    {
+      uri: "trungtien://catalog.json",
+      name: "trungtien-org Full Catalog JSON",
+      description: `Complete structured JSON catalog (${libraryCount} libraries, ${itemCount} items, ${themeCount} themes, ${skillCount} skills, ${comparisonCount} comparisons).`,
+      mimeType: "application/json",
+    },
+    {
+      uri: "trungtien://registry.json",
+      name: "trungtien-org Unified shadcn Meta-Registry",
+      description: `Unified shadcn meta-registry pointing all ${itemCount} items to canonical HTTPS JSON URLs.`,
+      mimeType: "application/json",
+    },
+  ];
+}
 
 function normalizeType(raw: unknown): string | null {
   if (typeof raw !== "string" || !raw || raw === "all") return null;
@@ -250,6 +259,8 @@ export async function runMcpServer(): Promise<void> {
     process.exit(1);
   }
 
+  const tools = buildTools(catalog);
+  const resources = buildResources(catalog);
   let buffer = "";
   let useContentLength = false;
 
@@ -264,7 +275,7 @@ export async function runMcpServer(): Promise<void> {
           result: {
             protocolVersion: "2024-11-05",
             capabilities: { tools: {}, resources: {} },
-            serverInfo: { name: "trungtien-ui-mcp", version: "1.0.0" },
+            serverInfo: { name: "trungtien-ui-mcp", version: MCP_VERSION },
           },
         },
         useContentLength,
@@ -273,7 +284,7 @@ export async function runMcpServer(): Promise<void> {
     }
 
     if (req.method === "tools/list") {
-      sendJson({ jsonrpc: "2.0", id: req.id, result: { tools: TOOLS } }, useContentLength);
+      sendJson({ jsonrpc: "2.0", id: req.id, result: { tools } }, useContentLength);
       return;
     }
 
@@ -296,7 +307,7 @@ export async function runMcpServer(): Promise<void> {
 
     if (req.method === "resources/list") {
       sendJson(
-        { jsonrpc: "2.0", id: req.id, result: { resources: RESOURCES } },
+        { jsonrpc: "2.0", id: req.id, result: { resources } },
         useContentLength,
       );
       return;

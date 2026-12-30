@@ -1,10 +1,10 @@
-# `trungtien-org` Unified UI Ecosystem (`trungtien-ui-hub` v1.0.0)
+# `trungtien-org` Unified UI Ecosystem (`trungtien-ui-hub` v1.2.0)
 
 [![CI](https://github.com/trungtien-org/trungtien-org.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/trungtien-org.github.io/actions/workflows/ci.yml)
 [![Pages](https://github.com/trungtien-org/trungtien-org.github.io/actions/workflows/pages.yml/badge.svg)](https://trungtien-org.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **7 Independent Aesthetic Worlds · 35 Themes × Light/Dark (70 Modes) · 737 shadcn Registry Items · 62 Modular AI Skills · 1 Unified CLI & Single stdio MCP Server.**
+> **7 Independent Aesthetic Worlds · 35 Themes × Light/Dark (70 Modes) · 824 shadcn Registry Items · 20 Cross-World Comparisons · 62 Modular AI Skills · 1 Unified CLI & Single stdio MCP Server.**
 
 Live Portal: **[https://trungtien-org.github.io/](https://trungtien-org.github.io/)**
 
@@ -20,20 +20,20 @@ Each library stays clean and independent in its own repository and GitHub Pages 
 
 | Library | Version | Items | 5 Themes (× Light/Dark) | Icons | Skills | Live Showcase |
 |---|---:|---:|---|---:|---:|---|
-| **[Nibble UI](https://github.com/trungtien-org/nibble-ui)** | `v0.14.0` | **113** | `8bit`, `gameboy`, `rpg`, `win98`, `neo` | 113 | 12 | [trungtien-org.github.io/nibble-ui/](https://trungtien-org.github.io/nibble-ui/) |
-| **[Gov UI](https://github.com/trungtien-org/gov-ui)** | `v2.2.0` | **108** | `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc` | 68 | 8 | [trungtien-org.github.io/gov-ui/](https://trungtien-org.github.io/gov-ui/) |
-| **[Folio UI](https://github.com/trungtien-org/folio-ui)** | `v2.3.0` | **106** | `risograph`, `broadsheet`, `notebook`, `blueprint`, `zine` | 52 | 8 | [trungtien-org.github.io/folio-ui/](https://trungtien-org.github.io/folio-ui/) |
-| **[Forma UI](https://github.com/trungtien-org/forma-ui)** | `v2.3.0` | **105** | `swiss`, `bauhaus`, `brutal`, `tui`, `poster` | 48 | 8 | [trungtien-org.github.io/forma-ui/](https://trungtien-org.github.io/forma-ui/) |
-| **[Dial UI](https://github.com/trungtien-org/dial-ui)** | `v2.3.0` | **102** | `rams`, `field`, `eurorack`, `avionics`, `oscilloscope` | 71 | 8 | [trungtien-org.github.io/dial-ui/](https://trungtien-org.github.io/dial-ui/) |
-| **[Inkwell UI](https://github.com/trungtien-org/inkwell-ui)** | `v2.3.0` | **102** | `ink`, `draft`, `watercolor`, `woodblock`, `chalk` | 65 | 8 | [trungtien-org.github.io/inkwell-ui/](https://trungtien-org.github.io/inkwell-ui/) |
-| **[Prism UI](https://github.com/trungtien-org/prism-ui)** | `v2.3.0` | **101** | `liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian` | 76 | 10 | [trungtien-org.github.io/prism-ui/](https://trungtien-org.github.io/prism-ui/) |
-| **Total** | **`v1.0.0`** | **737** | **35 themes (70 modes)** | **493** | **62** | **[trungtien-org.github.io/](https://trungtien-org.github.io/)** |
+| **[Nibble UI](https://github.com/trungtien-org/nibble-ui)** | `v0.15.0` | **125** | `8bit`, `gameboy`, `rpg`, `win98`, `neo` | 113 | 12 | [trungtien-org.github.io/nibble-ui/](https://trungtien-org.github.io/nibble-ui/) |
+| **[Gov UI](https://github.com/trungtien-org/gov-ui)** | `v2.3.1` | **123** | `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc` | 68 | 8 | [trungtien-org.github.io/gov-ui/](https://trungtien-org.github.io/gov-ui/) |
+| **[Folio UI](https://github.com/trungtien-org/folio-ui)** | `v2.4.0` | **118** | `risograph`, `broadsheet`, `notebook`, `blueprint`, `zine` | 52 | 8 | [trungtien-org.github.io/folio-ui/](https://trungtien-org.github.io/folio-ui/) |
+| **[Forma UI](https://github.com/trungtien-org/forma-ui)** | `v2.4.0` | **117** | `swiss`, `bauhaus`, `brutal`, `tui`, `poster` | 48 | 8 | [trungtien-org.github.io/forma-ui/](https://trungtien-org.github.io/forma-ui/) |
+| **[Dial UI](https://github.com/trungtien-org/dial-ui)** | `v2.4.0` | **114** | `rams`, `field`, `eurorack`, `avionics`, `oscilloscope` | 71 | 8 | [trungtien-org.github.io/dial-ui/](https://trungtien-org.github.io/dial-ui/) |
+| **[Inkwell UI](https://github.com/trungtien-org/inkwell-ui)** | `v2.4.0` | **114** | `ink`, `draft`, `watercolor`, `woodblock`, `chalk` | 65 | 8 | [trungtien-org.github.io/inkwell-ui/](https://trungtien-org.github.io/inkwell-ui/) |
+| **[Prism UI](https://github.com/trungtien-org/prism-ui)** | `v2.4.0` | **113** | `liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian` | 76 | 10 | [trungtien-org.github.io/prism-ui/](https://trungtien-org.github.io/prism-ui/) |
+| **Total** | **`v1.2.0`** | **824** | **35 themes (70 modes)** | **493** | **62** | **[trungtien-org.github.io/](https://trungtien-org.github.io/)** |
 
 ---
 
 ## Single Unified CLI & stdio MCP Server (`@trungtien-org/ui-cli`)
 
-Instead of wiring 7 separate MCP servers, attach **one** zero-dependency stdio MCP server covering all 7 libraries, 737 components, 35 themes, and 62 AI skills.
+Instead of wiring 7 separate MCP servers, attach **one** zero-dependency stdio MCP server covering all 7 libraries, 824 components, 20 cross-world comparisons, 35 themes, and 62 AI skills.
 
 ### MCP Configuration (Claude Desktop · Cursor · Windsurf · Antigravity)
 

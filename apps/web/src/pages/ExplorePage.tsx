@@ -135,7 +135,11 @@ export function ExplorePage({ catalog, locale, initialSearch }: ExplorePageProps
                   ? "Lọc theo tên, slug, thư viện hoặc mô tả…"
                   : "Filter by name, slug, library, or description…"
               }
-              aria-label={vi ? "Tìm kiếm trong 737 components" : "Search across 737 components"}
+              aria-label={
+                vi
+                  ? `Tìm kiếm trong ${formatNumber(catalog.stats.itemCount, locale)} components`
+                  : `Search across ${formatNumber(catalog.stats.itemCount, locale)} components`
+              }
               className="h-11 w-full rounded-lg border border-input bg-background pr-10 pl-10 text-base text-foreground placeholder:text-muted-foreground sm:h-9 sm:pr-9 sm:pl-9 sm:text-[13px]"
             />
             {query ? (

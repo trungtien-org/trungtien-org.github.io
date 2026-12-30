@@ -92,9 +92,9 @@ const SCENARIOS: ScenarioRow[] = [
     primarySlug: "nibble-ui",
     secondarySlug: "dial-ui",
     reasonVi:
-      "113 items pixel hoàn chỉnh qua 5 kỷ nguyên (8-Bit, Game Boy, RPG, Win98, Neo), 113 icon pixel 16×16, dither Bayer & âm thanh 8-bit.",
+      "Hệ sinh thái pixel hoàn chỉnh qua 5 kỷ nguyên (8-Bit, Game Boy, RPG, Win98, Neo), 113 icon pixel 16×16, dither Bayer & âm thanh 8-bit.",
     reasonEn:
-      "113 pixel components across 5 eras (8-Bit, Game Boy, RPG, Win98, Neo), 113 16×16 pixel icons, Bayer dithering & 8-bit audio.",
+      "Complete pixel ecosystem across 5 eras (8-Bit, Game Boy, RPG, Win98, Neo), 113 16×16 pixel icons, Bayer dithering & 8-bit audio.",
   },
 ];
 

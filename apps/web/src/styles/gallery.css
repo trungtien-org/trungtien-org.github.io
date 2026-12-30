@@ -34,6 +34,8 @@
   border: 1px solid var(--border);
   max-width: 100%;
   min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
   transition:
     background-color var(--kn-dur-fast) var(--kn-ease-out),
     border-color var(--kn-dur-fast) var(--kn-ease-out),

@@ -3,13 +3,14 @@
  * scripts/sync-catalog.mjs
  * Single-source-of-truth aggregator for all 7 trungtien-org UI libraries.
  *
- * Strictly READ-ONLY on sibling repos under /home/quantri/projects/trungtien-org/<lib>.
+ * Strictly READ-ONLY on sibling repos resolved via HUB_<SLUG>_UI or HUB_LIBRARY_ROOT.
  * Supports --remote to fetch from https://trungtien-org.github.io/<lib>/ when local siblings are absent.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeLibrarySkills, resolveCliPackageName } from "./lib/skill-command.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -26,6 +27,7 @@ const LIBRARY_SPECS = [
   {
     slug: "nibble-ui",
     name: "Nibble UI",
+    cliPackage: "@nibble-ui/cli",
     providerSlug: "nibble-provider",
     styleSlug: "nibble-styles",
     docsPrefix: "docs/components",
@@ -913,9 +915,11 @@ async function loadLibraryData(spec) {
     if (fs.existsSync(heroPath)) {
       fs.copyFileSync(heroPath, path.join(destDir, "hero.png"));
     }
+    const cliPackage = resolveCliPackageName(spec, localDir);
     return {
       source: "local",
       version: pkg.version || registry.version || "1.0.0",
+      cliPackage,
       registry,
       skillsRaw,
     };
@@ -941,37 +945,14 @@ async function loadLibraryData(spec) {
   return {
     source: "remote",
     version,
+    cliPackage: resolveCliPackageName(spec),
     registry,
     skillsRaw,
   };
 }
 
-function normalizeSkills(spec, skillsRaw) {
-  const arr = Array.isArray(skillsRaw) ? skillsRaw : skillsRaw.skills || [];
-  return arr.map((s) => {
-    const name = s.name || s.id || s.slug;
-    const title = s.title || name;
-    const titleVi = s.titleVi || title;
-    const summary = s.summary || s.description || "";
-    const summaryVi = s.summaryVi || summary;
-    const category = s.category || (Array.isArray(s.tags) && s.tags[0]) || "core";
-    const tags = Array.isArray(s.tags) ? s.tags : [category];
-    const relPath = s.path || `${name}/SKILL.md`;
-    return {
-      id: `${spec.slug}/${name}`,
-      lib: spec.slug,
-      libName: spec.name,
-      name,
-      title,
-      titleVi,
-      summary,
-      summaryVi,
-      category,
-      tags,
-      installCmd: `npx @trungtien-org/${spec.slug}-cli skill add ${name}`,
-      repoUrl: `https://github.com/trungtien-org/${spec.slug}/blob/main/skills/${relPath}`,
-    };
-  });
+function normalizeSkills(spec, skillsRaw, cliPackage) {
+  return normalizeLibrarySkills(spec, skillsRaw, cliPackage);
 }
 
 function generateLlmsTxt(catalog) {
@@ -1090,7 +1071,7 @@ async function main() {
   for (const spec of LIBRARY_SPECS) {
     const loaded = await loadLibraryData(spec);
     const rawItems = loaded.registry.items || [];
-    const libSkills = normalizeSkills(spec, loaded.skillsRaw);
+    const libSkills = normalizeSkills(spec, loaded.skillsRaw, loaded.cliPackage);
 
     let uiCount = 0;
     let blockCount = 0;

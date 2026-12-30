@@ -79,15 +79,19 @@ function DocsPreview({
         }}
       >
         <div className="flex items-center justify-between gap-3 border-b border-border p-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="tt-pill-success rounded px-2 py-0.5 font-mono text-[11px] font-medium">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <span className="tt-pill-success shrink-0 whitespace-nowrap rounded px-2 py-0.5 font-mono text-[11px] font-medium">
               {vi ? "Tài liệu gốc" : "Live docs"}
             </span>
-            <a className="truncate text-sm font-medium underline underline-offset-4" href={item.docsUrl} target="_blank" rel="noreferrer">
+            <a className="min-w-0 truncate text-sm font-medium underline underline-offset-4" href={item.docsUrl} target="_blank" rel="noreferrer">
               {item.id} · {vi ? "Mở riêng" : "Open separately"} ↗
             </a>
           </div>
-          <button type="button" className="control !min-h-8" onClick={() => dialog.current?.close()}>
+          <button
+            type="button"
+            className="control shrink-0 whitespace-nowrap !min-h-8"
+            onClick={() => dialog.current?.close()}
+          >
             {vi ? "Đóng" : "Close"}
           </button>
         </div>

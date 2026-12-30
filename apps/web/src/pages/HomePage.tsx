@@ -388,7 +388,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
       {/* Verified Docs Component Crops Strip */}
       <section aria-labelledby="real-crops-heading" className="mt-12 border-t border-border pt-7">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
+          <div className="min-w-0 flex-1">
             <h2
               id="real-crops-heading"
               className="text-lg font-semibold tracking-[-0.02em] text-foreground"
@@ -402,7 +402,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
             </p>
           </div>
           <div
-            className="inline-flex self-start rounded-lg border border-border bg-card p-0.5 sm:self-auto"
+            className="inline-flex shrink-0 self-start rounded-lg border border-border bg-card p-0.5 sm:self-auto"
             role="group"
             aria-label={vi ? "Loại component chụp gốc" : "Real crop component"}
           >
@@ -412,7 +412,7 @@ export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
                 type="button"
                 aria-pressed={cropKind === kind}
                 onClick={() => setCropKind(kind)}
-                className="choice !min-h-8 capitalize"
+                className="choice shrink-0 whitespace-nowrap !min-h-8 capitalize"
               >
                 {kind}
               </button>

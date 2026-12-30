@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>trungtien-ui — Đang chuyển hướng…</title>
+    <title>404 — Motifa</title>
+    <meta name="robots" content="noindex" />
     <script>
       (function () {
         var loc = window.location;
@@ -24,13 +25,16 @@
             return;
           }
         }
-        // Redirect Portal SPA routes cleanly back to root with __route
+        // Only rescue legacy portal routes. Unknown URLs must stay HTTP 404.
+        if (!["/explore", "/compare", "/themes", "/mcp"].includes(p.replace(/\/$/, ""))) return;
         var encoded = encodeURIComponent(p + loc.search + loc.hash);
         loc.replace(loc.origin + "/?__route=" + encoded);
       })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/">trungtien-ui</a>…</p>
+    <h1>404</h1>
+    <p>Không tìm thấy trang · Page not found</p>
+    <a href="/">Motifa</a>
   </body>
 </html>

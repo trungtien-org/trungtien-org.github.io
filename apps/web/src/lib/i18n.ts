@@ -18,26 +18,26 @@ export function getPageTitle(
   switch (page) {
     case "explore":
       return vi
-        ? `Khám phá ${items} Components — trungtien-ui`
-        : `Explore ${items} Components — trungtien-ui`;
+        ? `Xem ${items} thành phần UI — Motifa`
+        : `Browse ${items} UI components — Motifa`;
     case "themes":
       return vi
-        ? `${themes} Themes × Sáng/Tối — trungtien-ui`
-        : `${themes} Themes × Light/Dark — trungtien-ui`;
+        ? `${themes} chủ đề chất liệu & bảng màu — Motifa`
+        : `${themes} Material & Color Themes — Motifa`;
     case "compare":
       return vi
-        ? `So sánh ${libs} Thư viện UI — trungtien-ui`
-        : `Compare ${libs} UI Libraries — trungtien-ui`;
+        ? `So sánh ${libs} phong cách UI — Motifa`
+        : `Compare ${libs} UI styles — Motifa`;
     case "mcp":
       return vi
-        ? `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`
-        : `1 CLI, 1 MCP Server & ${skills} AI Skills — trungtien-ui`;
+        ? `CLI, máy chủ MCP & ${skills} AI Skills — Motifa`
+        : `CLI, MCP Server & ${skills} AI Skills — Motifa`;
     case "not-found":
-      return vi ? "Không tìm thấy trang — trungtien-ui" : "Page Not Found — trungtien-ui";
+      return vi ? "Không tìm thấy trang — Motifa" : "Page Not Found — Motifa";
     default:
       return vi
-        ? `trungtien-ui — ${libs} Thế giới · ${themes} Themes · ${items} Components · 1 CLI & MCP`
-        : `trungtien-ui — ${libs} Worlds · ${themes} Themes · ${items} Components · 1 CLI & MCP`;
+        ? `Motifa — Chọn phong cách cho giao diện React`
+        : `Motifa — Choose a style for React UI`;
   }
 }
 
@@ -52,7 +52,7 @@ export const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
 };
 
 export const GROUP_LABELS: Record<string, { vi: string; en: string }> = {
-  all: { vi: "Tất cả", en: "All" },
+  all: { vi: "Tất cả nhóm", en: "All groups" },
   foundation: { vi: "Nền tảng", en: "Foundation" },
   ui: { vi: "Base UI", en: "Base UI" },
   block: { vi: "Blocks & Studios", en: "Blocks & Studios" },

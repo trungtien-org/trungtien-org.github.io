@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Check, Copy } from "lucide-react";
+import { AlertCircle, Check, Copy } from "lucide-react";
+import { copyToClipboard } from "../lib/clipboard";
 
 interface CopyButtonProps {
   text: string;
@@ -9,6 +10,7 @@ interface CopyButtonProps {
   size?: "xs" | "sm";
   variant?: "ghost" | "outline";
   className?: string;
+  onCopied?: () => void;
 }
 
 export function CopyButton({
@@ -19,26 +21,43 @@ export function CopyButton({
   size = "sm",
   variant = "ghost",
   className = "",
+  onCopied,
 }: CopyButtonProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+  const requestSeqRef = React.useRef(0);
+  const vi = typeof document !== "undefined" ? document.documentElement.lang !== "en" : true;
+
+  const clearTimer = React.useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  React.useEffect(() => clearTimer, [clearTimer]);
 
   const handleCopy = React.useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+    // Cancel any previous reset timer so an older success timer can never mask a newer error.
+    clearTimer();
+    const seq = ++requestSeqRef.current;
+    const ok = await copyToClipboard(text);
+    if (seq !== requestSeqRef.current) return;
+
+    if (!ok) {
+      setStatus("error");
+      return;
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  }, [text]);
+
+    setStatus("copied");
+    onCopied?.();
+    timerRef.current = window.setTimeout(() => {
+      if (seq === requestSeqRef.current) {
+        setStatus("idle");
+        timerRef.current = null;
+      }
+    }, 1600);
+  }, [clearTimer, onCopied, text]);
 
   const sizeCls =
     size === "xs"
@@ -54,23 +73,44 @@ export function CopyButton({
       ? "border border-border bg-card hover:bg-muted/70"
       : "bg-transparent hover:bg-background/80";
 
+  const copied = status === "copied";
+  const failed = status === "error";
+
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-label={ariaLabel}
-      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium text-muted-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground active:scale-[0.94] motion-reduce:transition-none ${sizeCls} ${surfaceCls} ${className}`}
-    >
-      {copied ? (
-        <Check className="size-3.5 text-foreground" aria-hidden="true" />
-      ) : (
-        <Copy className="size-3.5" aria-hidden="true" />
-      )}
-      {label ? (
-        <span className={copied ? "text-foreground" : undefined}>
-          {copied ? (copiedLabel ?? label) : label}
-        </span>
-      ) : null}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={ariaLabel}
+        data-copy-state={status}
+        className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground active:scale-[0.94] motion-reduce:transition-none ${
+          failed ? "text-(--motifa-accent-fg)" : "text-muted-foreground"
+        } ${sizeCls} ${surfaceCls} ${className}`}
+      >
+        {copied ? (
+          <Check className="size-3.5 text-foreground" aria-hidden="true" />
+        ) : failed ? (
+          <AlertCircle className="size-3.5" aria-hidden="true" />
+        ) : (
+          <Copy className="size-3.5" aria-hidden="true" />
+        )}
+        {label ? (
+          <span className={copied ? "text-foreground" : undefined}>
+            {copied ? (copiedLabel ?? label) : failed ? (vi ? "Thử lại" : "Retry") : label}
+          </span>
+        ) : null}
+      </button>
+      <span role="status" className={failed ? "text-xs text-(--motifa-accent-fg)" : "sr-only"}>
+        {failed
+          ? vi
+            ? "Không thể sao chép — chọn thủ công hoặc thử lại"
+            : "Copy failed — select manually or retry"
+          : copied
+            ? vi
+              ? "Đã chép"
+              : "Copied"
+            : ""}
+      </span>
+    </>
   );
 }

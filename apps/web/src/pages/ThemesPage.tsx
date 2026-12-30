@@ -1,246 +1,203 @@
-import * as React from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import type { CatalogData, Locale } from "../types/catalog";
-import { CATEGORY_LABELS, formatNumber } from "../lib/i18n";
+import { CATEGORY_LABELS } from "../lib/i18n";
 import { getThemeSwatches } from "../lib/theme-swatches";
+import { Sample, Stage } from "../components/Specimen";
+import "../styles/gallery.css";
 
-interface ThemesPageProps {
-  catalog: CatalogData;
-  locale: Locale;
-}
+type SwatchPreviewKind = "card" | "button" | "input";
 
-const CATEGORIES = ["all", "creative", "hardware", "editorial", "commercial", "public", "retro"] as const;
-
-export function ThemesPage({ catalog, locale }: ThemesPageProps) {
-  const [selectedLib, setSelectedLib] = React.useState("all");
-  const [selectedCategory, setSelectedCategory] = React.useState<string>("all");
-  const [query, setQuery] = React.useState("");
+export function ThemesPage({ catalog, locale }: { catalog: CatalogData; locale: Locale }) {
   const vi = locale === "vi";
+  const [params, setParams] = useState(() => new URLSearchParams(location.search));
+  const [previewKind, setPreviewKind] = useState<SwatchPreviewKind>("card");
+  const [stageMode, setStageMode] = useState("auto");
 
-  const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return catalog.themes.filter((t) => {
-      if (selectedLib !== "all" && t.lib !== selectedLib) return false;
-      if (selectedCategory !== "all" && t.category !== selectedCategory) return false;
-      if (!q) return true;
-      return (
-        t.id.toLowerCase().includes(q) ||
-        t.name.toLowerCase().includes(q) ||
-        t.era.toLowerCase().includes(q) ||
-        t.libName.toLowerCase().includes(q) ||
-        t.traits.toLowerCase().includes(q) ||
-        t.traitsVi.toLowerCase().includes(q)
-      );
-    });
-  }, [catalog.themes, query, selectedCategory, selectedLib]);
+  const lib = params.get("lib") || "";
+  const category = params.get("category") || "";
+  const query = params.get("q") || "";
+
+  function filter(key?: string, value?: string) {
+    const next = new URLSearchParams(params);
+    if (!key) ["lib", "category", "q"].forEach((k) => next.delete(k));
+    else if (value) next.set(key, value);
+    else next.delete(key);
+    history.replaceState(null, "", `/themes${next.size ? `?${next}` : ""}`);
+    setParams(next);
+  }
+
+  const filtered = catalog.themes.filter(
+    (t) =>
+      (!lib || t.lib === lib) &&
+      (!category || t.category === category) &&
+      [t.name, t.id, t.era, t.libName, t.traits, t.traitsVi]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <div className="gallery mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-end">
         <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-            {vi ? "BẢN ĐỒ VẬT LIỆU & SẮC ĐỘ" : "MATERIAL & PALETTE SPECIMENS"}
-          </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-            {vi
-              ? `${catalog.stats.themeCount} Themes × Sáng/Tối = ${catalog.stats.modeCount} Chế độ`
-              : `${catalog.stats.themeCount} Themes × Light/Dark = ${catalog.stats.modeCount} Modes`}
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]">
+            {catalog.themes.length} {vi ? "chủ đề chất liệu & bảng màu" : "material & color themes"}
           </h1>
-          <p className="mt-1.5 max-w-[62ch] text-[13px] text-muted-foreground">
+          <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
             {vi
-              ? "Mỗi thư viện cung cấp đúng 5 ngôn ngữ vật liệu riêng biệt kèm bảng màu OKLCH đặc trưng và liên kết mở trực tiếp trên Live Showcase."
-              : "Every library ships 5 distinct visual identities with calibrated OKLCH palettes and direct links into its live showcase."}
+              ? "Mỗi hệ thiết kế có 5 sắc thái riêng. Đổi kiểu mẫu minh họa hoặc mở thẳng đường dẫn chủ đề trên tài liệu gốc."
+              : "Five distinct palettes per design system. Switch specimen types or open each theme directly in its live docs."}
           </p>
         </div>
-        <div role="status" className="font-mono text-xs tabular-nums text-muted-foreground">
-          {formatNumber(filtered.length, locale)} / {catalog.stats.themeCount} themes
-        </div>
-      </div>
 
-      {/* Filters */}
-      <div className="mt-6 rounded-2xl border border-border/80 bg-card p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-muted-foreground sm:top-2.5 sm:left-3"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                vi
-                  ? "Tìm theme theo vật liệu, kỷ nguyên (vd: risograph, woodblock, rams, civic-aaa)…"
-                  : "Search themes by material or era (e.g. risograph, woodblock, rams, civic-aaa)…"
-              }
-              aria-label={vi ? "Tìm trong 35 themes" : "Search 35 themes"}
-              className="h-11 w-full rounded-lg border border-input bg-background pr-3 pl-10 text-base text-foreground placeholder:text-muted-foreground sm:h-9 sm:pl-9 sm:text-[13px]"
-            />
-          </div>
-
+        <div className="flex flex-wrap items-center gap-2">
           <div
-            className="flex flex-wrap gap-1.5"
+            className="flex rounded-xl border border-border bg-card p-1"
             role="group"
-            aria-label={vi ? "Lọc theo nhu cầu" : "Filter by domain"}
+            aria-label={vi ? "Kiểu mẫu xem trước" : "Specimen style"}
           >
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  aria-pressed={active}
-                  className={`inline-flex h-9 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-8 ${
-                    active
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  {vi ? CATEGORY_LABELS[cat].vi : CATEGORY_LABELS[cat].en}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div
-          className="mt-3 flex flex-wrap gap-1.5 border-t border-border/60 pt-3"
-          role="group"
-          aria-label={vi ? "Lọc theo thư viện" : "Filter by library"}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedLib("all")}
-            aria-pressed={selectedLib === "all"}
-            className={`inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-7 ${
-              selectedLib === "all"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-            }`}
-          >
-            {vi ? "Tất cả 7 thư viện" : "All 7 libraries"}
-          </button>
-          {catalog.libraries.map((lib) => {
-            const active = selectedLib === lib.slug;
-            return (
+            {(
+              [
+                { id: "card", vi: "Thẻ nhỏ", en: "Mini card" },
+                { id: "button", vi: "Nút bấm", en: "Button" },
+                { id: "input", vi: "Ô nhập", en: "Input" },
+              ] as const
+            ).map((k) => (
               <button
-                key={lib.slug}
+                key={k.id}
                 type="button"
-                onClick={() => setSelectedLib(lib.slug)}
-                aria-pressed={active}
-                className={`inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-7 ${
-                  active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                }`}
+                aria-pressed={previewKind === k.id}
+                onClick={() => setPreviewKind(k.id)}
+                className="choice !min-h-8"
               >
-                {lib.name}
+                {vi ? k.vi : k.en}
               </button>
-            );
-          })}
+            ))}
+          </div>
+
+          <select
+            className="control"
+            value={stageMode}
+            onChange={(e) => setStageMode(e.target.value)}
+            aria-label={vi ? "Chế độ nền mẫu" : "Stage color mode"}
+          >
+            <option value="auto">{vi ? "Nền theo chủ đề" : "Match theme"}</option>
+            <option value="light">{vi ? "Ép sáng" : "Force light"}</option>
+            <option value="dark">{vi ? "Ép tối" : "Force dark"}</option>
+          </select>
         </div>
       </div>
 
-      {/* 35 Theme Specimen Cards with Authentic OKLCH Swatches */}
-      {filtered.length === 0 ? (
-        <div
-          role="status"
-          className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center"
+      {/* Filter Bar */}
+      <div className="mt-5 flex flex-wrap gap-2">
+        <input
+          type="search"
+          className="control w-full sm:flex-1"
+          value={query}
+          onChange={(e) => filter("q", e.target.value)}
+          aria-label={vi ? "Tìm chủ đề" : "Search themes"}
+          placeholder={vi ? "Tìm theo tên, chất liệu (Risograph, Đông Hồ, Blueprint…)" : "Search names, materials (Risograph, Blueprint…)"}
+        />
+        <select
+          className="control"
+          value={lib}
+          aria-label={vi ? "Thư viện" : "Library"}
+          onChange={(e) => filter("lib", e.target.value)}
         >
-          <p className="text-sm font-semibold text-foreground">
-            {vi ? "Không tìm thấy theme khớp bộ lọc." : "No themes match the selected filters."}
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setSelectedCategory("all");
-              setSelectedLib("all");
-            }}
-            className="mt-4 inline-flex h-9 cursor-pointer items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97]"
-          >
-            {vi ? "Xem đủ 35 themes" : "Show all 35 themes"}
-          </button>
+          <option value="">{vi ? "Mọi thư viện" : "All libraries"}</option>
+          {catalog.libraries.map((l) => (
+            <option key={l.slug} value={l.slug}>
+              {l.name}
+            </option>
+          ))}
+        </select>
+        <select
+          className="control"
+          value={category}
+          aria-label={vi ? "Nhóm" : "Category"}
+          onChange={(e) => filter("category", e.target.value)}
+        >
+          <option value="">{vi ? "Mọi nhóm" : "All categories"}</option>
+          {Array.from(new Set(catalog.themes.map((t) => t.category))).map((id) => (
+            <option key={id} value={id}>
+              {CATEGORY_LABELS[id]?.[locale] ?? id}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className="control"
+          disabled={!lib && !category && !query && previewKind === "card" && stageMode === "auto"}
+          onClick={() => {
+            setPreviewKind("card");
+            setStageMode("auto");
+            filter();
+          }}
+        >
+          {vi ? "Đặt lại" : "Reset"}
+        </button>
+      </div>
+
+      <p role="status" className="my-4 font-mono text-xs tabular-nums text-muted-foreground">
+        {filtered.length} / {catalog.themes.length} {vi ? "chủ đề" : "themes"}
+      </p>
+
+      {filtered.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">
+          {vi ? "Không tìm thấy chủ đề phù hợp." : "No matching themes found."}
         </div>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((t) => {
             const swatches = getThemeSwatches(t.id);
             return (
-              <article
-                key={t.id}
-                className="flex min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-4"
-              >
-                {/* Authentic 4-Color OKLCH Specimen Bar */}
-                <div className="flex items-center justify-between gap-3">
-                  <div
-                    className="flex items-center gap-1.5"
-                    aria-label={`${t.name} OKLCH palette`}
-                  >
-                    {swatches.map((color, idx) => (
-                      <span
-                        key={`${t.id}-sw-${idx}`}
-                        style={{ backgroundColor: color }}
-                        className="size-4 rounded-full ring-1 ring-inset ring-foreground/15"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <span className="truncate font-mono text-[11px] text-muted-foreground">
-                    {t.era}
-                  </span>
-                </div>
+              <article key={t.id} className="flex flex-col">
+                <Stage theme={t} mode={stageMode}>
+                  <Sample slug={previewKind} vi={vi} />
+                </Stage>
 
-                {/* Subtle 4-band Material Strip */}
-                <div
-                  className="mt-3 grid h-1.5 grid-cols-4 overflow-hidden rounded-full ring-1 ring-inset ring-foreground/10"
-                  aria-hidden="true"
-                >
-                  {swatches.map((color, idx) => (
-                    <span
-                      key={`${t.id}-bar-${idx}`}
-                      style={{ backgroundColor: color }}
-                      className="block h-full"
-                    />
+                {/* Swatch Strip */}
+                <div aria-hidden="true" className="mt-2.5 grid h-2 grid-cols-4 overflow-hidden rounded-full border border-border/70">
+                  {swatches.map((color, i) => (
+                    <span key={i} style={{ background: color }} />
                   ))}
                 </div>
 
-                <div className="mt-3.5 flex items-baseline justify-between gap-2">
-                  <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
-                    {t.name}
-                  </h2>
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
-                    {t.libName}
-                  </span>
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <h2 className="text-[15px] font-semibold text-foreground">{t.name}</h2>
+                  <span className="font-mono text-[11px] text-muted-foreground">{t.libName}</span>
                 </div>
 
-                <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                  {t.id} · Light &amp; Dark
+                <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">
+                  {t.theme === "civic-aaa"
+                    ? vi
+                      ? "Viền mực 2px và chỉ báo tiêu điểm màu vàng tương phản cao."
+                      : "2px ink borders and a high-visibility yellow focus indicator."
+                    : vi
+                      ? t.traitsVi
+                      : t.traits}
                 </p>
 
-                <p className="mt-2.5 text-xs leading-[1.6] text-muted-foreground">
-                  {vi ? t.traitsVi : t.traits}
-                </p>
-
-                <div className="mt-auto pt-4">
-                  <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      {vi
-                        ? (CATEGORY_LABELS[t.category]?.vi ?? t.category)
-                        : (CATEGORY_LABELS[t.category]?.en ?? t.category)}
+                <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-2.5 text-xs">
+                  <span className="text-muted-foreground">{t.era}</span>
+                  <a
+                    className="inline-flex items-center gap-1 font-medium text-foreground hover:underline underline-offset-4"
+                    href={t.deepLinkUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>
+                      {t.lib === "nibble-ui"
+                        ? vi
+                          ? "Danh mục chủ đề"
+                          : "Theme directory"
+                        : vi
+                          ? "Mở chủ đề"
+                          : "Open theme"}
                     </span>
-                    <a
-                      href={t.deepLinkUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-8 items-center gap-1 rounded-md border border-border/80 bg-background px-2.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none"
-                    >
-                      <span>{vi ? "Mở Live" : "Open Live"}</span>
-                      <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                    </a>
-                  </div>
+                    <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             );

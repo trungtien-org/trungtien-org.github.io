@@ -1,0 +1,296 @@
+.gallery {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.gallery :is(button, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+
+.gallery h1,
+.gallery h2 {
+  text-wrap: balance;
+}
+
+.gallery :disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+/* Motifa studio controls */
+.gallery .control,
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  transition:
+    background-color var(--kn-dur-fast) var(--kn-ease-out),
+    border-color var(--kn-dur-fast) var(--kn-ease-out),
+    color var(--kn-dur-fast) var(--kn-ease-out);
+}
+
+.choice {
+  border-color: transparent;
+  padding: 5px 11px;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.gallery :is(.choice, .control):hover:not(:disabled) {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.gallery :is(.control.strong, .choice[aria-pressed="true"]) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.gallery .control.pinned {
+  background: var(--motifa-accent-soft);
+  color: var(--motifa-accent-fg);
+  border-color: color-mix(in oklch, var(--motifa-accent) 45%, var(--border));
+}
+
+/* ==========================================================================
+   Motifa Specimen Stage — Calibrated Per-World Material Grammar
+   ========================================================================== */
+.specimen {
+  color-scheme: light;
+  --sheet: color-mix(in oklch, white 92%, var(--canvas));
+  --stage: color-mix(in oklch, color-mix(in oklch, white 58%, var(--canvas)) 86%, var(--accent));
+  --paint: oklch(from var(--accent) 0.45 min(0.19, c) h);
+  --print: oklch(from var(--ink) 0.2 min(0.05, c) h);
+  --print-muted: color-mix(in oklch, var(--print) 68%, var(--sheet));
+  --rule: color-mix(in oklch, var(--print) 20%, transparent);
+  --radius: 8px;
+  --edge: 1px solid color-mix(in oklch, var(--print) 28%, transparent);
+  --lift: none;
+  background: var(--stage);
+  color: var(--print);
+  accent-color: var(--paint);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 18px;
+  min-height: 156px;
+  border-radius: 12px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Inherently dark material themes (blueprint, chalk, obsidian, avionics, oscilloscope, tui) */
+.specimen[data-material-dark="true"] {
+  color-scheme: dark;
+  --stage: oklch(from var(--canvas) clamp(0.15, l, 0.27) min(0.12, c) h);
+  --sheet: oklch(from var(--canvas) clamp(0.21, calc(l + 0.06), 0.34) min(0.11, c) h);
+  --paint: oklch(from var(--accent) clamp(0.76, l, 0.86) min(0.17, c) h);
+  --print: oklch(0.96 0.008 90);
+  --print-muted: oklch(0.78 0.012 90);
+  --rule: oklch(0.96 0.008 90 / 0.2);
+  --edge: 1px solid oklch(0.96 0.008 90 / 0.3);
+}
+
+/* Hub dark mode adaptation for light-canvas themes unless explicitly forced light */
+.dark .specimen:not([data-mode="light"]):not([data-material-dark="true"]),
+.specimen[data-mode="dark"]:not([data-material-dark="true"]) {
+  color-scheme: dark;
+  --stage: oklch(from var(--accent) 0.21 min(0.045, c) h);
+  --sheet: oklch(from var(--accent) 0.27 min(0.04, c) h);
+  --paint: oklch(from var(--accent) 0.81 min(0.15, c) h);
+  --print: oklch(0.96 0.006 90);
+  --print-muted: oklch(0.77 0.008 90);
+  --rule: oklch(0.96 0.006 90 / 0.18);
+  --edge: 1px solid oklch(0.96 0.006 90 / 0.28);
+}
+
+.specimen :focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: 2px;
+}
+
+.specimen :is(.action, .paper) {
+  background: var(--sheet);
+  color: var(--print);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.specimen .action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  min-height: 36px;
+  min-width: 36px;
+  background: var(--paint);
+  color: var(--sheet);
+  font-weight: 600;
+  font-size: 13px;
+  border-color: var(--print);
+}
+
+.specimen[data-material-dark="true"] .action,
+.dark .specimen:not([data-mode="light"]) .action,
+.specimen[data-mode="dark"] .action {
+  color: oklch(0.15 0.01 260);
+}
+
+.specimen .action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.specimen .action[aria-pressed="true"] {
+  background: var(--sheet);
+  color: var(--print);
+}
+
+.specimen dialog::backdrop {
+  background: oklch(0.1 0 0 / 0.5);
+}
+
+/* 1. Nibble UI — Crisp pixel geometry, hard stepped shadow, zero blur */
+.specimen.nibble-ui {
+  --radius: 0px;
+  --edge: 2px solid var(--print);
+  --lift: 4px 4px 0 var(--print);
+  font-family: var(--font-sans);
+}
+
+.nibble-ui .mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.nibble-ui svg {
+  shape-rendering: crispEdges;
+}
+
+/* 2. Dial UI — Braun / Field anodized hardware faceplate */
+.specimen.dial-ui {
+  --radius: 10px;
+  --edge: 1px solid color-mix(in oklch, var(--print) 26%, transparent);
+  --lift:
+    inset 0 1px 0 oklch(1 0 0 / 0.35),
+    0 2px 0 color-mix(in oklch, var(--print) 18%, transparent);
+}
+
+.dial-ui .action {
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  border-color: color-mix(in oklch, var(--print) 35%, transparent);
+}
+
+/* 3. Folio UI — Editorial print, double hairline rule, Newsreader serif */
+.specimen.folio-ui {
+  --radius: 0px;
+  --edge: 3px double color-mix(in oklch, var(--print) 65%, transparent);
+  font-family: var(--font-serif);
+}
+
+.folio-ui .folio-sans {
+  font-family: var(--font-sans);
+}
+
+/* 4. Inkwell UI — Organic giấy dó / Đông Hồ ink craft, clean readable Vietnamese */
+.specimen.inkwell-ui {
+  --radius: 16px 6px 18px 7px / 7px 16px 9px 18px;
+  --edge: 1.5px solid color-mix(in oklch, var(--print) 75%, transparent);
+  font-family: var(--font-sans);
+}
+
+.inkwell-ui .action {
+  border-radius: 14px 5px 16px 6px / 6px 14px 7px 15px;
+}
+
+/* 5. Prism UI — Calm studio optical glass & ceramic, specular top edge */
+.specimen.prism-ui {
+  --radius: 16px;
+  --edge: 1px solid color-mix(in oklch, white 65%, var(--rule));
+  --lift:
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    0 8px 24px -12px oklch(0.15 0.02 250 / 0.22);
+}
+
+.prism-ui .paper:not(dialog) {
+  background: color-mix(in oklch, var(--sheet) 82%, transparent);
+}
+
+/* 6. Forma UI — Swiss / Bauhaus asymmetric razor grid */
+.specimen.forma-ui {
+  --radius: 0px;
+  --edge: 1px solid var(--print);
+}
+
+.forma-ui .action {
+  border-left: 6px solid var(--print);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+/* 7. Gov UI — Civic / University clarity, strong focus & clean hierarchy */
+.specimen.gov-ui {
+  --radius: 4px;
+  --edge: 1px solid color-mix(in oklch, var(--print) 32%, transparent);
+  --lift: 0 1px 0 color-mix(in oklch, var(--print) 14%, transparent);
+}
+
+.specimen.gov-ui :focus-visible {
+  outline: 3px solid oklch(0.84 0.17 94);
+  outline-offset: 2px;
+}
+
+/* World workbench specimen container (full-bleed inside card) */
+.world-stage {
+  padding: 16px;
+  min-height: 224px;
+  border-radius: 10px;
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+.gallery article:has([data-unavailable]) .preview-kind {
+  display: none;
+}
+
+.gallery article {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .gallery .control,
+  .choice,
+  .specimen .action {
+    min-height: 40px;
+  }
+
+  .gallery .control {
+    padding-inline: 10px;
+  }
+
+  .world-stage {
+    padding: 12px;
+    min-height: 204px;
+  }
+}

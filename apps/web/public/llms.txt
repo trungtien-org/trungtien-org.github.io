@@ -1,6 +1,6 @@
 # trungtien-org UI Ecosystem (v1.2.0)
 
-> Unified discovery portal, registry meta-index, CLI and single stdio MCP server for all 7 independent React 19 + Tailwind CSS v4 UI libraries by trungtien-org (824 shadcn registry items, 35 themes × Light/Dark = 70 modes, 62 modular AI skills).
+> Unified discovery portal, registry meta-index, CLI and single stdio MCP server for all 7 independent React 19 + Tailwind CSS v4 UI libraries by trungtien-org (843 shadcn registry items, 35 themes × Light/Dark = 70 modes, 62 modular AI skills).
 
 ## Machine-Readable Endpoints
 - Portal: https://trungtien-org.github.io/
@@ -12,11 +12,11 @@
 ```bash
 # List all 7 libraries
 trungtien-ui libs
-# Search across all 824 components
+# Search across all 843 registry items
 trungtien-ui search kanban
 # Install any component via canonical shadcn registry URL
 trungtien-ui add prism-ui/optical-card
-# Start single stdio MCP server covering all 824 items, 20 cross-world comparisons & 62 skills
+# Start single stdio MCP server covering all 843 items, 20 cross-world comparisons & 62 skills
 trungtien-ui mcp
 ```
 
@@ -30,7 +30,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/nibble-ui/llms.txt
 - Repository: https://github.com/trungtien-org/nibble-ui
 
-### Dial UI (`dial-ui` v2.4.0) — 114 items · 5 themes · 8 skills
+### Dial UI (`dial-ui` v2.4.0) — 118 items · 5 themes · 8 skills
 - Summary: Tactile hardware, industrial design & analog synth UI with rotary/catenary physics, zero-asset mechanical acoustics & 71 vector icons.
 - Themes: `rams`, `field`, `eurorack`, `avionics`, `oscilloscope`
 - Live Showcase: https://trungtien-org.github.io/dial-ui/
@@ -38,7 +38,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/dial-ui/llms.txt
 - Repository: https://github.com/trungtien-org/dial-ui
 
-### Folio UI (`folio-ui` v2.4.0) — 118 items · 5 themes · 8 skills
+### Folio UI (`folio-ui` v2.4.0) — 125 items · 5 themes · 8 skills
 - Summary: Tactile print, paper craft & editorial publishing UI across Risograph, Broadsheet, Notebook, Blueprint & Zine with Vietnamese typography.
 - Themes: `risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`
 - Live Showcase: https://trungtien-org.github.io/folio-ui/
@@ -54,7 +54,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/inkwell-ui/llms.txt
 - Repository: https://github.com/trungtien-org/inkwell-ui
 
-### Prism UI (`prism-ui` v2.4.0) — 113 items · 5 themes · 10 skills
+### Prism UI (`prism-ui` v2.4.0) — 118 items · 5 themes · 10 skills
 - Summary: Optical glass, pointer-reactive light rig & tactile architectural materials across Liquid Glass, Acrylic, Ceramic, Anodized & Obsidian.
 - Themes: `liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`
 - Live Showcase: https://trungtien-org.github.io/prism-ui/
@@ -62,7 +62,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/prism-ui/llms.txt
 - Repository: https://github.com/trungtien-org/prism-ui
 
-### Forma UI (`forma-ui` v2.4.0) — 117 items · 5 themes · 8 skills
+### Forma UI (`forma-ui` v2.4.0) — 119 items · 5 themes · 8 skills
 - Summary: Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster UI with Solari SplitFlapBoard, SBB RailwayClock & 12-col grid.
 - Themes: `swiss`, `bauhaus`, `brutal`, `tui`, `poster`
 - Live Showcase: https://trungtien-org.github.io/forma-ui/
@@ -70,7 +70,7 @@ trungtien-ui mcp
 - Library llms.txt: https://trungtien-org.github.io/forma-ui/llms.txt
 - Repository: https://github.com/trungtien-org/forma-ui
 
-### Gov UI (`gov-ui` v2.3.1) — 123 items · 5 themes · 8 skills
+### Gov UI (`gov-ui` v2.3.1) — 124 items · 5 themes · 8 skills
 - Summary: Authoritative WCAG 2.2 AA/AAA UI for Universities, Research Institutes, Public Services & Government with Decree 30/2020/ND-CP A4 print.
 - Themes: `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc`
 - Live Showcase: https://trungtien-org.github.io/gov-ui/

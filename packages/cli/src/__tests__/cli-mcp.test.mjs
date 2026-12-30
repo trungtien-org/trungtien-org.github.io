@@ -1,4 +1,5 @@
 import test from "node:test";
+import catalog from '../../../../apps/web/public/catalog.json' with { type: 'json' };
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
@@ -52,14 +53,15 @@ function runMcp(requests, useContentLength = false, cwd = "/tmp") {
   return messages;
 }
 
-test("CLI runs standalone from /tmp and reports 7 libs, 824 items, 35 themes, 62 skills (v1.2.0)", () => {
+test("CLI runs standalone from /tmp and reports 7 libs, all registry items, 35 themes, 62 skills (v1.2.0)", () => {
   assert.equal(runCli(["--version"]).trim(), "1.2.0");
 
   const libs = JSON.parse(runCli(["libs", "--json"]));
   assert.equal(libs.count, 7);
 
   const list = JSON.parse(runCli(["list", "--json"]));
-  assert.equal(list.count, 824);
+  assert.equal(list.count, 843);
+  assert.equal(list.count, catalog.items.length);
 
   const search = JSON.parse(runCli(["search", "kanban", "--json"]));
   assert.ok(search.count >= 7, `Expected >=7 kanban matches, got ${search.count}`);
@@ -70,12 +72,23 @@ test("CLI runs standalone from /tmp and reports 7 libs, 824 items, 35 themes, 62
 
   const skills = JSON.parse(runCli(["skill", "list", "--json"]));
   assert.equal(skills.count, 62);
+  const nibbleSkills = skills.skills.filter((s) => s.lib === "nibble-ui");
+  assert.equal(nibbleSkills.length, 12);
+  for (const s of nibbleSkills) {
+    assert.equal(s.installCmd, `npx @nibble-ui/cli skill add ${s.name}`);
+  }
 
   const dryAdd = JSON.parse(runCli(["add", "prism-ui/optical-card", "--dry-run"]));
   assert.equal(dryAdd.jsonUrl, "https://trungtien-org.github.io/prism-ui/r/optical-card.json");
   assert.equal(
     dryAdd.command,
     "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+  );
+
+  const wave7DryAdd = JSON.parse(runCli(["add", "gov-ui/appointment-booking", "--dry-run"]));
+  assert.equal(
+    wave7DryAdd.jsonUrl,
+    "https://trungtien-org.github.io/gov-ui/r/appointment-booking.json",
   );
 });
 
@@ -108,13 +121,19 @@ test("MCP server supports NDJSON from /tmp with 8 tools and 3 resources", () => 
   assert.equal(libs.stats.comparisonCount, 20);
 
   const comps = JSON.parse(responses[4].result.content[0].text);
-  assert.equal(comps.count, 824);
+  assert.equal(comps.count, 843);
+  assert.equal(comps.count, catalog.items.length);
 
   const cmp = JSON.parse(responses[5].result.content[0].text);
   assert.equal(cmp.count, 7);
 
   const skills = JSON.parse(responses[6].result.content[0].text);
   assert.equal(skills.count, 62);
+  const mcpNibbleSkills = skills.skills.filter((s) => s.lib === "nibble-ui");
+  assert.equal(mcpNibbleSkills.length, 12);
+  for (const s of mcpNibbleSkills) {
+    assert.equal(s.installCmd, `npx @nibble-ui/cli skill add ${s.name}`);
+  }
 
   const themes = JSON.parse(responses[7].result.content[0].text);
   assert.equal(themes.count, 35);

@@ -2,6 +2,7 @@ import * as React from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import type { ColorMode, Locale, RoutePage } from "../types/catalog";
 import { formatNumber } from "../lib/i18n";
+import { MotifaMark } from "./MotifaMark";
 
 interface TopbarProps {
   activePage: RoutePage;
@@ -37,13 +38,13 @@ export function Topbar({
 
   const navItems = React.useMemo<Array<{ id: RoutePage; href: string; vi: string; en: string }>>(
     () => [
-      { id: "home", href: "/", vi: "Tổng quan", en: "Overview" },
-      { id: "explore", href: "/explore", vi: `Khám phá ${formattedItems}`, en: `Explore ${formattedItems}` },
-      { id: "themes", href: "/themes", vi: `${formattedThemes} Themes`, en: `${formattedThemes} Themes` },
+      { id: "home", href: "/", vi: "Mẫu giao diện", en: "Gallery" },
+      { id: "explore", href: "/explore", vi: "Xem thành phần", en: "Components" },
+      { id: "themes", href: "/themes", vi: `${formattedThemes} chủ đề`, en: `${formattedThemes} Themes` },
       { id: "compare", href: "/compare", vi: "So sánh", en: "Compare" },
       { id: "mcp", href: "/mcp", vi: "CLI & MCP", en: "CLI & MCP" },
     ],
-    [formattedItems, formattedThemes],
+    [formattedThemes],
   );
 
   const syncIndicator = React.useCallback((animate: boolean) => {
@@ -86,34 +87,23 @@ export function Topbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-6">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, "/")}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg text-[14px] font-semibold tracking-[-0.02em] text-foreground"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-lg text-[15px] font-semibold tracking-[-0.025em] text-foreground"
           >
-            <span
-              className="grid size-6 shrink-0 grid-cols-2 gap-0.5 rounded-md border border-border bg-card p-1"
-              aria-hidden="true"
-            >
-              <span className="rounded-[2px] bg-foreground" />
-              <span className="rounded-[2px] bg-muted-foreground/35" />
-              <span className="rounded-[2px] bg-muted-foreground/35" />
-              <span className="rounded-[2px] bg-foreground/75" />
-            </span>
-            <span className="whitespace-nowrap">trungtien-ui</span>
+            <MotifaMark className="size-6 shrink-0" />
+            <span className="whitespace-nowrap">Motifa</span>
           </a>
 
           <nav
             aria-label={vi ? "Điều hướng chính" : "Primary navigation"}
-            className="hidden md:block"
+            className="hidden lg:block"
           >
-            <div
-              ref={navTrackRef}
-              className="relative flex items-center gap-1"
-            >
+            <div ref={navTrackRef} className="relative flex items-center gap-1">
               <span
                 ref={indicatorRef}
                 aria-hidden="true"
@@ -150,16 +140,16 @@ export function Topbar({
             onClick={onOpenPalette}
             aria-label={
               vi
-                ? `Tìm nhanh toàn bộ ${formattedItems} components (Cmd+K)`
-                : `Quick search ${formattedItems} components (Cmd+K)`
+                ? `Tìm trong ${formattedItems} mục registry (Cmd+K)`
+                : `Quick search ${formattedItems} registry items (Cmd+K)`
             }
-            className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border/80 bg-card px-2.5 text-xs font-medium text-muted-foreground transition-[background-color,color,border-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:gap-2"
+            className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-[background-color,color,border-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:gap-2"
           >
             <Search className="size-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden whitespace-nowrap sm:inline">
               {vi ? "Tìm nhanh…" : "Search…"}
             </span>
-            <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+            <kbd className="hidden rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground sm:inline">
               ⌘K
             </kbd>
           </button>
@@ -176,7 +166,7 @@ export function Topbar({
                   ? "Chuyển sang giao diện Tối"
                   : "Switch to Dark mode"
             }
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border/80 bg-card text-muted-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:size-8"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 hover:text-foreground active:scale-[0.97] motion-reduce:transition-none sm:size-8"
           >
             {mode === "dark" ? (
               <Sun className="size-4" aria-hidden="true" />
@@ -191,7 +181,7 @@ export function Topbar({
             aria-label={
               vi ? "Switch language to English" : "Chuyển ngôn ngữ sang Tiếng Việt"
             }
-            className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-border/80 bg-card px-2.5 font-mono text-xs font-medium text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:min-w-0"
+            className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-2.5 font-mono text-xs font-medium text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none sm:h-8 sm:min-w-0"
           >
             {vi ? "VI" : "EN"}
           </button>
@@ -210,7 +200,7 @@ export function Topbar({
                   ? "Mở menu"
                   : "Open menu"
             }
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border/80 bg-card text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none md:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none lg:hidden"
           >
             {mobileOpen ? (
               <X className="size-4" aria-hidden="true" />
@@ -223,10 +213,10 @@ export function Topbar({
 
       <div
         id="mobile-nav-panel"
-        className="tt-fold md:hidden"
+        className="tt-fold lg:hidden"
         data-open={mobileOpen ? "true" : "false"}
       >
-        <div className="border-t border-border/70 bg-card">
+        <div className="border-t border-border bg-card">
           <nav
             aria-label={vi ? "Điều hướng di động" : "Mobile navigation"}
             className="flex flex-col gap-1 px-4 py-3"

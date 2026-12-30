@@ -1,652 +1,521 @@
-import * as React from "react";
-import { ArrowRight, ArrowUpRight, Search, Terminal } from "lucide-react";
-import type { CatalogData, Locale } from "../types/catalog";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Pin, PinOff, X } from "lucide-react";
+import type { CatalogData, LibraryEntry, Locale } from "../types/catalog";
 import { buildExploreHref } from "../lib/router";
-import { formatNumber } from "../lib/i18n";
+import { getThemeSwatches } from "../lib/theme-swatches";
+import { CountNote, Snapshot } from "../components/Specimen";
 import { CopyButton } from "../components/CopyButton";
+import {
+  WORKBENCH_TASKS,
+  WORLD_CRAFT_META,
+  WorldSpecimen,
+  type WorkbenchTask,
+} from "../components/WorldSpecimens";
+import "../styles/gallery.css";
 
 interface HomePageProps {
   catalog: CatalogData;
   locale: Locale;
-  onNavigate: (to: string) => void;
+  onNavigate?: (to: string) => void;
 }
 
-const CLI_SNIPPET = `trungtien-ui libs
-trungtien-ui search kanban
-trungtien-ui add prism-ui/optical-card
-trungtien-ui mcp`;
-
-const MCP_SNIPPET = `{
-  "mcpServers": {
-    "trungtien-ui": {
-      "command": "npx",
-      "args": ["-y", "@trungtien-org/ui-cli", "mcp"]
-    }
-  }
-}`;
+function findRealCrop(catalog: CatalogData, libSlug: string, slug: "button" | "input") {
+  return catalog.items.find((i) => i.id === `${libSlug}/${slug}`);
+}
 
 export function HomePage({ catalog, locale, onNavigate }: HomePageProps) {
-  const [heroQuery, setHeroQuery] = React.useState("");
-  const [activeCompKey, setActiveCompKey] = React.useState(
-    catalog.comparisons[0]?.key ?? "button",
-  );
-  const [codeTab, setCodeTab] = React.useState<"cli" | "mcp">("cli");
   const vi = locale === "vi";
-  const formattedItemCount = formatNumber(catalog.stats.itemCount, locale);
+  const [task, setTask] = useState<WorkbenchTask>("actions");
+  const [themeIndices, setThemeIndices] = useState<Record<string, number>>({});
+  const [pinned, setPinned] = useState<string[]>([]);
+  const [mobileLib, setMobileLib] = useState(catalog.libraries[0].slug);
+  const [mobileShowAll, setMobileShowAll] = useState(false);
+  const [pinPreviewMode, setPinPreviewMode] = useState<"specimen" | "crops">("specimen");
+  const [cropKind, setCropKind] = useState<"button" | "input">("button");
 
-  const activeComparison =
-    catalog.comparisons.find((c) => c.key === activeCompKey) ?? catalog.comparisons[0];
+  const bySlug = new Map(catalog.libraries.map((l) => [l.slug, l]));
 
-  const liveMatchCount = React.useMemo(() => {
-    const q = heroQuery.trim().toLowerCase();
-    if (!q) return catalog.stats.itemCount;
-    return catalog.items.filter(
-      (i) =>
-        i.id.toLowerCase().includes(q) ||
-        i.title.toLowerCase().includes(q) ||
-        i.description.toLowerCase().includes(q),
-    ).length;
-  }, [catalog.items, catalog.stats.itemCount, heroQuery]);
-
-  const handleHeroSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    onNavigate(buildExploreHref({ q: heroQuery.trim() }));
+  const togglePin = (slug: string) => {
+    setPinned((prev) => {
+      if (prev.includes(slug)) return prev.filter((s) => s !== slug);
+      if (prev.length >= 2) return [prev[1], slug];
+      return [...prev, slug];
+    });
   };
 
-  const leadLibrary = catalog.libraries[0];
-  const galleryLibraries = catalog.libraries.slice(1);
+  const navLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
 
-  const metricRail = [
-    {
-      value: formatNumber(catalog.stats.libraryCount, locale),
-      label: vi ? "Thư viện độc lập" : "Libraries",
-    },
-    {
-      value: `${formatNumber(catalog.stats.themeCount, locale)} / ${formatNumber(catalog.stats.modeCount, locale)}`,
-      label: vi ? "Themes / Chế độ" : "Themes / Modes",
-    },
-    {
-      value: formatNumber(catalog.stats.itemCount, locale),
-      label: "Components",
-    },
-    {
-      value: formatNumber(catalog.stats.skillCount, locale),
-      label: "AI Skills",
-    },
-    {
-      value: formatNumber(catalog.stats.iconCount, locale),
-      label: "Icons",
-    },
-  ];
+  /** Clean borderless specimen tray (reduces nested borders — only accents when pinned). */
+  const renderWorldCard = (lib: LibraryEntry, layoutClass = "") => {
+    const themeIndex = themeIndices[lib.slug] ?? 0;
+    const activeTheme = lib.themes[themeIndex] ?? lib.themes[0];
+    const isPinned = pinned.includes(lib.slug);
+    const meta = WORLD_CRAFT_META[lib.slug];
 
-  const activeSnippet = codeTab === "cli" ? CLI_SNIPPET : MCP_SNIPPET;
-
-  return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16">
-      {/* Editorial Hero */}
-      <section aria-labelledby="hero-heading">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-          {vi
-            ? "TRUNGTIEN-ORG · REACT 19 & TAILWIND V4 · MIT OPEN SOURCE"
-            : "TRUNGTIEN-ORG · REACT 19 & TAILWIND V4 · MIT OPEN SOURCE"}
-        </p>
-
-        <h1
-          id="hero-heading"
-          className="mt-4 max-w-[24ch] text-3xl font-semibold tracking-[-0.03em] leading-[1.08] text-foreground sm:text-[42px]"
-        >
-          {vi
-            ? `${catalog.stats.libraryCount} Thế giới Thẩm mỹ. ${catalog.stats.themeCount} Themes. ${formattedItemCount} Components.`
-            : `${catalog.stats.libraryCount} Aesthetic Worlds. ${catalog.stats.themeCount} Themes. ${formattedItemCount} Components.`}
-        </h1>
-
-        <p className="mt-4 max-w-[58ch] text-[14px] leading-[1.6] text-muted-foreground sm:text-[15px]">
-          {vi
-            ? "Cổng khám phá hợp nhất cho 7 thư viện UI độc lập — từ 8-bit pixel, phần cứng Dieter Rams, giấy Risograph, kính quang học tới dịch vụ công WCAG AAA."
-            : "One quiet editorial hub for 7 independent UI libraries — from 8-bit pixel, Dieter Rams hardware, Risograph print, and optical glass to WCAG AAA civic portals."}
-        </p>
-
-        {/* Single Search Bar + Monochrome CTAs */}
-        <form
-          onSubmit={handleHeroSearch}
-          className="mt-7 flex max-w-3xl flex-col gap-2.5 sm:flex-row sm:items-center"
-        >
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={heroQuery}
-              onChange={(e) => setHeroQuery(e.target.value)}
-              placeholder={
-                vi
-                  ? `Tìm trong ${formattedItemCount} components (kanban, optical, knob)…`
-                  : `Search ${formattedItemCount} components (kanban, optical, knob)…`
-              }
-              aria-label={
-                vi
-                  ? `Tìm trong toàn bộ ${formattedItemCount} components`
-                  : `Search across all ${formattedItemCount} components`
-              }
-              className="h-11 w-full rounded-lg border border-input bg-card pr-14 pl-10 text-base text-foreground placeholder:text-muted-foreground transition-[border-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) focus-visible:border-ring sm:text-[14px]"
-            />
-            <span className="pointer-events-none absolute top-3.5 right-3.5 font-mono text-xs tabular-nums text-muted-foreground">
-              {formatNumber(liveMatchCount, locale)}
-            </span>
-          </div>
-
-          <button
-            type="submit"
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[13px] font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none"
-          >
-            <span>{vi ? `Khám phá ${formattedItemCount}` : `Explore ${formattedItemCount}`}</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
-
-          <a
-            href="/mcp"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onNavigate("/mcp");
-            }}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none"
-          >
-            <Terminal className="size-4 text-muted-foreground" aria-hidden="true" />
-            <span>CLI &amp; MCP</span>
-          </a>
-        </form>
-
-        {/* Hairline Metric Rail (Zero boxed KPI cards) */}
-        <dl
-          aria-label={vi ? "Chỉ số hệ sinh thái" : "Ecosystem metrics"}
-          className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border/70 py-4 sm:grid-cols-5 sm:gap-x-0 sm:gap-y-0 sm:divide-x sm:divide-border/70"
-        >
-          {metricRail.map((m, idx) => (
-            <div
-              key={m.label}
-              className={idx === 0 ? "sm:pr-6" : "sm:px-6"}
-            >
-              <dt className="text-[12px] text-muted-foreground">{m.label}</dt>
-              <dd className="mt-1 font-mono text-[20px] font-semibold tracking-tight tabular-nums text-foreground">
-                {m.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* 7 Aesthetic Worlds — Editorial Gallery */}
-      <section aria-labelledby="worlds-heading" className="mt-16">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-              {vi ? "BỘ SƯU TẬP 7 THẾ GIỚI" : "SEVEN VISUAL WORLDS"}
-            </p>
-            <h2
-              id="worlds-heading"
-              className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-foreground"
-            >
-              {vi ? "7 Thư viện UI Độc lập" : "7 Independent UI Libraries"}
-            </h2>
-          </div>
-
-          <a
-            href="/compare"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onNavigate("/compare");
-            }}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-          >
-            <span>{vi ? "So sánh theo bài toán" : "Compare by use case"}</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </a>
-        </div>
-
-        {/* Lead Flagship Split Card (Library #1 — eliminates odd 7-card orphan) */}
-        {leadLibrary ? (
-          <article className="mt-6 grid overflow-hidden rounded-2xl border border-border/80 bg-card p-2 lg:grid-cols-12 lg:items-stretch">
-            <a
-              href={leadLibrary.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${leadLibrary.name} — ${vi ? "Mở Live Showcase" : "Open Live Showcase"}`}
-              className="block aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted ring-1 ring-inset ring-foreground/8 lg:col-span-7 lg:aspect-auto lg:min-h-[320px]"
-            >
-              <img
-                src={leadLibrary.heroImage}
-                alt={`${leadLibrary.name} showcase preview`}
-                width={960}
-                height={600}
-                className="size-full object-cover object-top"
-              />
-            </a>
-
-            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-5">
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-2">
-                    <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-foreground">
-                      {leadLibrary.name}
-                    </h3>
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                      v{leadLibrary.version}
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                    {leadLibrary.itemCount} {vi ? "mục" : "items"} · 5 themes
-                  </span>
-                </div>
-
-                <p className="mt-3 text-[13px] leading-[1.6] text-muted-foreground">
-                  {vi ? leadLibrary.taglineVi : leadLibrary.tagline}
-                </p>
-
-                <dl className="mt-5 grid grid-cols-3 divide-x divide-border/60 border-y border-border/60 py-3">
-                  <div className="pr-3">
-                    <dt className="text-[11px] text-muted-foreground">Items</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-semibold tabular-nums text-foreground">
-                      {leadLibrary.itemCount}
-                    </dd>
-                  </div>
-                  <div className="px-3">
-                    <dt className="text-[11px] text-muted-foreground">Pixel Icons</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-semibold tabular-nums text-foreground">
-                      {leadLibrary.iconCount}
-                    </dd>
-                  </div>
-                  <div className="pl-3">
-                    <dt className="text-[11px] text-muted-foreground">AI Skills</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-semibold tabular-nums text-foreground">
-                      {leadLibrary.skillCount}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="mt-6 border-t border-border/60 pt-4">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-muted-foreground">
-                  {leadLibrary.themes.map((t, idx) => (
-                    <React.Fragment key={t.id}>
-                      {idx > 0 ? <span aria-hidden="true">·</span> : null}
-                      <a
-                        href={t.deepLinkUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground hover:underline underline-offset-4"
-                      >
-                        {t.theme}
-                      </a>
-                    </React.Fragment>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <a
-                    href={leadLibrary.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none"
-                  >
-                    <span>Live</span>
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href={buildExploreHref({ lib: leadLibrary.slug })}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      onNavigate(buildExploreHref({ lib: leadLibrary.slug }));
-                    }}
-                    className="inline-flex h-9 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none"
-                  >
-                    {vi ? "Khám phá" : "Explore"}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        ) : null}
-
-        {/* Balanced 3x2 / 2x3 Gallery for the Remaining 6 Worlds (3 clean layers per card) */}
-        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {galleryLibraries.map((lib) => (
-            <article
-              key={lib.slug}
-              className="flex min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-2"
-            >
-              {/* Layer 1: Concentric 8px (16px - 8px) Real Screenshot */}
+    return (
+      <article
+        key={lib.slug}
+        data-world={lib.slug}
+        className={`flex flex-col rounded-2xl p-1 transition-[box-shadow,background-color] duration-(--kn-dur-fast) ${
+          isPinned ? "bg-card ring-1 ring-(--motifa-accent) p-2.5" : ""
+        } ${layoutClass}`}
+      >
+        <div className="mb-2 flex items-center justify-between gap-2 px-0.5">
+          <div className="min-w-0">
+            <h2 className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.015em] text-foreground">
               <a
                 href={lib.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${lib.name} — ${vi ? "Mở Live Showcase" : "Open Live Showcase"}`}
-                className="block aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted ring-1 ring-inset ring-foreground/8"
+                className="inline-flex items-center gap-1 hover:underline underline-offset-4"
               >
-                <img
-                  src={lib.heroImage}
-                  alt={`${lib.name} showcase preview`}
-                  width={960}
-                  height={600}
-                  loading="lazy"
-                  className="size-full object-cover object-top"
-                />
+                <span>{lib.name}</span>
+                <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
               </a>
-
-              {/* Layer 2: Identity + Single Positioning Sentence */}
-              <div className="flex-1 px-3 pt-4 pb-3">
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="flex min-w-0 items-baseline gap-2">
-                    <h3 className="truncate text-[15px] font-semibold tracking-[-0.015em] text-foreground">
-                      {lib.name}
-                    </h3>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
-                      v{lib.version}
-                    </span>
-                  </div>
-                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
-                    {lib.itemCount} {vi ? "mục" : "items"} · 5 themes
-                  </span>
-                </div>
-
-                <p className="mt-2 line-clamp-2 text-[13px] leading-[1.55] text-muted-foreground">
-                  {vi ? lib.taglineVi : lib.tagline}
-                </p>
-              </div>
-
-              {/* Layer 3: Hairline Footer — 5 Inline Mono Themes + 2 Compact Actions */}
-              <div className="mx-3 flex flex-col gap-3 border-t border-border/60 py-3">
-                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[11px] leading-[1.5] text-muted-foreground">
-                  {lib.themes.map((t, idx) => (
-                    <React.Fragment key={t.id}>
-                      {idx > 0 ? <span className="opacity-45" aria-hidden="true">·</span> : null}
-                      <a
-                        href={t.deepLinkUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground hover:underline underline-offset-4"
-                      >
-                        {t.theme}
-                      </a>
-                    </React.Fragment>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between gap-2">
-                  <a
-                    href={buildExploreHref({ lib: lib.slug })}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      onNavigate(buildExploreHref({ lib: lib.slug }));
-                    }}
-                    className="inline-flex h-8 items-center text-xs font-medium text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground"
-                  >
-                    {vi ? "Khám phá" : "Explore"}
-                  </a>
-
-                  <a
-                    href={lib.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-border/80 bg-background px-2.5 text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/70 active:scale-[0.97] motion-reduce:transition-none"
-                  >
-                    <span>Live</span>
-                    <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Cross-World Comparator — Single Plane with 7 Hairline Rows */}
-      {activeComparison ? (
-        <section aria-labelledby="compare-worlds-heading" className="mt-20">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                {vi ? "1 COMPONENT · 7 CÁCH CHẾ TÁC" : "1 COMPONENT · 7 CRAFTS"}
-              </p>
-              <h2
-                id="compare-worlds-heading"
-                className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-foreground"
-              >
-                {vi ? "So sánh Chéo 7 Thế giới" : "Cross-World Component Comparator"}
-              </h2>
-              <p className="mt-1.5 max-w-[60ch] text-[13px] text-muted-foreground">
-                {vi ? activeComparison.summaryVi : activeComparison.summary}
-              </p>
-            </div>
-            <span className="font-mono text-xs tabular-nums text-muted-foreground">
-              {catalog.comparisons.length} {vi ? "khái niệm" : "concepts"} · {catalog.stats.libraryCount} / {catalog.stats.libraryCount} {vi ? "thư viện" : "libraries"}
-            </span>
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              {activeTheme.name} · {meta ? (vi ? meta.fitVi : meta.fitEn) : ""}
+            </p>
           </div>
 
-          {/* Segmented Concept Strip */}
-          <div
-            className="tt-no-scrollbar mt-5 flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap"
-            role="tablist"
-            aria-label={vi ? "Chọn component so sánh chéo" : "Select component to compare"}
+          <button
+            type="button"
+            onClick={() => togglePin(lib.slug)}
+            aria-pressed={isPinned}
+            className={`control shrink-0 !min-h-8 !px-2.5 !py-1 text-xs ${isPinned ? "pinned" : ""}`}
           >
-            {catalog.comparisons.map((comp) => {
-              const selected = comp.key === activeComparison.key;
+            {isPinned ? (
+              <PinOff className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Pin className="size-3.5" aria-hidden="true" />
+            )}
+            <span>{isPinned ? (vi ? "Đã ghim" : "Pinned") : vi ? "Ghim" : "Pin"}</span>
+          </button>
+        </div>
+
+        <WorldSpecimen theme={activeTheme} task={task} vi={vi} />
+
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+          <div
+            className="flex items-center gap-1.5"
+            role="group"
+            aria-label={`${lib.name} · ${vi ? "5 chủ đề" : "5 themes"}`}
+          >
+            {lib.themes.map((t, i) => {
+              const swatches = getThemeSwatches(t.id);
+              const selected = i === themeIndex;
               return (
                 <button
-                  key={comp.key}
+                  key={t.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveCompKey(comp.key)}
-                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center rounded-lg px-3 text-xs font-medium whitespace-nowrap transition-[background-color,color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) active:scale-[0.94] motion-reduce:transition-none sm:h-8 ${
+                  title={t.name}
+                  aria-label={`${lib.name}: ${t.name}`}
+                  aria-pressed={selected}
+                  onClick={() => setThemeIndices((prev) => ({ ...prev, [lib.slug]: i }))}
+                  className={`grid size-6 place-items-center rounded-full border transition-transform duration-(--kn-dur-fast) ${
                     selected
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-transparent text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                      ? "scale-110 border-foreground ring-2 ring-foreground/20"
+                      : "border-border hover:scale-105"
                   }`}
+                  style={{ background: swatches[0] }}
                 >
-                  {vi ? comp.labelVi : comp.label}
+                  <span
+                    className="size-2.5 rounded-full"
+                    style={{ background: swatches[3] }}
+                    aria-hidden="true"
+                  />
                 </button>
               );
             })}
           </div>
 
-          {/* 7 Hairline Rows on a Single Card Surface */}
-          <div className="mt-4 overflow-hidden rounded-2xl border border-border/80 bg-card divide-y divide-border/60">
-            {activeComparison.entries.map((entry) => (
-              <div
-                key={entry.id}
-                className="grid gap-3 px-4 py-3.5 transition-[background-color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/25 sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-4"
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <a
+              href={buildExploreHref({ lib: lib.slug })}
+              onClick={(e) => navLink(e, buildExploreHref({ lib: lib.slug }))}
+              className="font-medium hover:text-foreground hover:underline underline-offset-4"
+            >
+              {lib.itemCount} {vi ? "mục" : "items"}
+            </a>
+            <a
+              href={lib.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-foreground hover:underline underline-offset-4"
+            >
+              {vi ? "Demo thật ↗" : "Live docs ↗"}
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  const pinnedLibs = pinned
+    .map((slug) => bySlug.get(slug))
+    .filter((l): l is LibraryEntry => Boolean(l));
+
+  const selectedMobileLib = bySlug.get(mobileLib) ?? catalog.libraries[0];
+
+  return (
+    <div className="gallery mx-auto max-w-[1360px] px-4 py-3 sm:px-6 sm:py-6">
+      {/* Compact Masthead + Single-Row Task Bar (Brings first preview card to y < 250px on 390px mobile!) */}
+      <section aria-labelledby="motifa-table-heading" className="border-b border-border pb-3 sm:pb-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1
+            id="motifa-table-heading"
+            className="text-[19px] leading-snug font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]"
+          >
+            {vi ? "Chọn phong cách cho giao diện React" : "Choose a style for React UI"}
+          </h1>
+
+          <div className="hidden items-center gap-4 text-xs md:flex">
+            <span className="text-muted-foreground">
+              {vi ? "Minh họa Motifa · Mở Demo thật để xem thư viện gốc" : "Motifa illustrations · Open Live docs for originals"}
+            </span>
+            <a
+              href="/explore"
+              onClick={(e) => navLink(e, "/explore")}
+              className="inline-flex items-center gap-1 font-medium text-foreground hover:underline underline-offset-4"
+            >
+              <span>{vi ? "Xem thành phần" : "Components"}</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* Task Switcher: 2x2 on 320px, 4-col on >=360px, inline on desktop — zero clipping */}
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <div
+            className="grid w-full grid-cols-2 gap-1 rounded-lg border border-border bg-card p-0.5 min-[360px]:grid-cols-4 sm:flex sm:w-auto sm:items-center"
+            role="group"
+            aria-label={vi ? "Chọn tác vụ" : "Select task"}
+          >
+            {WORKBENCH_TASKS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="choice whitespace-nowrap !min-h-9 !px-2 text-xs sm:!min-h-8 sm:!px-3 sm:text-[13px]"
+                aria-pressed={task === item.id}
+                onClick={() => setTask(item.id)}
               >
-                <div className="flex items-center justify-between gap-2 lg:col-span-2">
-                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-foreground">
-                    {entry.libName}
-                  </span>
-                  <a
-                    href={entry.docsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 text-xs font-medium text-muted-foreground hover:text-foreground lg:hidden"
-                  >
-                    <span>Docs</span>
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-
-                <div className="min-w-0 lg:col-span-5">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-[13px] font-medium text-foreground">
-                      {entry.title}
-                    </span>
-                    <span className="font-mono text-[11px] text-muted-foreground">
-                      {entry.id}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                    {entry.description}
-                  </p>
-                </div>
-
-                <div className="flex min-w-0 items-center gap-3 lg:col-span-5">
-                  <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-lg bg-muted/55 py-1 pr-1 pl-2.5">
-                    <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-foreground">
-                      {entry.installCmd}
-                    </code>
-                    <CopyButton
-                      text={entry.installCmd}
-                      size="xs"
-                      ariaLabel={
-                        vi
-                          ? `Sao chép lệnh cài ${entry.id}`
-                          : `Copy install command for ${entry.id}`
-                      }
-                    />
-                  </div>
-                  <a
-                    href={entry.docsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hidden shrink-0 items-center gap-0.5 text-xs font-medium text-muted-foreground transition-[color] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:text-foreground lg:inline-flex"
-                  >
-                    <span>Docs</span>
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
+                {vi ? item.vi : item.en}
+              </button>
             ))}
           </div>
-        </section>
-      ) : null}
 
-      {/* Dedicated Full-Width Section: 1 CLI & 1 MCP Server */}
-      <section aria-labelledby="cli-mcp-heading" className="mt-20">
-        <div className="grid gap-8 rounded-2xl border border-border/80 bg-card p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-muted-foreground">
-              <span
-                className="size-1.5 shrink-0 rounded-full bg-(--tt-signal)"
-                aria-hidden="true"
-              />
-              <span>
-                @trungtien-org/ui-cli v{catalog.version} · 8 MCP tools · 3 resources
+          <span className="hidden text-xs text-muted-foreground lg:inline">
+            {vi ? "Thử đổi 5 chủ đề hoặc ghim 2 hệ cạnh nhau" : "Switch 5 themes in place or pin any 2 side by side"}
+          </span>
+        </div>
+      </section>
+
+      {/* Pinned Side-by-Side Comparison Dock */}
+      {pinnedLibs.length > 0 && (
+        <section
+          data-pinned-dock
+          aria-label={vi ? "So sánh hai hệ đã ghim" : "Pinned side-by-side comparison"}
+          className="mt-4 rounded-2xl border border-(--motifa-accent)/60 bg-card p-3.5 sm:p-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="tt-pill-accent inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium">
+                <Pin className="size-3" aria-hidden="true" />
+                {vi ? `Ghim ${pinnedLibs.length}/2` : `Pinned ${pinnedLibs.length}/2`}
+              </span>
+              <span className="text-sm font-semibold text-foreground">
+                {pinnedLibs.map((l) => l.name).join("  vs  ")}
               </span>
             </div>
 
-            <h2
-              id="cli-mcp-heading"
-              className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-foreground"
-            >
-              {vi
-                ? "1 CLI & 1 MCP Server cho cả 7 thư viện"
-                : "1 CLI & 1 MCP Server for All 7 Worlds"}
-            </h2>
-
-            <p className="mt-2.5 max-w-[52ch] text-[13px] leading-[1.6] text-muted-foreground">
-              {vi
-                ? `Cài đặt bất kỳ mục nào trong ${formattedItemCount} components qua một CLI duy nhất hoặc gắn một stdio MCP server không phụ thuộc cho Claude Desktop, Cursor, Windsurf và Antigravity.`
-                : `Install any of the ${formattedItemCount} items from one unified CLI or wire a single zero-dependency stdio MCP server into Claude Desktop, Cursor, Windsurf, and Antigravity.`}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <a
-                href="/mcp"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  onNavigate("/mcp");
-                }}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-[opacity,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none sm:h-9"
-              >
-                <span>
-                  {vi
-                    ? `Cấu hình MCP & ${catalog.stats.skillCount} Skills`
-                    : `MCP Setup & ${catalog.stats.skillCount} Skills`}
-                </span>
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
-
-              <a
-                href="/llms.txt"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center gap-1 rounded-lg border border-border/80 bg-background px-3 font-mono text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none sm:h-9"
-              >
-                <span>llms.txt</span>
-                <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden="true" />
-              </a>
-
-              <a
-                href="/catalog.json"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center gap-1 rounded-lg border border-border/80 bg-background px-3 font-mono text-xs font-medium text-foreground transition-[background-color,transform] duration-(--kn-dur-fast) ease-(--kn-ease-out) hover:bg-muted/60 active:scale-[0.97] motion-reduce:transition-none sm:h-9"
-              >
-                <span>catalog.json</span>
-                <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-xl bg-muted/55 p-4">
-              <div className="flex items-center justify-between gap-2 pb-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {pinnedLibs.length === 2 && (
                 <div
-                  className="inline-flex items-center gap-1 rounded-lg bg-background/80 p-0.5"
-                  role="tablist"
-                  aria-label={vi ? "Chọn định dạng lệnh" : "Select snippet format"}
+                  className="flex rounded-lg border border-border bg-background p-0.5"
+                  role="group"
+                  aria-label={vi ? "Chế độ đối chiếu" : "Comparison view"}
                 >
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={codeTab === "cli"}
-                    onClick={() => setCodeTab("cli")}
-                    className={`h-7 cursor-pointer rounded-md px-2.5 font-mono text-[11px] font-medium transition-[background-color,color] duration-(--kn-dur-fast) ease-(--kn-ease-out) ${
-                      codeTab === "cli"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    aria-pressed={pinPreviewMode === "specimen"}
+                    onClick={() => setPinPreviewMode("specimen")}
+                    className="choice !min-h-8 !px-2.5 text-xs"
                   >
-                    CLI
+                    {vi ? "Minh họa" : "Illustrations"}
                   </button>
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={codeTab === "mcp"}
-                    onClick={() => setCodeTab("mcp")}
-                    className={`h-7 cursor-pointer rounded-md px-2.5 font-mono text-[11px] font-medium transition-[background-color,color] duration-(--kn-dur-fast) ease-(--kn-ease-out) ${
-                      codeTab === "mcp"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    aria-pressed={pinPreviewMode === "crops"}
+                    onClick={() => setPinPreviewMode("crops")}
+                    className="choice !min-h-8 !px-2.5 text-xs"
                   >
-                    MCP JSON
+                    {vi ? "Ảnh tài liệu" : "Docs crops"}
                   </button>
                 </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setPinned([])}
+                className="control !min-h-8 !px-2.5 text-xs"
+              >
+                <X className="size-3.5" aria-hidden="true" />
+                <span>{vi ? "Bỏ ghim" : "Clear"}</span>
+              </button>
+            </div>
+          </div>
 
-                <CopyButton
-                  text={activeSnippet}
-                  size="xs"
-                  label={vi ? "Sao chép" : "Copy"}
-                  copiedLabel={vi ? "Đã chép" : "Copied"}
-                  ariaLabel={
-                    codeTab === "cli"
-                      ? vi
-                        ? "Sao chép lệnh CLI"
-                        : "Copy CLI snippet"
-                      : vi
-                        ? "Sao chép cấu hình MCP JSON"
-                        : "Copy MCP JSON config"
-                  }
-                />
+          {pinnedLibs.length === 1 ? (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {catalog.libraries
+                .filter((l) => l.slug !== pinnedLibs[0].slug)
+                .map((l) => (
+                  <button
+                    key={l.slug}
+                    type="button"
+                    onClick={() => togglePin(l.slug)}
+                    className="control !min-h-8 !px-2.5 text-xs"
+                  >
+                    + {l.name}
+                  </button>
+                ))}
+            </div>
+          ) : (
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              {pinnedLibs.map((lib) => {
+                const tIdx = themeIndices[lib.slug] ?? 0;
+                const activeTheme = lib.themes[tIdx] ?? lib.themes[0];
+                const btnItem = findRealCrop(catalog, lib.slug, "button");
+                const inputItem = findRealCrop(catalog, lib.slug, "input");
+                return (
+                  <div key={lib.slug} data-pinned-col={lib.slug} className="min-w-0">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={lib.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+                      >
+                        {lib.name} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                      <select
+                        aria-label={`${lib.name} · ${vi ? "Chủ đề đối chiếu" : "Compare theme"}`}
+                        value={tIdx}
+                        onChange={(e) =>
+                          setThemeIndices((prev) => ({ ...prev, [lib.slug]: Number(e.target.value) }))
+                        }
+                        className="control !min-h-8 !px-2 !py-0.5 text-xs"
+                      >
+                        {lib.themes.map((t, i) => (
+                          <option key={t.id} value={i}>
+                            {t.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {pinPreviewMode === "specimen" ? (
+                      <WorldSpecimen theme={activeTheme} task={task} vi={vi} />
+                    ) : (
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        {btnItem && <Snapshot item={btnItem} vi={vi} />}
+                        {inputItem && <Snapshot item={inputItem} vi={vi} />}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Mobile 2×4 Grid Switcher: all 7 systems + All 7 fully visible at 320px and 390px, zero clipping */}
+      <section aria-label={vi ? "Chọn hệ trên màn hình nhỏ" : "Mobile system switcher"} className="mt-2.5 md:hidden">
+        <div
+          className="grid grid-cols-4 gap-1.5"
+          role="group"
+          aria-label={vi ? "7 hệ thiết kế" : "7 design systems"}
+        >
+          {catalog.libraries.map((lib) => {
+            const active = !mobileShowAll && lib.slug === selectedMobileLib.slug;
+            return (
+              <button
+                key={lib.slug}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setMobileShowAll(false);
+                  setMobileLib(lib.slug);
+                }}
+                className={`control whitespace-nowrap !min-h-9 !px-1.5 text-xs ${active ? "strong" : ""}`}
+              >
+                {lib.name.replace(" UI", "")}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            aria-pressed={mobileShowAll}
+            onClick={() => setMobileShowAll((v) => !v)}
+            className={`control whitespace-nowrap !min-h-9 !px-1.5 text-xs ${mobileShowAll ? "strong" : ""}`}
+          >
+            {vi ? "Cả 7" : "All 7"}
+          </button>
+        </div>
+
+        {!mobileShowAll && <div className="mt-2.5">{renderWorldCard(selectedMobileLib)}</div>}
+      </section>
+
+      {/* Main Simultaneous 7-World Exhibition Grid (Desktop 3 + 2 + 2; Tablet 2-col) */}
+      <section
+        aria-label={vi ? "Dải trưng bày 7 hệ thiết kế" : "7 design systems exhibition"}
+        className={`${mobileShowAll ? "mt-3 grid" : "mt-5 hidden md:grid"} gap-x-5 gap-y-6 md:grid-cols-2 lg:grid-cols-12`}
+      >
+        {catalog.libraries.map((lib, idx) => {
+          const span =
+            idx < 3
+              ? "lg:col-span-4"
+              : idx === 6
+                ? "md:col-span-2 lg:col-span-6"
+                : "lg:col-span-6";
+          return renderWorldCard(lib, span);
+        })}
+      </section>
+
+      {/* Verified Docs Component Crops Strip */}
+      <section aria-labelledby="real-crops-heading" className="mt-12 border-t border-border pt-7">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1">
+            <h2
+              id="real-crops-heading"
+              className="text-lg font-semibold tracking-[-0.02em] text-foreground"
+            >
+              {vi ? "Ảnh chụp thành phần thật từ tài liệu" : "Verified component crops from docs"}
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {vi
+                ? "Ảnh cắt ở tỷ lệ đọc được từ tài liệu từng thư viện (tĩnh). Nhấn ảnh để mở demo gốc."
+                : "Static crops at readable scale from each library’s docs. Select any crop to open its live demo."}
+            </p>
+          </div>
+          <div
+            className="inline-flex shrink-0 self-start rounded-lg border border-border bg-card p-0.5 sm:self-auto"
+            role="group"
+            aria-label={vi ? "Loại component chụp gốc" : "Real crop component"}
+          >
+            {(["button", "input"] as const).map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={cropKind === kind}
+                onClick={() => setCropKind(kind)}
+                className="choice shrink-0 whitespace-nowrap !min-h-8 capitalize"
+              >
+                {kind}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {catalog.libraries.map((lib) => {
+            const item = findRealCrop(catalog, lib.slug, cropKind);
+            if (!item) return null;
+            return (
+              <div key={item.id} className="flex flex-col gap-1.5">
+                <Snapshot item={item} vi={vi} />
+                <div className="flex items-center justify-between px-0.5 text-xs">
+                  <a
+                    href={item.docsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-foreground hover:underline underline-offset-4"
+                  >
+                    {lib.name} · {item.title} ↗
+                  </a>
+                  <span className="text-muted-foreground">{vi ? "Ảnh tài liệu" : "Docs crop"}</span>
+                </div>
               </div>
+            );
+          })}
 
-              <pre className="overflow-x-auto border-t border-border/60 pt-3 font-mono text-xs leading-relaxed text-foreground">
-                <code>{activeSnippet}</code>
-              </pre>
+          <div className="flex flex-col justify-between rounded-xl border border-dashed border-border bg-card/60 p-4">
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                {vi ? "So sánh chi tiết 7 thư viện" : "Compare all 7 libraries"}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                {vi
+                  ? "Mở bảng đối chiếu 20 nhóm thành phần, 35 chủ đề và 2 trang tài liệu gốc cạnh nhau."
+                  : "Inspect 20 cross-world concepts, 35 themes, and two live docs pages side by side."}
+              </p>
+            </div>
+            <a
+              href="/compare"
+              onClick={(e) => navLink(e, "/compare")}
+              className="control strong mt-4 w-fit"
+            >
+              <span>{vi ? "Mở trang So sánh" : "Open Compare"}</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Quiet Developer & Registry Metadata Band */}
+      <section aria-labelledby="dev-band-heading" className="mt-12 border-t border-border pt-7">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 lg:col-span-7">
+            <h2
+              id="dev-band-heading"
+              className="text-base font-semibold tracking-[-0.015em] text-foreground"
+            >
+              {vi ? "Cài đặt qua shadcn CLI & máy chủ MCP" : "Install via shadcn CLI & MCP server"}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              {vi
+                ? "Thêm từng thành phần vào dự án React 19 hoặc kết nối 1 máy chủ MCP duy nhất (@trungtien-org/ui-cli)."
+                : "Add individual components into React 19 or connect one stdio MCP server (@trungtien-org/ui-cli)."}
+            </p>
+            <details className="mt-2.5 text-xs text-muted-foreground">
+              <summary className="w-fit font-medium text-foreground hover:underline underline-offset-4">
+                {vi
+                  ? `Cách đếm ${catalog.items.length} mục registry`
+                  : `How we count ${catalog.items.length} registry items`}
+              </summary>
+              <CountNote catalog={catalog} vi={vi} />
+            </details>
+          </div>
+
+          <div className="min-w-0 space-y-2.5 lg:col-span-5">
+            <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2">
+              <code className="min-w-0 truncate font-mono text-xs text-foreground">
+                npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/button.json
+              </code>
+              <CopyButton
+                text="npx shadcn@latest add https://trungtien-org.github.io/nibble-ui/r/button.json"
+                size="xs"
+                ariaLabel={vi ? "Sao chép lệnh cài mẫu" : "Copy sample install command"}
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-xs">
+              <a
+                href="/explore"
+                onClick={(e) => navLink(e, "/explore")}
+                className="font-medium text-foreground hover:underline underline-offset-4"
+              >
+                {vi ? "Xem thành phần →" : "Browse components →"}
+              </a>
+              <a
+                href="/mcp"
+                onClick={(e) => navLink(e, "/mcp")}
+                className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+              >
+                {vi ? "Cấu hình CLI & MCP →" : "CLI & MCP setup →"}
+              </a>
             </div>
           </div>
         </div>
